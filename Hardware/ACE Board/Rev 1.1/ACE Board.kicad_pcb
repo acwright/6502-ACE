@@ -76065,6 +76065,15 @@
 		(uuid "ae58ee01-70dd-46c9-bb30-65a2e5118353")
 	)
 	(via
+		(at 181.57 194.78)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "b20571e7-c69b-45d6-8bb0-130dceffcdc6")
+	)
+	(via
 		(at 331.51 80.04)
 		(size 0.6)
 		(drill 0.3)
