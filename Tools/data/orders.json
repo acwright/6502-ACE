@@ -24,13 +24,14 @@
  },
  "drawn": [
   "ACE|ACE Board|1.1",
-  "ACE|ACE CF Adapter|1.1",
-  "ACE|ACE SD Adapter Bottom|1.1",
-  "ACE|ACE SD Adapter Top|1.1",
-  "ACE|ACE Alliance RAM Patch|1.0"
+  "ACE|ACE CF Adapter|1.1"
  ],
  "never": [],
- "ordered": {},
+ "ordered": {
+  "ACE|ACE Alliance RAM Patch|1.0": "JLCPCB order Y104, 2026-11-28 (PCBs only); not yet arrived",
+  "ACE|ACE SD Adapter Bottom|1.1": "JLCPCB order Y105, 2026-11-28, assembled (surface-mount parts); not yet arrived",
+  "ACE|ACE SD Adapter Top|1.1": "JLCPCB order Y106, 2026-11-28, assembled (surface-mount parts; U5 turned to 270° in JLCPCB's placement review); not yet arrived"
+ },
  "made_unchecked": {},
  "notes": {},
  "tested": {
