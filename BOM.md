@@ -23,6 +23,7 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 
 | Board | Revision | What the silk says | Status | Label |
 |---|---|---|---|---|
+| [ACE Alliance RAM Patch](#ace-alliance-ram-patch) | 1.0 | Rev 1.0 | Drawn, not made yet | **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Not yet routed or made |
 | [ACE Board](#ace-board) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [ACE Board](#ace-board) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: each change is a circuit already tested on a Rev 1.0: the ACE RAM Patch 1.1's bank-latch decode and the video card's `/INT` diode, both run on the bench, and the ACIA's crystal jumpers, which ship open. The audio jack's pins are put right, `SOB` is tied high, the pull-ups are 10k, and the tracks are rerouted, with the decode check passing. The DS1501 option at U18, with its crystal `Y2`, is untested, and so are the 10k pull-ups on the PS/2 lines, a textbook circuit |
 | [ACE CF Adapter](#ace-cf-adapter) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
@@ -93,7 +94,40 @@ Rev 1.1's other changes need nothing on a built board, or can't be made on one:
 
 **Building a Rev 1.0:** don't. Its decode is wrong: it still loads a bank latch on writes to `$8300`–`$83FE` and `$80FF`–`$82FF` (and the same in the `$8400` window), so a program's writes there change the bank. It can't be fixed on the board, because it plugs into U13's socket alone and the signals the fix needs never reach it. Fit a Rev 1.1, which takes the place of both U12 and U13.
 
+**ACE Alliance RAM Patch**
+
+**Building it:** fit `J1` first, before any socket. `J1` is the plug: two 14-pin pieces of the 2.54 mm machined round-pin strip, one per row, with their plastic under the board. Push them into a spare DIP-28 socket, set the board on them face up, and solder them from the top, so the rows stay straight and 15.24 mm apart. Then trim all 28 pins flush on the top: `J1`'s right-hand row lies inside U1's socket, under its body. Only then fit the sockets, U1 (DIP-28, 0.6 in), U2 (DIP-20) and U3 (DIP-14), and C2 and C3.
+
+**C1:** leave it off for the first test of the RAM on the patch, so that test changes only the load on the RAM's data pins and not the RAM's supply. Fit it after that test, for good.
+
+**Fitting it:** take the RAM out of U7 on the ACE Board and put it in U1, its notch toward the patch's top edge, as the silkscreen shows. Plug the patch into U7's socket with `J1`'s pin 1 in U7's pin 1: the dot at the patch's top left corner, marked `PIN 1 = U7 PIN 1`, goes at the notch end of U7, so the patch's notches face the same way as U7's. U1 is an Alliance AS6C62256, the RAM this board exists to run. The ACE Board's own parts list orders the Hitachi HM62256LP-70 for U7, which goes straight into U7's socket with no patch.
+
 <!-- End of build notes. -->
+
+## ACE Alliance RAM Patch
+
+### ACE Alliance RAM Patch Rev 1.0
+
+Drawn, not made yet. **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Not yet routed or made.
+
+Cart files: [digikey.csv](BOM/ACE%20Alliance%20RAM%20Patch/Rev%201.0/digikey.csv), [mouser.csv](BOM/ACE%20Alliance%20RAM%20Patch/Rev%201.0/mouser.csv)
+
+| Reference | Qty | Value | Part | Digi-Key | Mouser | Other |
+|---|---|---|---|---|---|---|
+| C1–C3 | 3 | 100nF | KYOCERA AVX SR205C104KAR | [478-3187-ND](https://www.digikey.com/en/products/filter?keywords=478-3187-ND) | [581-SR205C104KAR](https://www.mouser.com/ProductDetail/581-SR205C104KAR) |  |
+| J1 | 1 | RAM (U7) | Machined pins, 2.54 mm, cut from a 64-pin strip (Mill-Max 800-10-064-10-001000) | [ED7264-64-ND](https://www.digikey.com/en/products/filter?keywords=ED7264-64-ND) | [575-010064](https://www.mouser.com/ProductDetail/575-010064) |  |
+| U1 | 1 | AS6C62256 | Alliance Memory AS6C62256-55PCN | [1450-1033-ND](https://www.digikey.com/en/products/filter?keywords=1450-1033-ND) | [913-AS6C62256-55PCN](https://www.mouser.com/ProductDetail/913-AS6C62256-55PCN) |  |
+| U2 | 1 | 74HCT245 | Texas Instruments SN74HCT245N | [296-1612-5-ND](https://www.digikey.com/en/products/filter?keywords=296-1612-5-ND) | [595-SN74HCT245N](https://www.mouser.com/ProductDetail/595-SN74HCT245N) |  |
+| U3 | 1 | 74HC00 | Texas Instruments SN74HC00N | [296-1563-5-ND](https://www.digikey.com/en/products/filter?keywords=296-1563-5-ND) | [595-SN74HC00N](https://www.mouser.com/ProductDetail/595-SN74HC00N) |  |
+| U1 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | |
+| U2 | 1 | Socket | IC socket, 20-pin, 0.3 in | [3M5477-ND](https://www.digikey.com/en/products/filter?keywords=3M5477-ND) | [517-4820-3004-CP](https://www.mouser.com/ProductDetail/517-4820-3004-CP) | |
+| U3 | 1 | Socket | IC socket, 14-pin, 0.3 in | [3M5474-ND](https://www.digikey.com/en/products/filter?keywords=3M5474-ND) | [517-4814-3004-CP](https://www.mouser.com/ProductDetail/517-4814-3004-CP) | |
+
+Pin headers are cut from strips, and the cart files count whole strips.
+
+- **C1:** Leave it off for the first test of the RAM on the patch, then fit it. See the build notes.
+- **J1:** Machined round pins, which plug into a DIP socket without spreading its contacts. Cut a piece for each row of pins: a DIP-28 plug takes two of 14.
+
 
 ## ACE Board
 

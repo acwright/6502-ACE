@@ -26,7 +26,8 @@
   "ACE|ACE Board|1.1",
   "ACE|ACE CF Adapter|1.1",
   "ACE|ACE SD Adapter Bottom|1.1",
-  "ACE|ACE SD Adapter Top|1.1"
+  "ACE|ACE SD Adapter Top|1.1",
+  "ACE|ACE Alliance RAM Patch|1.0"
  ],
  "never": [],
  "ordered": {},
@@ -63,6 +64,10 @@
   "ACE|ACE SD Adapter Top|1.1": [
    "Untested",
    "The ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Not yet made"
+  ],
+  "ACE|ACE Alliance RAM Patch|1.0": [
+   "Untested",
+   "A new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Not yet routed or made"
   ]
  },
  "_replaced": "A made revision whose number a newer design took, by the owner's ruling (KICAD.md K39). Each entry keeps the made boards' JLCPCB order, its date, the commit they were made from, and the last commit that holds the made files; the revision itself is drawn, in 'drawn'. The tools treat it as drawn; register.py names the made boards in its notes.",

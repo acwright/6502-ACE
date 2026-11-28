@@ -20,6 +20,7 @@ Every revision of every board in this repository, and what is known about each. 
 
 | Board | Rev | Status | Label | Order | Ordered | Made from | Tindie stock | Size (mm) | Holes | Top panel | Enclosure | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ACE Alliance RAM Patch | 1.0 | Drawn | **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Not yet routed or made |  |  |  | — | 48.52×37.62 | — | — | — | 50 unconnected |
 | ACE Board | 1.0 | Made, matches order | **Tested** | Y91 | 2026-05-13 | `6502-ACE 83b1b1a` | — | 335×250 | 5 mm | yes | — |  |
 | ACE Board | 1.1 | Drawn | **Proven design**: each change is a circuit already tested on a Rev 1.0: the ACE RAM Patch 1.1's bank-latch decode and the video card's `/INT` diode, both run on the bench, and the ACIA's crystal jumpers, which ship open. The audio jack's pins are put right, `SOB` is tied high, the pull-ups are 10k, and the tracks are rerouted, with the decode check passing. The DS1501 option at U18, with its crystal `Y2`, is untested, and so are the 10k pull-ups on the PS/2 lines, a textbook circuit |  |  |  | — | 335×250 | 5 mm | yes | — |  |
 | ACE CF Adapter | 1.0 | Made, matches order | **Tested** | Y89 | 2026-05-10 | `6502-ACE ef6370e` | — | 75×50 | 5 mm | yes | — |  |
@@ -79,6 +80,14 @@ What changed in each revision of each board, newest first. The table above has t
 
 - New board (owner, 2026-11-19): the ACE SD Adapter Bottom's top board. It carries the full-size SD card socket, the medium and activity LEDs, and an AP2112K-3.3 that runs the SD card, on the Bottom's outline and holes. Its two 1x6 pin headers (J8 and J10), underneath, plug into the Bottom's sockets.
 - Drawn and placed; routed by the owner (2026-11-20). Not yet made.
+
+### ACE Alliance RAM Patch
+
+**Rev 1.0** (drawn, not yet made)
+
+- New board (owner, 2026-11-28), separate from the ACE RAM Patch: the ACE Board's 32 KB RAM, an Alliance AS6C62256, with its data pins behind a buffer. It plugs into U7's socket in place of the RAM, which moves to the patch's own socket, U1. `J1`, the plug, meets U7's socket pin for pin, and every pin passes straight through to U1 except D0–D7. The RAM's data pins go to the A side of U2, a 74HCT245, and `J1`'s D0–D7 to its B side. U3, a 74HC00, makes U2's controls from U7's own signals: U2 is on only while the RAM is selected (`A15` low) and `RB` or `WB` is low, and it drives the bus only during a read. The 74HCT245's TTL inputs take the Alliance's high outputs, which it guarantees only to 2.4 V. C1–C3 decouple U1–U3; C1 is left off for the first test of the RAM on the patch.
+- U1's socket sits 5.08 mm right of `J1`, so its two rows of pins fall between `J1`'s, and the board is 48.52 × 37.62 mm. `J1` is two strips of 2.54 mm machined round pins on the library's DIP-28 footprint with long pads. Its 3D model, a chip's body, is hidden, because the plug is only pins. `J1`'s right-hand row lies inside U1's socket, so `J1` is soldered first and trimmed flush ([BOM.md](BOM.md#build-notes)). DRC excludes the 46 items this stacking makes, each with its reason in the project file: `J1`'s and U1's courtyards overlap, each one's pins sit inside the other's courtyard, and their silkscreen outlines cross.
+- Drawn and placed (2026-11-28), for the owner to route. Not yet made.
 
 ### ACE RAM Patch
 

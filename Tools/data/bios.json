@@ -32,6 +32,16 @@
  },
  {
   "repo": "ACE",
+  "board": "ACE Alliance RAM Patch",
+  "revs": [
+   "1.0"
+  ],
+  "category": "nothing to support",
+  "reason": "No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. Not yet built: its label is in [Which revision to make](#which-revision-to-make).",
+  "source": "Its design (owner, 2026-11-28)"
+ },
+ {
+  "repo": "ACE",
   "board": "ACE RAM Patch",
   "revs": [
    "1.0"

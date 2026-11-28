@@ -1,0 +1,6 @@
+﻿Designator,Footprint,Quantity,Value,LCSC Part #
+"C1, C2, C3",C_Disc_D5.0mm_W2.5mm_P2.50mm,3,100nF,
+J1,DIP-28_W15.24mm_LongPads,1,RAM (U7),
+U1,DIP-28_W15.24mm_Socket_LongPads,1,AS6C62256,
+U2,DIP-20_W7.62mm_Socket_LongPads,1,74HCT245,
+U3,DIP-14_W7.62mm_Socket_LongPads,1,74HC00,

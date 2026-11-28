@@ -76,7 +76,192 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "courtyards_overlap|106285323|75775000|48ed4fb5-7240-4714-bc0e-c89d85a032ef|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|100160000|61c1a3dd-e709-4040-8c2a-f972ecba9270|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|102700000|791e7da3-e8de-44d7-9bf6-d5febc3e8b02|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|105240000|dd32e696-1beb-4275-8eb0-8a434a040c7f|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|107780000|18c6cb22-e25e-4bca-8d59-5e36eb5a61e6|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|110320000|8f229c93-4553-4503-973a-b56603606a27|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|77300000|11f60d7b-055b-4313-9dcb-a29ea278d7b4|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|79840000|d8a357e3-4456-4dcf-9dc6-0b2d65f888ba|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|82380000|c72e9f62-5646-4411-9b2a-e4902dd2c5c1|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|84920000|281ccd8b-91e1-4b8f-ae14-f9742309df62|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|87460000|2a70ec3f-e482-4532-91d7-58b5cce6e15f|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|90000000|5103f141-4120-4fb0-904a-dc73eb7ff292|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|92540000|acb02b9b-7aa8-4351-9be8-1d15b95e0e6b|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|95080000|e99fee5c-d2f7-48db-9e05-758034b5b16e|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|107780000|97620000|e1dec44e-9475-4115-8550-9cd9f4530626|85738092-fa9b-4074-91cd-057f58e781f3",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|100160000|7049a629-0d09-471b-a28b-8fdb4244e29f|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|102700000|7f133b5c-6503-438e-a759-026d0d6649b6|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|105240000|603e21b2-02ec-481c-9ade-51ae3b493f67|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|107780000|db5ab65b-08e8-465f-a388-8334a5836262|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|110320000|79b41830-5137-4bf1-874f-4881740e10a9|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|77300000|46b95c98-045c-40d6-8059-5d4747c9ef18|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|79840000|e7b81b44-0f02-4e3a-99e9-e743a3ea9c50|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|82380000|01a54cbb-1374-414f-9397-f461e9f9f77c|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|84920000|2f9b6970-0376-44b1-8a51-11800dea26f6|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|87460000|62a966df-fd8c-4aa8-987b-9cf0e036d27e|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|90000000|6db6571e-e79c-469b-be8e-5830a8b3fe55|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|92540000|dc4f5992-4458-41d4-8ee2-0c7639326bea|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|95080000|c859139a-72c0-4c48-b3b7-3f762c55deb8|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "pth_inside_courtyard|117940000|97620000|dfeccbb9-b9be-4372-84cc-c596f1204c0f|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|106340000|75970000|83b08d31-61f2-49ff-be92-3ce04ed91b27|944baf4e-1734-4337-ac71-710758ea273e",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|109339999|76168997|45d5b69d-fc39-4025-b921-09218cc45481|825d8762-93ed-4ba2-bb3e-4f1cfa34c2c5",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|109340000|111650000|825d8762-93ed-4ba2-bb3e-4f1cfa34c2c5|88b4306b-6a5b-4015-87fe-9bdb05edfd36",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|109340000|75970000|41fd742c-c3fb-4e32-903e-7913b17eb461|83b08d31-61f2-49ff-be92-3ce04ed91b27",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|109340000|75970000|825d8762-93ed-4ba2-bb3e-4f1cfa34c2c5|83b08d31-61f2-49ff-be92-3ce04ed91b27",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|111320000|75970000|41fd742c-c3fb-4e32-903e-7913b17eb461|45d5b69d-fc39-4025-b921-09218cc45481",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|111320000|75970000|45d5b69d-fc39-4025-b921-09218cc45481|944baf4e-1734-4337-ac71-710758ea273e",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|112860000|111650000|7ea54c04-21f0-4af5-a9b2-da2a33bb4f73|88b4306b-6a5b-4015-87fe-9bdb05edfd36",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|112860000|75970000|41fd742c-c3fb-4e32-903e-7913b17eb461|a3046d60-138b-47d3-b35c-806eab464565",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|114400000|75970000|2f722562-e1e9-4445-9663-456a5c07ecc8|a3046d60-138b-47d3-b35c-806eab464565",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|116380000|111650000|0ea64793-6011-4a96-bf40-11ce3094e6bb|7ea54c04-21f0-4af5-a9b2-da2a33bb4f73",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|116380000|111650000|0ea64793-6011-4a96-bf40-11ce3094e6bb|944baf4e-1734-4337-ac71-710758ea273e",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|116380000|111650000|88b4306b-6a5b-4015-87fe-9bdb05edfd36|944baf4e-1734-4337-ac71-710758ea273e",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|116380000|75910000|944baf4e-1734-4337-ac71-710758ea273e|a3046d60-138b-47d3-b35c-806eab464565",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|116380000|75970000|0ea64793-6011-4a96-bf40-11ce3094e6bb|782c1e4e-1526-449e-8a67-b15433a8e6cf",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|116380000|76168997|0ea64793-6011-4a96-bf40-11ce3094e6bb|2f722562-e1e9-4445-9663-456a5c07ecc8",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ],
+        [
+          "silk_overlap|116400000|75970000|782c1e4e-1526-449e-8a67-b15433a8e6cf|a3046d60-138b-47d3-b35c-806eab464565",
+          "J1's plug pins sit inside U1's socket frame; layout B"
+        ]
+      ],
       "meta": {
         "version": 2
       },

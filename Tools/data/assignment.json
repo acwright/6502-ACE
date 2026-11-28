@@ -436,5 +436,12 @@
  "ACE|ACE SD Adapter Bottom|1.1|J7": "pinsocket-1x06-2.54-vertical",
  "ACE|ACE SD Adapter Bottom|1.1|J9": "pinsocket-1x06-2.54-vertical",
  "ACE|ACE SD Adapter Top|1.1|J8": "pinheader-1x06-2.54-vertical",
- "ACE|ACE SD Adapter Top|1.1|J10": "pinheader-1x06-2.54-vertical"
+ "ACE|ACE SD Adapter Top|1.1|J10": "pinheader-1x06-2.54-vertical",
+ "ACE|ACE Alliance RAM Patch|1.0|C1": "100nF|disc-p2.5",
+ "ACE|ACE Alliance RAM Patch|1.0|C2": "100nF|disc-p2.5",
+ "ACE|ACE Alliance RAM Patch|1.0|C3": "100nF|disc-p2.5",
+ "ACE|ACE Alliance RAM Patch|1.0|J1": "pinstrip-machined-1x64-2.54",
+ "ACE|ACE Alliance RAM Patch|1.0|U1": "AS6C62256|DIP-28_W15.24mm",
+ "ACE|ACE Alliance RAM Patch|1.0|U2": "74HCT245|DIP-20_W7.62mm",
+ "ACE|ACE Alliance RAM Patch|1.0|U3": "74HC00|DIP-14_W7.62mm"
 }
