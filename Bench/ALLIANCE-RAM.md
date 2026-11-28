@@ -163,11 +163,6 @@ Each of these was put to a test whose result rules it out, as the cause or as a 
 - **The cart, the CF card and the RTC as needed parts:** the base fails without them
   ([STEPS.md](logs/2026-11-24-buildup/STEPS.md)).
 - **A supply threshold near 5.0 V:** 4.85 V fails ([STEPS.md](logs/2026-11-24-buildup/STEPS.md)).
-- **The one-wire fix as a cure:** it failed `romreads` ([`logs/2026-11-23-scope/`](logs/2026-11-23-scope/)).
-- **`/CE` low across the address change, on its own:** the rig reproduces it exactly and is clean
-  ([T1](logs/2026-11-28-ramrig/T1/)).
-- **A disturbance on PHI2 at the CPU:** nothing comes before a miss (measured afterwards from the miss captures in
-  [`logs/2026-11-27-scoperom/`](logs/2026-11-27-scoperom/)).
 
 ## Not shown
 
@@ -178,6 +173,15 @@ Each of these was put to a test whose result rules it out, as the cause or as a 
 - **The Hitachi on the base machine.** Its clean runs were on fuller machines and in SCOPEROM's L2, never on 0X.
 - **Anything at 1 MHz** in these sessions: every run was at 2 MHz.
 - **Whether the address lines move at the RAM's pins during a bad read.** No address line was probed.
+- **The one-wire fix as a cure.** With it fitted, `romreads` failed in the first scope session
+  ([`logs/2026-11-23-scope/`](logs/2026-11-23-scope/)); but with the 1 MB cart in, `step4d` read clean with it and
+  failed without it in a same-session A/B. No board has used it since 2026-11-28.
+- **`/CE` low across the address change, on its own.** The rig reproduces it and was clean
+  ([T1](logs/2026-11-28-ramrig/T1/), [BRK](logs/2026-11-28-ramrig/BRK/)), which means only that the fault wasn't seen
+  on the rig.
+- **A disturbance on PHI2 at the CPU before a miss.** None was seen in the miss captures
+  ([`logs/2026-11-27-scoperom/`](logs/2026-11-27-scoperom/), measured afterwards), but only at the scope's 4 ns
+  sampling and with long ground clips.
 
 ## The theories, as hypotheses
 
