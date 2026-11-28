@@ -1,0 +1,36 @@
+{
+  "step": "0cfr485",
+  "closed": "2026-11-27T04:01:10.229Z",
+  "parts": "",
+  "vcc": {
+    "start": 4.85,
+    "end": 4.83,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr485-2026-11-27T03-30-31-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 206 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr485-2026-11-27T03-45-52-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 428 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A17's A/B/A after 0cfr475's clean step, middle leg: 4.85 V again (display 5.07 V; bench supply at J19). Both runs started by power-on, the runner waiting (A22). Draw 0.092 A in both runs; TP1-TP2 4.82 V during run B, 4.83 V at the end. FAIL as expected: run A ROMREADS 206 (all on page $FD: 100 read $FC for $FD, D0 or A8 1 read as 0; 106 unexplained), run B ROMREADS 428 (of the 400 recorded, 399 on $FD, 1 on $E7). By A17: the A/B/A goes on with 0cfr475 again, expecting clean."
+}

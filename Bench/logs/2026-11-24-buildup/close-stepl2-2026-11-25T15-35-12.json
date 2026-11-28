@@ -1,0 +1,34 @@
+{
+  "step": "l2",
+  "closed": "2026-11-25T15:35:12.681Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "stepl2-2026-11-25T15-03-42-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "stepl2-2026-11-25T15-16-45-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A7/A8 step 1: the latches out after -1L (U15, U21, U22 all out). Expected clean, but run B had 1 mismatch (pass 1753, $DB read as $FB: D5, with $00 before), so the step FAILS. The banked group isn't strictly needed. Start VCC the same as -1L's end (5.16). Both runs started without a reset"
+}

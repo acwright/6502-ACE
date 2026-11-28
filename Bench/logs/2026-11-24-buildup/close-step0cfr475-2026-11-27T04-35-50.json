@@ -1,0 +1,32 @@
+{
+  "step": "0cfr475",
+  "closed": "2026-11-27T04:35:50.590Z",
+  "parts": "",
+  "vcc": {
+    "start": 4.75,
+    "end": 4.72,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr475-2026-11-27T04-01-14-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr475-2026-11-27T04-17-27-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A17's A/B/A, last leg: 4.75 V again (display 4.98 V; bench supply at J19). Both runs started by power-on, the runner waiting (A22). Draw 0.090 A in both runs; TP1-TP2 4.74 V during run A, 4.71 V during run B, 4.72 V at the end with the output on (inside the 0.05 V rule). U1, U4 and X1 ran 0.01-0.04 V under their rated 4.75 V. CLEAN in both runs (0 mismatches, ROM sums right, 0 NMIs, no damaged output). A17's A/B/A holds: 4.75 V clean, 4.85 V fail (twice), 4.75 V clean. By A21 a clean run means only that the fault didn't show in it. Next per A17: 0cfr515, the return (expect a fail)."
+}

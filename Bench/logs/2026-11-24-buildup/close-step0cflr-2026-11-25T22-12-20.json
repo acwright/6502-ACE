@@ -1,0 +1,34 @@
+{
+  "step": "0cflr",
+  "closed": "2026-11-25T22:12:20.196Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cflr-2026-11-25T21-36-21-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cflr-2026-11-25T21-49-21-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "the ROM sums differ between the two readings (98EE A216, then 98EE A1A8; the image's 98EE A1A8): a read fault before the first pass"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A13 step 2: 0CFL + U18 (base, Alliance, 1 MB cart, CF adapter and card, U21, U22, the RTC). Run A clean; run B failed on the ROM sums before the first pass ($C000-$FFFF read A216, then A1A8; every section clean): FAIL. The talkers, VIA and ATmega aren't needed; 0CFLR is the smallest failing machine. Start VCC the same as the last step's end (5.16). Run A started without a reset; run B only after a J18 reset"
+}

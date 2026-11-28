@@ -1,0 +1,1297 @@
+{
+  "step": "-1l",
+  "seed": "B",
+  "label": "",
+  "parts": "(not a BUILDUP.md step: HW $FC, the cart in)",
+  "hw_expected": "$FC",
+  "cart": true,
+  "started": "2026-11-25T19:56:13.960Z",
+  "finished": "2026-11-25T20:09:15.473Z",
+  "ended_on": "the end mark",
+  "program": {
+    "file": "checker/build/checker-B.prg",
+    "sha256": "dfa96be3b77ddbeffd46cd9bba33ce5502dd80f1d39e4a34bf5858b660c12cc8",
+    "k0": "3A7E",
+    "seed": "5EED"
+  },
+  "host_sha256": "b30f3e5e6e6ecef6407eec223827baebf9f43186e8d5ced600f6ee658ba4307b",
+  "frozen": "2026-11-24T07:10:42.902Z",
+  "valid": true,
+  "verdict": "fail",
+  "outcome": "completed",
+  "core": "fail",
+  "devices": "clean",
+  "output_only": false,
+  "invalid": [],
+  "failures": [
+    "section 1 (ROMREADS): 80 mismatches"
+  ],
+  "failure_kinds": [
+    "core"
+  ],
+  "anomalies": [],
+  "hw": "$FC",
+  "passes_done": 2048,
+  "total_mismatches": 80,
+  "damaged_lines": 0,
+  "nmis": 0,
+  "cf_not_ready": 0,
+  "rom_sums": "98EE A1A8 98EE A1A8 K",
+  "brk": null,
+  "sections": {
+    "1": {
+      "name": "ROMREADS",
+      "chances": 67108864,
+      "fails": 80,
+      "sum": "0000"
+    },
+    "2": {
+      "name": "PTR-ROM",
+      "chances": 1048576,
+      "fails": 0,
+      "sum": "4E64"
+    },
+    "3": {
+      "name": "PTR-RAM",
+      "chances": 524288,
+      "fails": 0,
+      "sum": "BC68"
+    },
+    "4": {
+      "name": "OPND-ROM",
+      "chances": 1048576,
+      "fails": 0,
+      "sum": "2D0C"
+    },
+    "5": {
+      "name": "OPND-RAM",
+      "chances": 524288,
+      "fails": 0,
+      "sum": "4225"
+    },
+    "6": {
+      "name": "RMW",
+      "chances": 262144,
+      "fails": 0,
+      "sum": "6E4F"
+    },
+    "7": {
+      "name": "WRITE",
+      "chances": 262144,
+      "fails": 0,
+      "sum": "73AE"
+    },
+    "8": {
+      "name": "STACK",
+      "chances": 294912,
+      "fails": 0,
+      "sum": "FAAC"
+    },
+    "9": {
+      "name": "FLOW-ROM",
+      "chances": 131072,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "10": {
+      "name": "VIA",
+      "chances": 32768,
+      "fails": 0,
+      "sum": "BB50"
+    },
+    "11": {
+      "name": "RTC",
+      "chances": 65536,
+      "fails": 0,
+      "sum": "A853"
+    },
+    "12": {
+      "name": "CF",
+      "chances": 32768,
+      "fails": 0,
+      "sum": "3135"
+    },
+    "13": {
+      "name": "VDP",
+      "chances": 32768,
+      "fails": 0,
+      "sum": "7D84"
+    },
+    "14": {
+      "name": "BANK",
+      "chances": 0,
+      "fails": 0,
+      "sum": "0000"
+    }
+  },
+  "kinds": {
+    "ROMREADS:  read: unexplained: every read matches the image": 56,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB3A holds $FB) (3 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB18 holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB60 holds $FB) (5 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBA9 holds $FB) (5 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBC3 holds $FB) (5 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBE4 holds $FB) (5 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB42 holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB4B holds $FB) (2 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB72 holds $FB) or A15 1 read as 0 ($5B72 holds $FB) (2 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBD1 holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB5D holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB41 holds $FB) (7 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB68 holds $FB) (3 data bits differ)": 1,
+    "ROMREADS: first read: data D7 0 read as 1, or address A13 0 read as 1 ($FBB2 holds $FB)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBCC holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBBD holds $FB) (3 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB0C holds $FB) (7 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBEC holds $FB) (3 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB05 holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB56 holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB11 holds $FB) (5 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB39 holds $FB) (4 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FB6A holds $FB) (2 data bits differ)": 1,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBF1 holds $FB) (2 data bits differ)": 1
+  },
+  "records": [
+    {
+      "section": "ROMREADS",
+      "pass": 1,
+      "address": "$DBD8",
+      "record": "6F 00 6F 00 B1",
+      "expected": "$6F",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 38,
+      "address": "$DBBD",
+      "record": "AA 00 AA 00 B1",
+      "expected": "$AA",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 64,
+      "address": [
+        "A13 0 read as 1 ($FB3A holds $FB)"
+      ],
+      "record": "FB 00 B2 00 B1",
+      "expected": "$B2",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 73,
+      "bits": [
+        "D0 0 read as 1",
+        "D3 0 read as 1",
+        "D6 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB3A holds $FB) (3 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 126,
+      "address": "$DB34",
+      "record": "2C 00 2C 00 B1",
+      "expected": "$2C",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 163,
+      "address": "$DB6D",
+      "record": "8A 00 8A 00 B1",
+      "expected": "$8A",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 182,
+      "address": [
+        "A13 0 read as 1 ($FB18 holds $FB)"
+      ],
+      "record": "FB 00 B5 00 B1",
+      "expected": "$B5",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 78,
+      "bits": [
+        "D1 0 read as 1",
+        "D3 0 read as 1",
+        "D6 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB18 holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 248,
+      "address": "$DBD4",
+      "record": "4E 00 4E 00 B1",
+      "expected": "$4E",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 249,
+      "address": "$DB8F",
+      "record": "0D 00 0D 00 B1",
+      "expected": "$0D",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 257,
+      "address": "$DB6E",
+      "record": "AE 00 AE 00 B1",
+      "expected": "$AE",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 266,
+      "address": "$DB20",
+      "record": "36 00 36 00 B1",
+      "expected": "$36",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 270,
+      "address": "$DBC7",
+      "record": "21 00 21 00 B1",
+      "expected": "$21",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 300,
+      "address": "$DB48",
+      "record": "2B 00 2B 00 B1",
+      "expected": "$2B",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 300,
+      "address": "$DB62",
+      "record": "C2 00 C2 00 B1",
+      "expected": "$C2",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 309,
+      "address": "$DB99",
+      "record": "92 00 92 00 B1",
+      "expected": "$92",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 331,
+      "address": "$DBAA",
+      "record": "04 00 04 00 B1",
+      "expected": "$04",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 336,
+      "address": [
+        "A13 0 read as 1 ($FB60 holds $FB)"
+      ],
+      "record": "FB 00 18 00 B1",
+      "expected": "$18",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 227,
+      "bits": [
+        "D0 0 read as 1",
+        "D1 0 read as 1",
+        "D5 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB60 holds $FB) (5 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 350,
+      "address": [
+        "A13 0 read as 1 ($FBA9 holds $FB)"
+      ],
+      "record": "FB 00 3C 00 B1",
+      "expected": "$3C",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 199,
+      "bits": [
+        "D0 0 read as 1",
+        "D1 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBA9 holds $FB) (5 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 380,
+      "address": [
+        "A13 0 read as 1 ($FBC3 holds $FB)"
+      ],
+      "record": "FB 00 74 00 B1",
+      "expected": "$74",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 143,
+      "bits": [
+        "D0 0 read as 1",
+        "D1 0 read as 1",
+        "D3 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBC3 holds $FB) (5 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 404,
+      "address": [
+        "A13 0 read as 1 ($FBE4 holds $FB)"
+      ],
+      "record": "FB 00 42 00 B1",
+      "expected": "$42",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 185,
+      "bits": [
+        "D0 0 read as 1",
+        "D3 0 read as 1",
+        "D4 0 read as 1",
+        "D5 0 read as 1",
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBE4 holds $FB) (5 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 439,
+      "address": [
+        "A13 0 read as 1 ($FB42 holds $FB)"
+      ],
+      "record": "FB 00 1A 00 B1",
+      "expected": "$1A",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 225,
+      "bits": [
+        "D0 0 read as 1",
+        "D5 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB42 holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 472,
+      "address": "$DB61",
+      "record": "A8 00 A8 00 B1",
+      "expected": "$A8",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 503,
+      "address": [
+        "A13 0 read as 1 ($FB4B holds $FB)"
+      ],
+      "record": "FB 00 7F 00 B1",
+      "expected": "$7F",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 132,
+      "bits": [
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB4B holds $FB) (2 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 573,
+      "address": [
+        "A13 0 read as 1 ($FB72 holds $FB)",
+        "A15 1 read as 0 ($5B72 holds $FB)"
+      ],
+      "record": "FB 00 3B 00 B1",
+      "expected": "$3B",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 192,
+      "bits": [
+        "D6 0 read as 1",
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB72 holds $FB) or A15 1 read as 0 ($5B72 holds $FB) (2 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 643,
+      "address": [
+        "A13 0 read as 1 ($FBD1 holds $FB)"
+      ],
+      "record": "FB 00 75 00 B1",
+      "expected": "$75",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 142,
+      "bits": [
+        "D1 0 read as 1",
+        "D3 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBD1 holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 677,
+      "address": "$DB48",
+      "record": "2B 00 2B 00 B1",
+      "expected": "$2B",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 714,
+      "address": "$DB68",
+      "record": "5F 00 5F 00 B1",
+      "expected": "$5F",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 734,
+      "address": [
+        "A13 0 read as 1 ($FB5D holds $FB)"
+      ],
+      "record": "FB 00 D6 00 B1",
+      "expected": "$D6",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 45,
+      "bits": [
+        "D0 0 read as 1",
+        "D3 0 read as 1",
+        "D5 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB5D holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 745,
+      "address": "$DB02",
+      "record": "29 00 29 00 B1",
+      "expected": "$29",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 761,
+      "address": "$DB57",
+      "record": "B3 00 B3 00 B1",
+      "expected": "$B3",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 770,
+      "address": "$DB4B",
+      "record": "7F 00 7F 00 B1",
+      "expected": "$7F",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 783,
+      "address": [
+        "A13 0 read as 1 ($FB41 holds $FB)"
+      ],
+      "record": "FB 00 0C 00 B1",
+      "expected": "$0C",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 247,
+      "bits": [
+        "D0 0 read as 1",
+        "D1 0 read as 1",
+        "D4 0 read as 1",
+        "D5 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB41 holds $FB) (7 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 855,
+      "address": "$DBF5",
+      "record": "39 00 39 00 B1",
+      "expected": "$39",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 864,
+      "address": [
+        "A13 0 read as 1 ($FB68 holds $FB)"
+      ],
+      "record": "FB 00 5F 00 B1",
+      "expected": "$5F",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 164,
+      "bits": [
+        "D5 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB68 holds $FB) (3 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 887,
+      "address": "$DB06",
+      "record": "2D 00 2D 00 B1",
+      "expected": "$2D",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 903,
+      "address": [
+        "A13 0 read as 1 ($FBB2 holds $FB)"
+      ],
+      "record": "FB 00 7B 00 B1",
+      "expected": "$7B",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 128,
+      "bits": [
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: data D7 0 read as 1, or address A13 0 read as 1 ($FBB2 holds $FB)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 909,
+      "address": "$DB2B",
+      "record": "74 00 74 00 B1",
+      "expected": "$74",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 922,
+      "address": "$DBC8",
+      "record": "99 00 99 00 B1",
+      "expected": "$99",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 962,
+      "address": "$DBFD",
+      "record": "9E 00 9E 00 B1",
+      "expected": "$9E",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 989,
+      "address": "$DB2A",
+      "record": "4A 00 4A 00 B1",
+      "expected": "$4A",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 995,
+      "address": [
+        "A13 0 read as 1 ($FBCC holds $FB)"
+      ],
+      "record": "FB 00 A7 00 B1",
+      "expected": "$A7",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 92,
+      "bits": [
+        "D3 0 read as 1",
+        "D4 0 read as 1",
+        "D6 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBCC holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1119,
+      "address": "$DB42",
+      "record": "1A 00 1A 00 B1",
+      "expected": "$1A",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1119,
+      "address": "$DBEF",
+      "record": "75 00 75 00 B1",
+      "expected": "$75",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1124,
+      "address": "$DB19",
+      "record": "42 00 42 00 B1",
+      "expected": "$42",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1140,
+      "address": "$DB8F",
+      "record": "0D 00 0D 00 B1",
+      "expected": "$0D",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1216,
+      "address": "$DB64",
+      "record": "C4 00 C4 00 B1",
+      "expected": "$C4",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1225,
+      "address": "$DBF8",
+      "record": "B8 00 B8 00 B1",
+      "expected": "$B8",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1229,
+      "address": "$DB76",
+      "record": "10 00 10 00 B1",
+      "expected": "$10",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1241,
+      "address": [
+        "A13 0 read as 1 ($FBBD holds $FB)"
+      ],
+      "record": "FB 00 AA 00 B1",
+      "expected": "$AA",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 81,
+      "bits": [
+        "D0 0 read as 1",
+        "D4 0 read as 1",
+        "D6 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBBD holds $FB) (3 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1298,
+      "address": "$DBE2",
+      "record": "00 00 00 00 B1",
+      "expected": "$00",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1305,
+      "address": [
+        "A13 0 read as 1 ($FB0C holds $FB)"
+      ],
+      "record": "FB 00 0C 00 B1",
+      "expected": "$0C",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 247,
+      "bits": [
+        "D0 0 read as 1",
+        "D1 0 read as 1",
+        "D4 0 read as 1",
+        "D5 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB0C holds $FB) (7 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1326,
+      "address": [
+        "A13 0 read as 1 ($FBEC holds $FB)"
+      ],
+      "record": "FB 00 7D 00 B1",
+      "expected": "$7D",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 134,
+      "bits": [
+        "D1 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBEC holds $FB) (3 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1348,
+      "address": "$DB02",
+      "record": "29 00 29 00 B1",
+      "expected": "$29",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1351,
+      "address": [
+        "A13 0 read as 1 ($FB05 holds $FB)"
+      ],
+      "record": "FB 00 23 00 B1",
+      "expected": "$23",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 216,
+      "bits": [
+        "D3 0 read as 1",
+        "D4 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB05 holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1419,
+      "address": "$DBD7",
+      "record": "C1 00 C1 00 B1",
+      "expected": "$C1",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1424,
+      "address": "$DB89",
+      "record": "3F 00 3F 00 B1",
+      "expected": "$3F",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1516,
+      "address": "$DBAC",
+      "record": "C6 00 C6 00 B1",
+      "expected": "$C6",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1536,
+      "address": "$DBF7",
+      "record": "19 00 19 00 B1",
+      "expected": "$19",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1554,
+      "address": [
+        "A13 0 read as 1 ($FB56 holds $FB)"
+      ],
+      "record": "FB 00 37 00 B1",
+      "expected": "$37",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 204,
+      "bits": [
+        "D3 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB56 holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1558,
+      "address": "$DBA7",
+      "record": "65 00 65 00 B1",
+      "expected": "$65",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1559,
+      "address": "$DB61",
+      "record": "A8 00 A8 00 B1",
+      "expected": "$A8",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1649,
+      "address": "$DB6E",
+      "record": "AE 00 AE 00 B1",
+      "expected": "$AE",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1650,
+      "address": "$DB33",
+      "record": "49 00 49 00 B1",
+      "expected": "$49",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1719,
+      "address": [
+        "A13 0 read as 1 ($FB11 holds $FB)"
+      ],
+      "record": "FB 00 3C 00 B1",
+      "expected": "$3C",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 199,
+      "bits": [
+        "D0 0 read as 1",
+        "D1 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1",
+        "D2 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB11 holds $FB) (5 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1729,
+      "address": "$DB92",
+      "record": "8B 00 8B 00 B1",
+      "expected": "$8B",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1804,
+      "address": "$DBA0",
+      "record": "CF 00 CF 00 B1",
+      "expected": "$CF",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1837,
+      "address": "$DBC8",
+      "record": "99 00 99 00 B1",
+      "expected": "$99",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1851,
+      "address": "$DB12",
+      "record": "B1 00 B1 00 B1",
+      "expected": "$B1",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1863,
+      "address": [
+        "A13 0 read as 1 ($FB39 holds $FB)"
+      ],
+      "record": "FB 00 32 00 B1",
+      "expected": "$32",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 201,
+      "bits": [
+        "D0 0 read as 1",
+        "D3 0 read as 1",
+        "D6 0 read as 1",
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB39 holds $FB) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1884,
+      "address": [
+        "A13 0 read as 1 ($FB6A holds $FB)"
+      ],
+      "record": "FB 00 DA 00 B1",
+      "expected": "$DA",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 33,
+      "bits": [
+        "D0 0 read as 1",
+        "D5 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FB6A holds $FB) (2 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1904,
+      "address": "$DB97",
+      "record": "1A 00 1A 00 B1",
+      "expected": "$1A",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1904,
+      "address": "$DBF0",
+      "record": "D3 00 D3 00 B1",
+      "expected": "$D3",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1922,
+      "address": "$DBAE",
+      "record": "76 00 76 00 B1",
+      "expected": "$76",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1932,
+      "address": "$DB2A",
+      "record": "4A 00 4A 00 B1",
+      "expected": "$4A",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1959,
+      "address": "$DB9D",
+      "record": "A7 00 A7 00 B1",
+      "expected": "$A7",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1965,
+      "address": "$DB7C",
+      "record": "4B 00 4B 00 B1",
+      "expected": "$4B",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1965,
+      "address": "$DBCF",
+      "record": "6F 00 6F 00 B1",
+      "expected": "$6F",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1977,
+      "address": "$DBC2",
+      "record": "88 00 88 00 B1",
+      "expected": "$88",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 2026,
+      "address": "$DB98",
+      "record": "90 00 90 00 B1",
+      "expected": "$90",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 2026,
+      "address": [
+        "A13 0 read as 1 ($FBF1 holds $FB)"
+      ],
+      "record": "FB 00 3B 00 B1",
+      "expected": "$3B",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 192,
+      "bits": [
+        "D6 0 read as 1",
+        "D7 0 read as 1"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBF1 holds $FB) (2 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 2042,
+      "address": "$DBBF",
+      "record": "52 00 52 00 B1",
+      "expected": "$52",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    }
+  ]
+}

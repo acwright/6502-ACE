@@ -1,0 +1,32 @@
+{
+  "step": "-1l512",
+  "closed": "2026-11-25T17:08:39.353Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1l512-2026-11-25T16-39-59-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1l512-2026-11-25T16-53-03-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A8 step 3: -1L's machine with the 512 KB cart (CartReads-512K.crt, verified) in place of the 1 MB. Clean (0, 0), where the 1 MB gave 1583 and 1595 just before. Start VCC the same as -1L's end (5.16). Both runs started without a reset"
+}

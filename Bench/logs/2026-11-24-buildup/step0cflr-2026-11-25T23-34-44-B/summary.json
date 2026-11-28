@@ -1,0 +1,149 @@
+{
+  "step": "0cflr",
+  "seed": "B",
+  "label": "",
+  "parts": "(not a BUILDUP.md step: HW $1C, the cart in)",
+  "hw_expected": "$1C",
+  "cart": true,
+  "started": "2026-11-25T23:34:44.601Z",
+  "finished": "2026-11-25T23:47:36.851Z",
+  "ended_on": "the end mark",
+  "program": {
+    "file": "checker/build/checker-B.prg",
+    "sha256": "dfa96be3b77ddbeffd46cd9bba33ce5502dd80f1d39e4a34bf5858b660c12cc8",
+    "k0": "3A7E",
+    "seed": "5EED"
+  },
+  "host_sha256": "b30f3e5e6e6ecef6407eec223827baebf9f43186e8d5ced600f6ee658ba4307b",
+  "frozen": "2026-11-24T07:10:42.902Z",
+  "valid": true,
+  "verdict": "fail",
+  "outcome": "completed",
+  "core": "fail",
+  "devices": "clean",
+  "output_only": false,
+  "invalid": [],
+  "failures": [
+    "section 7 (WRITE): 1 mismatches",
+    "section 7 (WRITE): sum D3CE, the oracle's 73AE"
+  ],
+  "failure_kinds": [
+    "core",
+    "core"
+  ],
+  "anomalies": [],
+  "hw": "$1C",
+  "passes_done": 2048,
+  "total_mismatches": 1,
+  "damaged_lines": 0,
+  "nmis": 0,
+  "cf_not_ready": 0,
+  "rom_sums": "98EE A1A8 98EE A1A8 K",
+  "brk": null,
+  "sections": {
+    "1": {
+      "name": "ROMREADS",
+      "chances": 67108864,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "2": {
+      "name": "PTR-ROM",
+      "chances": 1048576,
+      "fails": 0,
+      "sum": "4E64"
+    },
+    "3": {
+      "name": "PTR-RAM",
+      "chances": 524288,
+      "fails": 0,
+      "sum": "BC68"
+    },
+    "4": {
+      "name": "OPND-ROM",
+      "chances": 1048576,
+      "fails": 0,
+      "sum": "2D0C"
+    },
+    "5": {
+      "name": "OPND-RAM",
+      "chances": 524288,
+      "fails": 0,
+      "sum": "4225"
+    },
+    "6": {
+      "name": "RMW",
+      "chances": 262144,
+      "fails": 0,
+      "sum": "6E4F"
+    },
+    "7": {
+      "name": "WRITE",
+      "chances": 262144,
+      "fails": 1,
+      "sum": "D3CE"
+    },
+    "8": {
+      "name": "STACK",
+      "chances": 294912,
+      "fails": 0,
+      "sum": "FAAC"
+    },
+    "9": {
+      "name": "FLOW-ROM",
+      "chances": 131072,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "10": {
+      "name": "VIA",
+      "chances": 0,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "11": {
+      "name": "RTC",
+      "chances": 65536,
+      "fails": 0,
+      "sum": "A853"
+    },
+    "12": {
+      "name": "CF",
+      "chances": 32768,
+      "fails": 0,
+      "sum": "3135"
+    },
+    "13": {
+      "name": "VDP",
+      "chances": 0,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "14": {
+      "name": "BANK",
+      "chances": 0,
+      "fails": 0,
+      "sum": "0000"
+    }
+  },
+  "kinds": {
+    "WRITE: a wrong read-back (the cell holds the right value): data D5 0 read as 1": 1
+  },
+  "records": [
+    {
+      "section": "WRITE",
+      "pass": 1432,
+      "address": "$0098",
+      "record": "FB DB DB 1A 94",
+      "expected": "$DB",
+      "index": "$1A",
+      "opcode": "STY zp,X",
+      "flipped": 32,
+      "bits": [
+        "D5 0 read as 1"
+      ],
+      "kind": "a wrong read-back (the cell holds the right value): data D5 0 read as 1",
+      "lost": false
+    }
+  ]
+}

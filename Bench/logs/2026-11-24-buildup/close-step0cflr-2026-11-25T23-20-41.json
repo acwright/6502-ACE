@@ -1,0 +1,32 @@
+{
+  "step": "0cflr",
+  "closed": "2026-11-25T23:20:41.467Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cflr-2026-11-25T22-43-37-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cflr-2026-11-25T22-56-35-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A13: 0CFLR's A/B/A, last leg: U18 back in after 0CFL. Clean (0, 0): the A/B/A didn't repeat 0CFLR's first fail (one ROM-sum read). Start VCC the same as 0CFL's end (5.18). Run A started without a reset; run B only after a J18 reset"
+}

@@ -1,0 +1,36 @@
+{
+  "step": "-1l",
+  "closed": "2026-11-25T16:39:58.555Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1l-2026-11-25T16-11-05-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1583 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1l-2026-11-25T16-24-25-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1595 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A8 step 2: U21 and U22 back in after L2 (the latches' A/B/A, third leg). Fails again (1583, 1595), pages $DB and $D7. The latches raise the rate about a thousandfold (L2: 0-1 a run). Start VCC the same as the L2 rerun's end (5.16). Both runs started without a reset"
+}

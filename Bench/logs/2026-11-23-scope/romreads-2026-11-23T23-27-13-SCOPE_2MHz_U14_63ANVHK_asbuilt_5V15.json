@@ -1,0 +1,88 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 14,
+  "pages": {
+    "CF": 14
+  },
+  "progress": [
+    [
+      128,
+      1
+    ],
+    [
+      256,
+      2
+    ],
+    [
+      384,
+      2
+    ],
+    [
+      512,
+      4
+    ],
+    [
+      640,
+      4
+    ],
+    [
+      768,
+      5
+    ],
+    [
+      896,
+      5
+    ],
+    [
+      1024,
+      6
+    ],
+    [
+      1152,
+      7
+    ],
+    [
+      1280,
+      8
+    ],
+    [
+      1408,
+      8
+    ],
+    [
+      1536,
+      9
+    ],
+    [
+      1664,
+      10
+    ],
+    [
+      1792,
+      12
+    ],
+    [
+      1920,
+      13
+    ],
+    [
+      2048,
+      14
+    ]
+  ],
+  "records": 14,
+  "kinds": {
+    "ldaReadFlipped": 7,
+    "ldaReadFF": 0,
+    "ldaReadOther": 1,
+    "cmpWasWrong": 6
+  },
+  "others": [
+    "CF78: read 50, true 02, A13-flipped E3"
+  ],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "SCOPE_2MHz_U14-63ANVHK_asbuilt_5V15",
+  "started": "2026-11-23T23:27:13.191Z",
+  "finished": "2026-11-23T23:32:06.337Z"
+}

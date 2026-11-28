@@ -1,0 +1,40 @@
+{
+  "step": "-1c",
+  "closed": "2026-11-25T00:43:51.902Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1c-2026-11-24T23-54-38-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1833 mismatches",
+        "section 7 (WRITE): 1 mismatches",
+        "section 7 (WRITE): sum C11A, the oracle's 01FA"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1c-2026-11-25T00-08-02-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1811 mismatches",
+        "section 7 (WRITE): 1 mismatches",
+        "section 7 (WRITE): sum 93CE, the oracle's 73AE"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A6 A/B/A, last leg: U15, U21, U22 back in. Fails again (1833 + 1 WRITE, 1811 + 1 WRITE). The banked group is confirmed needed. Run B started only after a J18 reset"
+}

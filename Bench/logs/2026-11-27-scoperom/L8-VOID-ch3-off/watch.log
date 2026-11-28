@@ -1,0 +1,17 @@
+2026-11-27T22:44:10Z  leg L8: 2 MHz; parts: U1 the second WDC W65C02S6TPG-14 (the change; owner's photo: A6F180.2 2349G002, the same markings as the first CPU); U7 Alliance AS6C62256-55PCN 2303 lot CU35010B0862G (as built, not moved since L6); U14 TI SN74HC00N 54AG5VM G4 (as built, back from L6); U8 scope ROM scoperom.bin (a301ae63) on an AT28C256; no cart; J1 2 MHz; SW69 all closed; probes on D5: CH1 U1 pin 37, CH2 U1 pin 28 (both re-clipped), CH3 U7 pin 17; ROM a301ae63a1f534cb02e9396837a49d0c2f0987dbf2f66d6a141a0a9ac9581025
+2026-11-27T22:44:15Z  scope: RIGOL TECHNOLOGIES,DS1104Z,DS1ZA182913387,00.04.04.SP4; sample rate 2.500000e+08
+2026-11-27T22:44:15Z  waiting for the heartbeat (power on now)
+2026-11-27T22:44:31Z  capture 1: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.099 V
+2026-11-27T22:44:31Z  heartbeat seen
+2026-11-27T22:44:39Z  capture 2: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.125 V
+2026-11-27T22:44:48Z  capture 3: ref mode, class ref, pulse 7.535 us (15.071 cycles), PHI2 high 5.100 V
+2026-11-27T22:44:56Z  capture 4: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.121 V
+2026-11-27T22:45:04Z  capture 5: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.122 V
+2026-11-27T22:45:12Z  capture 6: ref mode, class ref, pulse 7.536 us (15.071 cycles), PHI2 high 5.103 V
+2026-11-27T22:45:20Z  capture 7: ref mode, class ref, pulse 7.536 us (15.073 cycles), PHI2 high 5.125 V
+2026-11-27T22:45:29Z  capture 8: ref mode, class ref, pulse 7.537 us (15.073 cycles), PHI2 high 5.122 V
+2026-11-27T22:45:37Z  capture 9: ref mode, class ref, pulse 7.537 us (15.073 cycles), PHI2 high 5.126 V
+2026-11-27T22:45:45Z  capture 10: ref mode, class ref, pulse 7.536 us (15.071 cycles), PHI2 high 5.124 V
+2026-11-27T22:45:45Z  start: 9 reference captures
+2026-11-27T22:45:46Z  watching for misses: limit 60 min, a heartbeat check every 5 min
+2026-11-27T22:46:01Z  interrupted

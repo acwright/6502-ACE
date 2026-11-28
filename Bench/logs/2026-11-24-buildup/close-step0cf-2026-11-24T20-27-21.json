@@ -1,0 +1,32 @@
+{
+  "step": "0cf",
+  "closed": "2026-11-24T20:27:21.184Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.17,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cf-2026-11-24T19-51-18-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cf-2026-11-24T20-04-11-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A4 test 2: the base + the cart + the CF adapter and card, Alliance in U7. Clean: the three are needed but not enough. Start VCC 0.03 V above the last step's (-1C, 5.15). Run B started without a reset"
+}

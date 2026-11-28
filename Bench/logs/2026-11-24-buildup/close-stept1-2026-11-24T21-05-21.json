@@ -1,0 +1,32 @@
+{
+  "step": "t1",
+  "closed": "2026-11-24T21:05:21.836Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "stept1-2026-11-24T20-31-14-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "stept1-2026-11-24T20-44-11-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A6 T1: 0CF + U9, U3 with U20, the VGA cable. Clean: the talkers aren't enough. Start VCC 0.02 V below 0CF's. Run B started only after a J18 reset (ACE silent after run A)"
+}

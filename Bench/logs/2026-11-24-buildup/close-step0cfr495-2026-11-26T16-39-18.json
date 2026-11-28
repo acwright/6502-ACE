@@ -1,0 +1,32 @@
+{
+  "step": "0cfr495",
+  "closed": "2026-11-26T16:39:18.478Z",
+  "parts": "",
+  "vcc": {
+    "start": 4.95,
+    "end": 4.94,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr495-2026-11-26T16-11-05-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr495-2026-11-26T16-24-23-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A20 level 3 (A17 step 3): 4.95 V at TP1-TP2 (4.94 at the end), the supply's display 5.17 V. Draw 0.094 A during run A (owner). CLEAN in both runs (0 mismatches, ROM sums right): the first clean step on 0CFR, after 15 failing runs of 15 (10 on the brick, 5 at 5.15 and 5.05 V). By A21 it means only that the fault didn't show in these two runs. Run A was the first run started by A20's power-on rule (output on when told, U18's power-on reset); run B started by J18 when told, after 10 s of silence. A22 (owner): its A/B/A, 0cfr505 again then 0cfr495 again, with every run started by power-on"
+}

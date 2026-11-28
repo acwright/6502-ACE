@@ -1,0 +1,32 @@
+{
+  "step": "0cflv",
+  "closed": "2026-11-25T21:04:43.361Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cflv-2026-11-25T20-29-18-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cflv-2026-11-25T20-42-17-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A10: 0CFLT + U2 and U6 (the VIA and ATmega), the RTC out (= -1L without U18). Clean (0, 0): the RTC is needed with the rest (-1L, this plus U18, failed). Start VCC the same as -1L's end (5.16). Both runs started without a reset"
+}

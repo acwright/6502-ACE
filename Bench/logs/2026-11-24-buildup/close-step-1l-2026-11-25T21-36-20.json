@@ -1,0 +1,36 @@
+{
+  "step": "-1l",
+  "closed": "2026-11-25T21:36:20.622Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1l-2026-11-25T21-05-43-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 158 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1l-2026-11-25T21-18-52-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 158 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A13 step 1: U18 back in after 0CFLV (the RTC's A/B/A, third leg). Fails: the RTC is needed (-1L fail, 0CFLV clean, -1L fail). Start VCC the same as 0CFLV's end (5.16). Run A started without a reset; run B only after a J18 reset"
+}

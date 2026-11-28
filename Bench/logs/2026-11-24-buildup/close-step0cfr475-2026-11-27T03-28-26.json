@@ -1,0 +1,32 @@
+{
+  "step": "0cfr475",
+  "closed": "2026-11-27T03:28:26.745Z",
+  "parts": "",
+  "vcc": {
+    "start": 4.75,
+    "end": 4.72,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr475-2026-11-27T02-54-33-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr475-2026-11-27T03-10-39-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A20 level 5 (A17): 4.75 V at TP1-TP2, the supply's display 4.97 V; bench supply at J19. Both runs started by power-on, the runner waiting (A22). Draw 0.091 A in run A, 0.090 A in run B. TP1-TP2 4.72 V during run B and at the end, the display steady at 4.97 V (the loss is between the supply and the board); so in run B U1, U4 and X1 ran just under their rated 4.75 V. CLEAN in both runs (0 mismatches, ROM sums right, 0 NMIs, CF ready, no damaged output). By A21: the fault didn't show in these two runs; 4.95 V's first clean step failed on its repeat. A17 for a clean level: A/B/A, 0cfr485 again (expect fail) then 0cfr475 again (expect clean), then the 5.15 V return; every run by power-on (A22)."
+}

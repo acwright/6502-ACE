@@ -1,0 +1,36 @@
+{
+  "step": "0cfr",
+  "closed": "2026-11-26T02:53:48.390Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr-2026-11-26T02-23-38-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 102 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr-2026-11-26T02-39-34-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 66 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A16 step 4: the 1 MB cart back after 0CFR512. Fails (ROMREADS in both runs). Run B's first attempt never loaded (the loader refused XMODEM block 3 ten times; no summary, not counted); repeated after a J18 reset. Start VCC the same as 0CFR512's end (5.18). Run A only after a J18 reset"
+}

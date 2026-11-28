@@ -1,0 +1,13 @@
+2026-11-28T12:05:12.532Z # riglog: /dev/cu.usbmodem112301, 1,000,000 baud, termios, IOSSIOSPEED 1,000,000
+2026-11-28T12:05:13.425Z RR normal start v1.0
+2026-11-28T12:06:13.503Z RR normal n=464 r=14966784 sb=00 sc=00 j9=FF l=0 t=0 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:07:13.577Z RR normal n=928 r=29933568 sb=00 sc=00 j9=FF l=0 t=910 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:08:13.655Z RR normal n=1392 r=44900352 sb=00 sc=00 j9=FF l=0 t=959 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:09:13.733Z RR normal n=1856 r=59867136 sb=00 sc=00 j9=FF l=0 t=956 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:10:13.806Z RR normal n=2320 r=74833920 sb=00 sc=00 j9=FF l=0 t=965 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:11:13.884Z RR normal n=2784 r=89800704 sb=00 sc=00 j9=FF l=0 t=954 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:12:13.962Z RR normal n=3248 r=104767488 sb=00 sc=00 j9=FF l=0 t=955 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:13:14.035Z RR normal n=3712 r=119734272 sb=00 sc=00 j9=FF l=0 t=966 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:14:12.605Z # riglog: asked for a final line
+2026-11-28T12:14:12.819Z RR normal n=4166 r=134378496 sb=00 sc=00 j9=FF l=0 t=955 q=Q b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:14:12.820Z # riglog: closed

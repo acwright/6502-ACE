@@ -1,0 +1,71 @@
+[
+ {
+  "capture": 0,
+  "label": "rwb-pin9-fixed",
+  "cycles": 239,
+  "phi2_high_ns_mean": 250.7,
+  "phi2_high_ns_range": [
+   248.0,
+   252.0
+  ],
+  "ch4_during_phi2_high": {
+   "H": 230,
+   "L": 9
+  },
+  "ch4_during_phi2_low": {
+   "H": 230,
+   "L": 9
+  },
+  "ch4_min_max": [
+   -1.87,
+   6.78
+  ],
+  "first24 (PHI2-high,PHI2-low)": "HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH "
+ },
+ {
+  "capture": 1,
+  "label": "rwb-pin9-fixed",
+  "cycles": 239,
+  "phi2_high_ns_mean": 250.8,
+  "phi2_high_ns_range": [
+   248.0,
+   252.0
+  ],
+  "ch4_during_phi2_high": {
+   "H": 229,
+   "L": 10
+  },
+  "ch4_during_phi2_low": {
+   "H": 229,
+   "L": 10
+  },
+  "ch4_min_max": [
+   -1.96,
+   6.78
+  ],
+  "first24 (PHI2-high,PHI2-low)": "HH HH HH HH HH HH HH HH HH HL LH HH HH HH HH HH HH HH HH HH HH HH HH HH "
+ },
+ {
+  "capture": 2,
+  "label": "rwb-pin9-fixed",
+  "cycles": 239,
+  "phi2_high_ns_mean": 250.7,
+  "phi2_high_ns_range": [
+   248.0,
+   252.0
+  ],
+  "ch4_during_phi2_high": {
+   "H": 230,
+   "L": 9
+  },
+  "ch4_during_phi2_low": {
+   "H": 230,
+   "L": 9
+  },
+  "ch4_min_max": [
+   -1.87,
+   6.78
+  ],
+  "first24 (PHI2-high,PHI2-low)": "HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HL LH HH "
+ }
+]

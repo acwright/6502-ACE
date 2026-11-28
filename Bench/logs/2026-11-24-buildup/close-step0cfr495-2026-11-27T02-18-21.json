@@ -1,0 +1,36 @@
+{
+  "step": "0cfr495",
+  "closed": "2026-11-27T02:18:21.688Z",
+  "parts": "",
+  "vcc": {
+    "start": 4.95,
+    "end": 4.91,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr495-2026-11-27T01-46-46-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 2 mismatches",
+        "section 6 (RMW): 1 mismatches",
+        "section 6 (RMW): sum F3B2, the oracle's 7332"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr495-2026-11-27T02-01-15-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "Again, per A22 (0cfr505's repeat failed). Bench supply at J19. Both runs started by power-on, the runner waiting (A22). Draw 0.094-0.095 A in run A, 0.093-0.094 A in run B. Run A FAIL, 3 mismatches: ROMREADS $EBF7 pass 174 and $EB33 pass 498, both unexplained (every re-read matched the image); RMW $0062 pass 707, wrote $7F, read $FF (D7 0 read as 1). Run B clean. End: 4.91 V at TP1-TP2 with the display unchanged at 5.17 V, so the 0.04 V was lost between the supply's terminals and TP1-TP2. Ruled by the owner during run A: the first 0cfr495 clean reads as not seen in that run (A21); on to 0cfr485."
+}

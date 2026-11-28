@@ -1,0 +1,202 @@
+{
+  "step": "0cfrx",
+  "seed": "B",
+  "label": "",
+  "parts": "(not a BUILDUP.md step: HW $1C)",
+  "hw_expected": "$1C",
+  "cart": false,
+  "started": "2026-11-26T04:22:14.359Z",
+  "finished": "2026-11-26T04:35:10.714Z",
+  "ended_on": "the end mark",
+  "program": {
+    "file": "checker/build/checker-B.prg",
+    "sha256": "dfa96be3b77ddbeffd46cd9bba33ce5502dd80f1d39e4a34bf5858b660c12cc8",
+    "k0": "3A7E",
+    "seed": "5EED"
+  },
+  "host_sha256": "b30f3e5e6e6ecef6407eec223827baebf9f43186e8d5ced600f6ee658ba4307b",
+  "frozen": "2026-11-24T07:10:42.902Z",
+  "valid": true,
+  "verdict": "fail",
+  "outcome": "completed",
+  "core": "fail",
+  "devices": "clean",
+  "output_only": false,
+  "invalid": [],
+  "failures": [
+    "section 1 (ROMREADS): 4 mismatches"
+  ],
+  "failure_kinds": [
+    "core"
+  ],
+  "anomalies": [],
+  "hw": "$1C",
+  "passes_done": 2048,
+  "total_mismatches": 4,
+  "damaged_lines": 0,
+  "nmis": 0,
+  "cf_not_ready": 0,
+  "rom_sums": "98EE 4850 98EE 4850 A",
+  "brk": null,
+  "sections": {
+    "1": {
+      "name": "ROMREADS",
+      "chances": 67108864,
+      "fails": 4,
+      "sum": "0000"
+    },
+    "2": {
+      "name": "PTR-ROM",
+      "chances": 1048576,
+      "fails": 0,
+      "sum": "18D8"
+    },
+    "3": {
+      "name": "PTR-RAM",
+      "chances": 524288,
+      "fails": 0,
+      "sum": "BC68"
+    },
+    "4": {
+      "name": "OPND-ROM",
+      "chances": 1048576,
+      "fails": 0,
+      "sum": "1AE2"
+    },
+    "5": {
+      "name": "OPND-RAM",
+      "chances": 524288,
+      "fails": 0,
+      "sum": "4225"
+    },
+    "6": {
+      "name": "RMW",
+      "chances": 262144,
+      "fails": 0,
+      "sum": "6E4F"
+    },
+    "7": {
+      "name": "WRITE",
+      "chances": 262144,
+      "fails": 0,
+      "sum": "73AE"
+    },
+    "8": {
+      "name": "STACK",
+      "chances": 294912,
+      "fails": 0,
+      "sum": "FAAC"
+    },
+    "9": {
+      "name": "FLOW-ROM",
+      "chances": 131072,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "10": {
+      "name": "VIA",
+      "chances": 0,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "11": {
+      "name": "RTC",
+      "chances": 65536,
+      "fails": 0,
+      "sum": "A853"
+    },
+    "12": {
+      "name": "CF",
+      "chances": 32768,
+      "fails": 0,
+      "sum": "3135"
+    },
+    "13": {
+      "name": "VDP",
+      "chances": 0,
+      "fails": 0,
+      "sum": "0000"
+    },
+    "14": {
+      "name": "BANK",
+      "chances": 0,
+      "fails": 0,
+      "sum": "0000"
+    }
+  },
+  "kinds": {
+    "ROMREADS: first read: address A9 1 read as 0 ($D9A1 holds $00) or A11 1 read as 0 ($D3A1 holds $00) or A13 0 read as 1 ($FBA1 holds $00) (4 data bits differ)": 1,
+    "ROMREADS:  read: unexplained: every read matches the image": 2,
+    "ROMREADS: first read: address A13 0 read as 1 ($FBDB holds $00) (4 data bits differ)": 1
+  },
+  "records": [
+    {
+      "section": "ROMREADS",
+      "pass": 7,
+      "address": [
+        "A9 1 read as 0 ($D9A1 holds $00)",
+        "A11 1 read as 0 ($D3A1 holds $00)",
+        "A13 0 read as 1 ($FBA1 holds $00)"
+      ],
+      "record": "00 00 2D 00 B1",
+      "expected": "$2D",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 45,
+      "bits": [
+        "D0 1 read as 0",
+        "D2 1 read as 0",
+        "D3 1 read as 0",
+        "D5 1 read as 0"
+      ],
+      "kind": "first read: address A9 1 read as 0 ($D9A1 holds $00) or A11 1 read as 0 ($D3A1 holds $00) or A13 0 read as 1 ($FBA1 holds $00) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 449,
+      "address": "$DB8B",
+      "record": "20 00 20 00 B1",
+      "expected": "$20",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1069,
+      "address": "$DB03",
+      "record": "85 00 85 00 B1",
+      "expected": "$85",
+      "wrong": [],
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y",
+      "kind": " read: unexplained: every read matches the image"
+    },
+    {
+      "section": "ROMREADS",
+      "pass": 1173,
+      "address": [
+        "A13 0 read as 1 ($FBDB holds $00)"
+      ],
+      "record": "00 00 F0 00 B1",
+      "expected": "$F0",
+      "wrong": [
+        "first"
+      ],
+      "flipped": 240,
+      "bits": [
+        "D4 1 read as 0",
+        "D5 1 read as 0",
+        "D6 1 read as 0",
+        "D7 1 read as 0"
+      ],
+      "kind": "first read: address A13 0 read as 1 ($FBDB holds $00) (4 data bits differ)",
+      "byte_before": "$00",
+      "opcode": "LDA (zp),Y"
+    }
+  ]
+}

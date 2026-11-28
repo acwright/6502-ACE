@@ -1,0 +1,36 @@
+{
+  "step": "0cfrnc",
+  "closed": "2026-11-26T03:36:22.983Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfrnc-2026-11-26T02-53-50-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfrnc-2026-11-26T03-06-53-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1 mismatches",
+        "section 6 (RMW): 1 mismatches",
+        "section 6 (RMW): sum 0E6F, the oracle's 6E4F"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A16 step 5: 0CFR with the CF card out of its adapter (adapter in J21). Run A clean; run B failed (ROMREADS: page $E3 read as $F3, D4; RMW: ROR $72 read back $DB as $FB, D5). FAIL: the CF card isn't needed on the smallest machine. Owner: carry on as planned (step 6, then A18). Start VCC the same as 0CFR's end (5.18). Run A started without a reset; run B only after a J18 reset"
+}

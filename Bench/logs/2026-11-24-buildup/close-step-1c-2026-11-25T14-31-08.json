@@ -1,0 +1,36 @@
+{
+  "step": "-1c",
+  "closed": "2026-11-25T14:31:08.474Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1c-2026-11-25T14-01-23-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 888 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1c-2026-11-25T14-15-39-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1685 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A7, sitting 2's opening repeat of the last step, unchanged, after the cart was verified (3 Helper reads). Fails again (888, 1685), ROMREADS only, pages $CF/$D7/$EB. Start VCC the same as the last step's end (5.16). Run B started without a reset"
+}

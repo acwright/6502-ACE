@@ -1,0 +1,36 @@
+{
+  "step": "-1c",
+  "closed": "2026-11-24T23:14:55.689Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1c-2026-11-24T22-02-18-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1576 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1c-2026-11-24T22-26-03-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1729 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A6: L2 + U15, U21, U22 (the banked RAM and its latches) = the full machine. Fails (1576, 1729): the banked group brings the fault back. Run B started only after a J18 reset (one attempt timed out with no output; not counted)"
+}

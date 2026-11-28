@@ -1,0 +1,32 @@
+{
+  "step": "l1",
+  "closed": "2026-11-24T21:33:32.872Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.15,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "stepl1-2026-11-24T21-05-47-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "stepl1-2026-11-24T21-18-47-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A6 L1: T1 + U2 (VIA) and U6 (ATmega). Clean. Start VCC the same as T1's. Run B started without a reset"
+}

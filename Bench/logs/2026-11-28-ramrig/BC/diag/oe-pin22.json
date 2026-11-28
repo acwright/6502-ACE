@@ -1,0 +1,71 @@
+[
+ {
+  "capture": 0,
+  "label": "oe-pin22",
+  "cycles": 239,
+  "phi2_high_ns_mean": 250.8,
+  "phi2_high_ns_range": [
+   248.0,
+   252.0
+  ],
+  "ch4_during_phi2_high": {
+   "H": 239,
+   "L": 0
+  },
+  "ch4_during_phi2_low": {
+   "H": 239,
+   "L": 0
+  },
+  "ch4_min_max": [
+   4.12,
+   5.89
+  ],
+  "first24 (PHI2-high,PHI2-low)": "HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH "
+ },
+ {
+  "capture": 1,
+  "label": "oe-pin22",
+  "cycles": 239,
+  "phi2_high_ns_mean": 250.7,
+  "phi2_high_ns_range": [
+   248.0,
+   252.0
+  ],
+  "ch4_during_phi2_high": {
+   "H": 239,
+   "L": 0
+  },
+  "ch4_during_phi2_low": {
+   "H": 239,
+   "L": 0
+  },
+  "ch4_min_max": [
+   4.12,
+   5.89
+  ],
+  "first24 (PHI2-high,PHI2-low)": "HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH "
+ },
+ {
+  "capture": 2,
+  "label": "oe-pin22",
+  "cycles": 239,
+  "phi2_high_ns_mean": 250.7,
+  "phi2_high_ns_range": [
+   248.0,
+   252.0
+  ],
+  "ch4_during_phi2_high": {
+   "H": 239,
+   "L": 0
+  },
+  "ch4_during_phi2_low": {
+   "H": 239,
+   "L": 0
+  },
+  "ch4_min_max": [
+   4.03,
+   5.79
+  ],
+  "first24 (PHI2-high,PHI2-low)": "HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH HH "
+ }
+]

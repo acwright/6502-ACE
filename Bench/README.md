@@ -1,0 +1,132 @@
+# Bench
+
+The ACE's bench record: every bench session on the ACE, what it ran on, what it found, and the tools that ran it.
+
+- **[LOG.md](LOG.md):** the running log, newest first, one entry per session.
+- **[ALLIANCE-RAM.md](ALLIANCE-RAM.md):** what the sessions of 2026-11-23 to 2026-11-28 found about the Alliance RAM's
+  read fault, and the next test.
+- **`logs/<date>-<label>/`:** each session's raw logs and summaries, as the tools wrote them.
+- **`tools/`:** the tools those sessions used, as source.
+
+## What a log entry holds
+
+The date; the machine and its boards, with their revisions; the parts that matter (chip, maker, date code or lot);
+the jumpers and switches; the clock; the ROM; the program; the result; the log folder; and a one-line conclusion. A
+session that used a board from another AC6502 repository names it, with its revision and repository, and that
+repository's `Bench/LOG.md` gets a one-line pointer back here.
+
+A new session adds its entry to the top of `LOG.md` and its plain-text logs to a new `logs/<date>-<label>/`, by hand
+for now.
+
+## The folders
+
+| Folder | What it holds |
+|---|---|
+| `logs/2026-11-23-scope/` | SCOPE, 2026-11-23: PHI2-to-`RB` delays and the RAM's `/OE`, as numbers, and the `romreads` and `busmargin` run logs |
+| `logs/2026-11-24-scope-rb/` | SCOPE, 2026-11-24: the traces of `RB` against PHI2, for both 74HC00 lots |
+| `logs/2026-11-24-buildup/` | The build-up, all three sittings and the VCC sweep: one folder a run (`raw.txt`, `summary.json`, `progress.json`), one `close-step…json` a step, `STEPS.md` (the table `bu.mjs close` writes), the cart's read logs in `cart-verify/`, and the runner's last output (`.runsay-last.txt`). They share one folder because `bu.mjs` reads them together |
+| `logs/2026-11-27-scoperom/` | SCOPEROM: one folder a leg, L1 to L8, with the void starts beside them, and the probe check before L1 (`probecheck/`) |
+| `logs/2026-11-28-ramrig/` | The RAM rig: `wiring/`, the bench check (`BC/`, `BCi/`), `T1/`, `BRK/`, and the session's own scripts (`tools/`), which its notes cite as `../tools/` |
+| `tools/scoperom/` | The scope ROM and its watcher |
+| `tools/scope/` | The Rigol's SCPI library, and SCOPE's scripts |
+| `tools/ramrig/` | The RAM rig's firmware generator, its proof and its logger |
+| `tools/ramsoak/` | A soak ROM for U8, built and proven in the emulator, never burned |
+| `tools/checker/`, `tools/bu.mjs` | The build-up's checker, BU2, and its host tool |
+
+A leg's or run's folder holds its notes (`bench.md`, written at the bench), the watcher's `summary.md`, `watch.log`,
+`events.csv` and `settings.json`, and the rig's `riglog.log`. `ACK` is the empty file that ended a leg.
+
+## What isn't here, and where it is
+
+Only plain text goes in git. These stay on the bench machine, in the `archive/ram-fault/` folder of the working folder
+`6502-WORKING`, beside the plans the tools were written for:
+
+- **Scope captures:** every leg's and run's `captures/` folder (the scope's raw traces, two screenshots and a plot a
+  capture), in `buildup/logs/scoperom-2026-11-27/` and `buildup/logs/ramrig-2026-11-28/`; the rig's `BC/diag/` and
+  `probecheck/` screenshots; SCOPE's screenshots in `scope/data/`.
+- **ROM, cart and EEPROM images:** `buildup/scoperom/scoperom.bin` and `scoperom-fake.bin`; `buildup/ramsoak/*.bin`;
+  the cart and EEPROM read-backs in `buildup/logs/cart-verify/`, `cart512-verify/` and `u8-verify/`, and
+  `buildup/scoperom/build/readback/`.
+- **Builds:** the frozen BU2 build in `buildup/checker/build/` (the programs, the BIOS 2.2.0 and cart images it was
+  checked against, the oracle, the proof, `FROZEN.json` and a copy of every frozen file); `buildup/ramrig/build/`;
+  `buildup/ramsoak/build/` and `proof/`; `buildup/scoperom/build/`.
+- **The plans and reviews** the tools' comments name (SCOPEROM.md, RAMRIG.md, BUILDUP.md, RAMSOAK.md and the reviews
+  in `buildup/logs/reviews/`), and SCOPE's write-up, `scope/SCOPE.md`.
+
+`Bench/.gitignore` keeps builds, images and captures made here out of git.
+
+## The tools
+
+They were written on the bench machine and need, between them: Python 3, Node 22 or later, cc65 (`ca65`, `ld65`), a
+built 6502-EMULATOR checkout (`npm run build:cli`) for the emulator proofs, PlatformIO's AVR toolchain under
+`~/.platformio` for the rig, and the Rigol DS1054Z on the network (SCPI on port 5555). Their comments cite the plans
+they were written for, which are in the archive above.
+
+- **`tools/scoperom/`:** `scoperom.asm` and `scoperom.cfg`, the scope ROM; `build.sh`, which assembles it, checks the
+  image (`imagecheck.mjs`) and writes `SHA256SUMS`; `prove.mjs`, its proof in 6502-EMULATOR (its record is
+  `PROOF.md`; `SCOPEROM_EMULATOR` names another checkout); `watch.py`, which runs one leg on the scope; `alert.sh`, its
+  voice alert (macOS `say`); `probecheck.py`, a check of the probes.
+- **`tools/scope/`:** `rigol.py`, `raw.py` and `grab.py`, which the watcher and the probe check import; and SCOPE's own
+  scripts, `comp.py`, `delay.py`, `oe.py`, `pulse.py` and `rbcap.py`, which write their results into their working
+  folder or `../data/`.
+- **`tools/ramrig/`:** `gen.py` writes the firmware for each build, `busmodel.py` is the W65C02S bus model,
+  `rigcheck.py` the proof (`PROOF.md`), `riglog.py` the logger, and the `Makefile` builds, proves and flashes. Build
+  the scope ROM first: the generator reads `../scoperom/scoperom.bin` and its labels. `README.md` has the commands.
+- **`tools/ramsoak/`:** builds against the frozen checker build's BIOS 2.2.0 image and programs
+  (`../checker/build/`), which aren't in git; copy that folder from the archive first.
+- **`tools/checker/` and `tools/bu.mjs`:** byte for byte as frozen on 2026-11-24. Their SHA-256s are in the archive's
+  `FROZEN.json`, and `bu.mjs`'s is in every run's `summary.json` as `host_sha256`. `bu.mjs` reads the frozen build,
+  `logs/` and `STEPS.md` beside itself, so it runs only from the archive's `buildup/`, where they are. Here it is kept
+  to be read.
+
+Built from here on 2026-11-28, `build.sh` gave `scoperom.bin` with SHA-256 `a301ae63…`, the image the legs ran, and
+`make build/normal/ramrig.hex` gave the rig's normal build, `546ff8ad…`.
+
+## Running NT-A
+
+NT-A runs the scope ROM and its watcher on the ACE, as in SCOPEROM's leg L4, in three legs: A1 and A2 with the 2625
+directly in U7, and B with it on the ACE Alliance RAM Patch ([ALLIANCE-RAM.md](ALLIANCE-RAM.md#the-next-test-nt-a)).
+
+1. **The ROM.** Build it, and check its hash:
+
+   ```sh
+   cd Bench/tools/scoperom
+   ./build.sh
+   ```
+
+   It must print `a301ae63a1f534cb02e9396837a49d0c2f0987dbf2f66d6a141a0a9ac9581025  scoperom.bin`. The watcher reads
+   `scoperom.bin` beside it at the start of a leg, for the hash in its summary, so build it before the first leg.
+   `scoperom-fake.bin` is for the emulator only: never burn it. The same image is in the archive as
+   `buildup/scoperom/scoperom.bin`. It was burned onto an AT28C256 on 2026-11-27 with the TL866II+
+   (`minipro -p AT28C256`), and three read-backs matched. Before a chip goes into U8, read it back three times and
+   accept it only when all three match the hash: the programmer's ZIF has misread before.
+2. **The machine,** as in SCOPEROM: U8 the scope ROM, J1 at 2 MHz, every SW69 position closed, no cart; the joysticks,
+   anything on J22 and the PS/2 keyboard out. U14 the `54AG5VM G4`. On 2026-11-28 U1 still held the second W65C02S
+   from leg L8; record which CPU is fitted.
+3. **The probes,** with the scope's 10x probes:
+
+   | Channel | Probe | Ground |
+   |---|---|---|
+   | CH1 | PHI2 at U1 pin 37 | U1 pin 21 |
+   | CH2 | D5 at U1 pin 28 | U1 pin 21 |
+   | CH3 | D5 at the RAM's pin 17 (on the patch in leg B) | the RAM's pin 14 |
+   | CH4 | PA0 at J10 pin 4 | J10 pin 2 |
+
+   `probecheck.py --host ADDRESS` checks them with the machine running BIOS 2.2.0, as before L1.
+4. **Each leg.** With the power off, make the leg's change. Start the watcher, then power on:
+
+   ```sh
+   python3 watch.py A1 --freq 2 --host ADDRESS \
+     --parts "U7 Alliance AS6C62256-55PCN 2625 lot CU38037B05W1G, directly in U7; U14 TI SN74HC00N 54AG5VM G4; U1 ..." \
+     --out ../../logs/DATE-nt-a/A1
+   ```
+
+   `ADDRESS` is the scope's: it takes its address by DHCP (the default, 192.168.0.168, was right on 2026-11-27, and
+   it was 192.168.0.163 on 2026-11-28). Without `--out`, a leg goes to `Bench/logs/DATE-scoperom/LEG/`. The defaults
+   are SCOPEROM's: 60 minutes or 20 misses, a reference every 5 minutes, 10 at each end. Read VCC at TP1–TP2 after
+   power-on.
+5. **At the alert,** read VCC at TP1–TP2 again and each J9 pin with a meter (low means that bit read wrong since
+   power-on), then end the leg by creating the file `ACK` in its folder. The watcher takes its last references,
+   writes `summary.md` and exits.
+6. **Afterwards,** add the session to `LOG.md`. The leg folders' plain-text files go in git; `captures/` doesn't, and
+   goes to the archive with the other bulk.

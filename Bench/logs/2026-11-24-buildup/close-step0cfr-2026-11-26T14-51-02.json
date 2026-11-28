@@ -1,0 +1,37 @@
+{
+  "step": "0cfr",
+  "closed": "2026-11-26T14:51:02.983Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.19,
+    "end": 5.19,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr-2026-11-26T14-30-23-A",
+      "verdict": "fail",
+      "outcome": "crash in FLOW-ROM",
+      "failures": [
+        "74 mismatches were reported before it stopped",
+        "crash in FLOW-ROM in pass 238: it never came back. The machine then reset."
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr-2026-11-26T14-32-47-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1551 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A20 step 1, the positive control on the brick: 0X + U18, the CF card and the 1 MB cart (verified: s3-try2,3,4). Fails: run A 74 mismatches by pass 238, then a crash in FLOW-ROM and a reset into the loader; run B ROMREADS 1551. The positive control holds; A20 goes on to the sweep. Start VCC 5.19 (0X's end). Both runs started without a J18 press"
+}

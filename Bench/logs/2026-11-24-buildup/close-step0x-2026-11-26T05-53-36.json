@@ -1,0 +1,32 @@
+{
+  "step": "0x",
+  "closed": "2026-11-26T05:53:36.401Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0x-2026-11-26T05-05-54-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0x-2026-11-26T05-19-00-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A19 step 2a: 0CFRXNC without U18: the base and the Alliance only (the CF adapter empty in J21, which adds no parts to the bus: its resistors and LED sit only on the CF socket's own pins). No cart. Clean (0, 0): the RTC is needed on the no-cart machine (0CFRXNC fails, 0X clean). Its A/B/A (U18 back, expect a fail) opens the next sitting. Start VCC the same as 0CFRXNC's end (5.18)"
+}

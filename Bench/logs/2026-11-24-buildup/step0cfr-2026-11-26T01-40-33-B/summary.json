@@ -1,0 +1,48 @@
+{
+  "step": "0cfr",
+  "seed": "B",
+  "label": "",
+  "parts": "(not a BUILDUP.md step: HW $1C, the cart in)",
+  "hw_expected": "$1C",
+  "cart": true,
+  "started": "2026-11-26T01:40:33.681Z",
+  "finished": "2026-11-26T01:50:50.475Z",
+  "ended_on": "no progress from the checker for 30 s",
+  "program": {
+    "file": "checker/build/checker-B.prg",
+    "sha256": "dfa96be3b77ddbeffd46cd9bba33ce5502dd80f1d39e4a34bf5858b660c12cc8",
+    "k0": "3A7E",
+    "seed": "5EED"
+  },
+  "host_sha256": "b30f3e5e6e6ecef6407eec223827baebf9f43186e8d5ced600f6ee658ba4307b",
+  "frozen": "2026-11-24T07:10:42.902Z",
+  "valid": true,
+  "verdict": "fail",
+  "outcome": "reset",
+  "core": "fail",
+  "devices": "clean",
+  "output_only": false,
+  "invalid": [],
+  "failures": [
+    "the ROM sums differ between the two readings (98EE A22F, then 98EE A205; the image's 98EE A1A8): a read fault before the first pass",
+    "108 mismatches were reported before it stopped",
+    "the ACE reset in pass 1554, outside FLOW-ROM, after the failures above"
+  ],
+  "failure_kinds": [
+    "core",
+    "core",
+    "core"
+  ],
+  "anomalies": [],
+  "hw": "$1C",
+  "passes_done": 1553,
+  "total_mismatches": null,
+  "damaged_lines": 0,
+  "nmis": null,
+  "cf_not_ready": null,
+  "rom_sums": "98EE A22F 98EE A205 K",
+  "brk": null,
+  "sections": {},
+  "kinds": {},
+  "records": []
+}

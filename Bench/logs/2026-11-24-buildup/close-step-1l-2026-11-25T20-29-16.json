@@ -1,0 +1,36 @@
+{
+  "step": "-1l",
+  "closed": "2026-11-25T20:29:16.965Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1l-2026-11-25T19-43-05-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 54 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1l-2026-11-25T19-56-13-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 80 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A12: -1L again after the U20 incident (0CFLT + U2, U6, U18). Fails (54, 80), all page $DB. Ruled by the owner: pass/fail only; the fault is present after the incident and A10 goes on; the listeners are needed (0CFLT clean, -1L fails). Start VCC the same as 0CFLT's end (5.16). Both runs started without a reset"
+}

@@ -1,0 +1,32 @@
+{
+  "step": "l2",
+  "closed": "2026-11-24T22:01:59.743Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "stepl2-2026-11-24T21-33-55-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "stepl2-2026-11-24T21-46-58-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A6 L2: L1 + U18 (RTC). Clean: only U15, U21 and U22 (the banked RAM and its latches) are left out. Start VCC 0.01 V above L1's end. Run B started without a reset"
+}

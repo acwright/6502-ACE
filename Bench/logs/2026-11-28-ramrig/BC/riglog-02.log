@@ -1,0 +1,6 @@
+2026-11-28T12:03:27.497Z # riglog: /dev/cu.usbmodem112301, 1,000,000 baud, termios, IOSSIOSPEED 1,000,000
+2026-11-28T12:03:28.395Z RR normal start v1.0
+2026-11-28T12:03:42.677Z # riglog: asked for a line and the dump
+2026-11-28T12:03:42.899Z RR normal n=112 r=3612672 sb=00 sc=00 j9=FF l=0 t=0 q=D b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T12:03:42.899Z RL end
+2026-11-28T12:03:42.899Z # riglog: closed

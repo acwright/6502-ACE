@@ -1,0 +1,32 @@
+{
+  "step": "l2",
+  "closed": "2026-11-24T23:54:23.307Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "stepl2-2026-11-24T23-14-56-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "stepl2-2026-11-24T23-28-00-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A6 A/B/A, middle leg: U15, U21, U22 out again after the full machine failed. Clean again. Run B started only after a J18 reset"
+}

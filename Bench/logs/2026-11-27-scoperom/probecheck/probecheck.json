@@ -1,0 +1,57 @@
+[
+ {
+  "capture": 0,
+  "phi2_falls": 239,
+  "phi2_period_ns": 500.0,
+  "phi2_high_v": 5.122,
+  "d5_cycles": 239,
+  "d5_cpu_ram_agree": 239,
+  "d5_cycles_high": 119,
+  "pa0_min_v": 4.62,
+  "pa0_max_v": 5.5
+ },
+ {
+  "capture": 1,
+  "phi2_falls": 239,
+  "phi2_period_ns": 500.0,
+  "phi2_high_v": 5.094,
+  "d5_cycles": 239,
+  "d5_cpu_ram_agree": 239,
+  "d5_cycles_high": 120,
+  "pa0_min_v": 4.71,
+  "pa0_max_v": 5.6
+ },
+ {
+  "capture": 2,
+  "phi2_falls": 239,
+  "phi2_period_ns": 500.0,
+  "phi2_high_v": 5.114,
+  "d5_cycles": 239,
+  "d5_cpu_ram_agree": 239,
+  "d5_cycles_high": 119,
+  "pa0_min_v": 4.62,
+  "pa0_max_v": 5.5
+ },
+ {
+  "capture": 3,
+  "phi2_falls": 239,
+  "phi2_period_ns": 500.0,
+  "phi2_high_v": 5.086,
+  "d5_cycles": 239,
+  "d5_cpu_ram_agree": 239,
+  "d5_cycles_high": 120,
+  "pa0_min_v": 4.71,
+  "pa0_max_v": 5.6
+ },
+ {
+  "capture": 4,
+  "phi2_falls": 239,
+  "phi2_period_ns": 500.0,
+  "phi2_high_v": 5.084,
+  "d5_cycles": 239,
+  "d5_cpu_ram_agree": 239,
+  "d5_cycles_high": 120,
+  "pa0_min_v": 4.71,
+  "pa0_max_v": 5.6
+ }
+]

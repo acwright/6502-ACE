@@ -1,0 +1,37 @@
+{
+  "step": "0cflr",
+  "closed": "2026-11-25T23:57:02.126Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cflr-2026-11-25T23-20-41-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "the ROM sums differ between the two readings (98EE A1F3, then 98EE A1A8; the image's 98EE A1A8): a read fault before the first pass"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cflr-2026-11-25T23-34-44-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 7 (WRITE): 1 mismatches",
+        "section 7 (WRITE): sum D3CE, the oracle's 73AE"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A14: 0CFLR rerun, unchanged. Run A failed on the ROM sums before the first pass (A1F3, then A1A8); run B failed in WRITE (STY $98,X stored $DB, read back $FB: D5; re-read $DB). FAIL. 0CFLR: FAIL, clean, FAIL. Start VCC the last close's end (5.18). Run A only after a J18 reset; run B started without one"
+}

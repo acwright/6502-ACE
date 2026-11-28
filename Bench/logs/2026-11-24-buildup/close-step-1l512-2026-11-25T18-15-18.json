@@ -1,0 +1,32 @@
+{
+  "step": "-1l512",
+  "closed": "2026-11-25T18:15:18.313Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1l512-2026-11-25T17-40-34-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1l512-2026-11-25T17-53-37-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A11: -1L512 rerun, unchanged. Clean again (0, 0): the 512 KB cart is 4 clean runs of 4 on the machine where the 1 MB cart gave 567 to 1595. Start VCC the same as the last step's end (5.16). Run A started without a reset; run B only after a J18 reset"
+}

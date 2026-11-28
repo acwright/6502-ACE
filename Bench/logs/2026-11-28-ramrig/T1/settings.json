@@ -1,0 +1,41 @@
+{
+ "idn": "RIGOL TECHNOLOGIES,DS1104Z,DS1ZA182913387,00.04.04.SP4",
+ "read_back": {
+  ":TIM:MAIN:SCAL?": "1.0000000e-05",
+  ":TIM:MAIN:OFFS?": "-3.0000000e-05",
+  ":TRIG:MODE?": "PULS",
+  ":TRIG:PULS:SOUR?": "CHAN4",
+  ":TRIG:PULS:LEV?": "2.480000e+00",
+  ":TRIG:PULS:WHEN?": "NLES",
+  ":TRIG:PULS:WIDT?": "1.650000e-05",
+  ":CHAN1:SCAL?": "1.000000e+00",
+  ":CHAN1:OFFS?": "-2.500000e+00",
+  ":CHAN1:PROB?": "1.000000e+01",
+  ":CHAN1:COUP?": "DC",
+  ":CHAN1:BWL?": "OFF",
+  ":CHAN2:SCAL?": "1.000000e+00",
+  ":CHAN2:OFFS?": "-2.500000e+00",
+  ":CHAN2:PROB?": "1.000000e+01",
+  ":CHAN2:COUP?": "DC",
+  ":CHAN2:BWL?": "OFF",
+  ":CHAN3:SCAL?": "1.000000e+00",
+  ":CHAN3:OFFS?": "-2.500000e+00",
+  ":CHAN3:PROB?": "1.000000e+01",
+  ":CHAN3:COUP?": "DC",
+  ":CHAN3:BWL?": "OFF",
+  ":CHAN4:SCAL?": "2.000000e+00",
+  ":CHAN4:OFFS?": "-2.500000e+00",
+  ":CHAN4:PROB?": "1.000000e+01",
+  ":CHAN4:COUP?": "DC",
+  ":CHAN4:BWL?": "OFF",
+  ":ACQ:MDEP?": "30000",
+  ":ACQ:SRAT?": "2.500000e+08"
+ },
+ "probes": {
+  "CH1": "PHI2 at U1 pin 37",
+  "CH2": "D5 at U1 pin 28",
+  "CH3": "D5 at U7 pin 17",
+  "CH4": "PA0 at J10 pin 4"
+ },
+ "grounds": "CH1, CH2 at U1 pin 21; CH3 at U7 pin 14; CH4 at J10 pin 2"
+}

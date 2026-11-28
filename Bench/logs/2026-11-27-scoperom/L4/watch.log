@@ -1,0 +1,78 @@
+2026-11-27T19:37:01Z  leg L4: 2 MHz; parts: U1 WDC W65C02S6TPG-14 A6F180.2 2349G002 (the first CPU); U7 the second Alliance AS6C62256, new, never in a circuit before (markings to follow from the owner's photo); U14 TI SN74HC00N 54AG5VM G4; U8 scope ROM scoperom.bin (a301ae63) on an AT28C256; no cart; J1 2 MHz; SW69 all closed; ROM a301ae63a1f534cb02e9396837a49d0c2f0987dbf2f66d6a141a0a9ac9581025
+2026-11-27T19:37:07Z  scope: RIGOL TECHNOLOGIES,DS1104Z,DS1ZA182913387,00.04.04.SP4; sample rate 2.500000e+08
+2026-11-27T19:37:07Z  waiting for the heartbeat (power on now)
+2026-11-27T19:37:10Z  capture 1: empty ([0, 0, 0, 0] points): skipped
+2026-11-27T19:37:10Z  a trigger, but not a reference pulse: still waiting
+2026-11-27T19:37:24Z  capture 2: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.101 V
+2026-11-27T19:37:24Z  heartbeat seen
+2026-11-27T19:37:33Z  capture 3: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.120 V
+2026-11-27T19:37:41Z  capture 4: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.112 V
+2026-11-27T19:37:49Z  capture 5: ref mode, class ref, pulse 7.535 us (15.070 cycles), PHI2 high 5.117 V
+2026-11-27T19:37:58Z  capture 6: ref mode, class ref, pulse 7.537 us (15.074 cycles), PHI2 high 5.124 V
+2026-11-27T19:38:06Z  capture 7: ref mode, class ref, pulse 7.537 us (15.073 cycles), PHI2 high 5.124 V
+2026-11-27T19:38:14Z  capture 8: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.106 V
+2026-11-27T19:38:22Z  capture 9: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.114 V
+2026-11-27T19:38:30Z  capture 10: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.126 V
+2026-11-27T19:38:38Z  capture 11: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.107 V
+2026-11-27T19:38:38Z  start: 9 reference captures
+2026-11-27T19:38:39Z  watching for misses: limit 60 min, a heartbeat check every 5 min
+2026-11-27T19:39:02Z  capture 12: miss mode, class other, pulse 25.536 us (51.073 cycles), PHI2 high 5.117 V
+2026-11-27T19:39:02Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:39:43Z  capture 13: miss mode, class probe, pulse 49.535 us (99.070 cycles), PHI2 high 5.105 V
+2026-11-27T19:39:43Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:40:00Z  capture 14: miss mode, class other, pulse 25.536 us (51.072 cycles), PHI2 high 5.098 V
+2026-11-27T19:40:00Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:40:19Z  capture 15: miss mode, class other, pulse 25.536 us (51.072 cycles), PHI2 high 5.089 V
+2026-11-27T19:40:19Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:41:39Z  capture 16: miss mode, class other, pulse 25.536 us (51.073 cycles), PHI2 high 5.114 V
+2026-11-27T19:41:39Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:41:49Z  capture 17: miss mode, class other, pulse 25.537 us (51.073 cycles), PHI2 high 5.090 V
+2026-11-27T19:41:49Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:42:00Z  capture 18: miss mode, class other, pulse 25.536 us (51.071 cycles), PHI2 high 5.106 V
+2026-11-27T19:42:00Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:43:03Z  capture 19: miss mode, class other, pulse 25.537 us (51.073 cycles), PHI2 high 5.114 V
+2026-11-27T19:43:03Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:43:49Z  capture 20: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.114 V
+2026-11-27T19:44:23Z  capture 21: miss mode, class other, pulse 25.535 us (51.070 cycles), PHI2 high 5.115 V
+2026-11-27T19:44:23Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:44:27Z  capture 22: empty ([0, 0, 0, 0] points): skipped
+2026-11-27T19:45:01Z  capture 23: miss mode, class other, pulse 25.536 us (51.073 cycles), PHI2 high 5.115 V
+2026-11-27T19:45:01Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:45:10Z  capture 24: miss mode, class other, pulse 25.536 us (51.073 cycles), PHI2 high 5.115 V
+2026-11-27T19:45:10Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:45:13Z  capture 25: empty ([0, 0, 0, 0] points): skipped
+2026-11-27T19:46:11Z  capture 26: miss mode, class other, pulse 25.537 us (51.073 cycles), PHI2 high 5.116 V
+2026-11-27T19:46:11Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:46:57Z  capture 27: miss mode, class other, pulse 25.535 us (51.070 cycles), PHI2 high 5.115 V
+2026-11-27T19:46:57Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:47:18Z  capture 28: miss mode, class other, pulse 25.536 us (51.072 cycles), PHI2 high 5.094 V
+2026-11-27T19:47:18Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:47:27Z  capture 29: miss mode, class other, pulse 25.536 us (51.072 cycles), PHI2 high 5.114 V
+2026-11-27T19:47:27Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:47:59Z  capture 30: miss mode, class other, pulse 25.536 us (51.072 cycles), PHI2 high 5.094 V
+2026-11-27T19:47:59Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:48:10Z  capture 31: miss mode, class other, pulse 25.536 us (51.072 cycles), PHI2 high 5.103 V
+2026-11-27T19:48:10Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:48:13Z  capture 32: empty ([0, 0, 0, 0] points): skipped
+2026-11-27T19:48:27Z  capture 33: miss mode, class other, pulse 25.536 us (51.073 cycles), PHI2 high 5.095 V
+2026-11-27T19:48:27Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:48:47Z  capture 34: ref mode, class ref, pulse 7.535 us (15.071 cycles), PHI2 high 5.122 V
+2026-11-27T19:50:12Z  capture 35: miss mode, class other, pulse 25.536 us (51.073 cycles), PHI2 high 5.092 V
+2026-11-27T19:50:12Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:50:21Z  capture 36: miss mode, class other, pulse 25.536 us (51.072 cycles), PHI2 high 5.112 V
+2026-11-27T19:50:21Z  ALERT (miss): A miss on leg L4.
+2026-11-27T19:50:21Z  20 misses captured: no more until acknowledged
+2026-11-27T19:53:48Z  capture 37: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.099 V
+2026-11-27T19:57:19Z  acknowledged
+2026-11-27T19:57:29Z  capture 38: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.110 V
+2026-11-27T19:57:36Z  capture 39: ref mode, class ref, pulse 7.536 us (15.073 cycles), PHI2 high 5.106 V
+2026-11-27T19:57:44Z  capture 40: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.124 V
+2026-11-27T19:57:52Z  capture 41: ref mode, class ref, pulse 7.536 us (15.073 cycles), PHI2 high 5.122 V
+2026-11-27T19:58:01Z  capture 42: ref mode, class ref, pulse 7.536 us (15.073 cycles), PHI2 high 5.092 V
+2026-11-27T19:58:09Z  capture 43: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.103 V
+2026-11-27T19:58:17Z  capture 44: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.104 V
+2026-11-27T19:58:25Z  capture 45: ref mode, class ref, pulse 7.536 us (15.071 cycles), PHI2 high 5.118 V
+2026-11-27T19:58:34Z  capture 46: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.099 V
+2026-11-27T19:58:42Z  capture 47: ref mode, class ref, pulse 7.536 us (15.072 cycles), PHI2 high 5.115 V
+2026-11-27T19:58:42Z  end: 10 reference captures
+2026-11-27T19:58:42Z  summary written; done

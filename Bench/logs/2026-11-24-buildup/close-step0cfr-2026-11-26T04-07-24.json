@@ -1,0 +1,37 @@
+{
+  "step": "0cfr",
+  "closed": "2026-11-26T04:07:24.539Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr-2026-11-26T03-38-47-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "the ROM sums differ between the two readings (98EE A23C, then 98EE A1A8; the image's 98EE A1A8): a read fault before the first pass",
+        "section 1 (ROMREADS): 153 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr-2026-11-26T03-51-59-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 173 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A16 step 6: the CF card back after 0CFRNC. Fails (run A on the ROM sums, A23C then A1A8, and in ROMREADS; run B in ROMREADS). A16 complete: on 0CFR the Alliance is needed; the 1 MB cart and the CF card aren't. Start VCC the same as 0CFRNC's end (5.18). Both runs started without a reset"
+}

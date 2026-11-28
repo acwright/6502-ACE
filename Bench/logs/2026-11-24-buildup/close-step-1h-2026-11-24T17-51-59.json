@@ -1,0 +1,32 @@
+{
+  "step": "-1h",
+  "closed": "2026-11-24T17:51:59.988Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.15,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1h-2026-11-24T17-21-45-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1h-2026-11-24T17-34-52-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A3: the Hitachi again, after a reseat; clean again. Alliance pin 22 uncracked. Silence between runs: after run A the log ended with 1 NAK at first -1C and here (B started), 2 NAKs at first -1H and -1C again (B silent until J18 reset); gaps 4-10 s in all four"
+}

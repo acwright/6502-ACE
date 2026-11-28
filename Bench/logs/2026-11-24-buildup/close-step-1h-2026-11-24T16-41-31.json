@@ -1,0 +1,32 @@
+{
+  "step": "-1h",
+  "closed": "2026-11-24T16:41:31.615Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.15,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1h-2026-11-24T15-52-30-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1h-2026-11-24T16-22-46-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "Amendment A2 part 1: -1C with the Hitachi HM62256LP-70 in U7, nothing else changed. Alliance pin 22 uncracked on removal. Run B's first attempt got nothing from the ACE for 10 min after run A (loader silent; no summary, not counted); J18 reset, then B repeated"
+}

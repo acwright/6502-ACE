@@ -1,0 +1,92 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 45,
+  "pages": {
+    "D3": 37,
+    "ED": 8
+  },
+  "progress": [
+    [
+      128,
+      5
+    ],
+    [
+      256,
+      7
+    ],
+    [
+      384,
+      13
+    ],
+    [
+      512,
+      14
+    ],
+    [
+      640,
+      18
+    ],
+    [
+      768,
+      22
+    ],
+    [
+      896,
+      25
+    ],
+    [
+      1024,
+      28
+    ],
+    [
+      1152,
+      31
+    ],
+    [
+      1280,
+      35
+    ],
+    [
+      1408,
+      35
+    ],
+    [
+      1536,
+      37
+    ],
+    [
+      1664,
+      39
+    ],
+    [
+      1792,
+      40
+    ],
+    [
+      1920,
+      41
+    ],
+    [
+      2048,
+      45
+    ]
+  ],
+  "records": 45,
+  "kinds": {
+    "ldaReadFlipped": 8,
+    "ldaReadFF": 0,
+    "ldaReadOther": 4,
+    "cmpWasWrong": 33
+  },
+  "others": [
+    "EDCD: read 00, true 10, A13-flipped 20",
+    "EDAC: read 00, true C7, A13-flipped 9E",
+    "ED2B: read 00, true 04, A13-flipped 0E",
+    "ED31: read 00, true 06, A13-flipped 14"
+  ],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "SCOPE_2MHz_U14-54AG5VM_asbuilt_5V16",
+  "started": "2026-11-23T23:09:56.286Z",
+  "finished": "2026-11-23T23:14:49.674Z"
+}

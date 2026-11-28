@@ -1,0 +1,34 @@
+{
+  "step": "l2",
+  "closed": "2026-11-25T16:11:01.404Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "stepl2-2026-11-25T15-35-18-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "stepl2-2026-11-25T15-48-23-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A9: L2 rerun, unchanged, after its first close failed. Run A 1 mismatch (pass 1139, page $DB, the cmp read), run B clean: FAIL again. Without the banked group the fault is rare (0-1 a run, always $DB), not gone. Start VCC the first close's end (nothing touched). Run A started without a reset; run B only after a J18 reset"
+}

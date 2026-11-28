@@ -1,0 +1,38 @@
+{
+  "step": "0cfr",
+  "closed": "2026-11-26T01:51:22.936Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr-2026-11-26T01-27-27-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 151 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr-2026-11-26T01-40-33-B",
+      "verdict": "fail",
+      "outcome": "reset",
+      "failures": [
+        "the ROM sums differ between the two readings (98EE A22F, then 98EE A205; the image's 98EE A1A8): a read fault before the first pass",
+        "108 mismatches were reported before it stopped",
+        "the ACE reset in pass 1554, outside FLOW-ROM, after the failures above"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A16 step 2: the Alliance back after 0CFRH (pin 22 intact). Fails: run A in ROMREADS; run B on the ROM sums (A22F, then A205) and in ROMREADS, then stopped at pass 1554 by the owner's power-off for the cart swap (seen as a reset), after its failures. The Alliance is needed on the smallest machine (0CFR fail, 0CFRH clean, 0CFR fail). Start VCC the same as 0CFRH's end (5.18). Both runs started without a reset"
+}

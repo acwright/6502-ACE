@@ -1,0 +1,36 @@
+{
+  "step": "-1c",
+  "closed": "2026-11-24T17:20:28.897Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.14,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1c-2026-11-24T16-41-32-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 304 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1c-2026-11-24T16-54-52-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 532 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A2 part 1, the third leg of the A/B/A: the Alliance back in U7 (pin 22 uncracked). Fails again, at a higher rate after the reseat (304, 532), mostly D4 now. Run B started only after a J18 reset: the ACE was silent after run A, as at -1H"
+}

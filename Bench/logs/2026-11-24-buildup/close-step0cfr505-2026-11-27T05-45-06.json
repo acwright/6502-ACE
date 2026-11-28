@@ -1,0 +1,38 @@
+{
+  "step": "0cfr505",
+  "closed": "2026-11-27T05:45:06.566Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.05,
+    "end": 5.03,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr505-2026-11-27T05-08-02-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 5 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr505-2026-11-27T05-28-14-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 119 mismatches",
+        "section 6 (RMW): 1 mismatches",
+        "section 6 (RMW): sum AE6F, the oracle's 6E4F"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A23's positive control after the clean return: 5.05 V again (display 5.27 V; bench supply at J19). Both runs started by power-on, the runner waiting (A22). Draw 0.095 A in run A; TP1-TP2 5.01 V during run A, 5.02 V at the start of run B, 5.03 V at the end. The owner states nothing on the bench was moved or changed during the sweep. FAIL in both runs: run A ROMREADS 5 (3 on $D7, 2 on $EB; the page-by-level prediction failed), run B ROMREADS 119 (all on $D7) and RMW 1 (zero page, $DF read as $FF, D5). By A23's readings: the machine still fails; the return's clean pair reads as not seen in those runs; the sweep is closed."
+}

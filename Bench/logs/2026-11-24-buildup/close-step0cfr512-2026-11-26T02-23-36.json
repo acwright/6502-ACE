@@ -1,0 +1,37 @@
+{
+  "step": "0cfr512",
+  "closed": "2026-11-26T02:23:36.781Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr512-2026-11-26T01-52-33-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1658 mismatches",
+        "section 2 (PTR-ROM): 1 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr512-2026-11-26T02-07-02-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 553 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A16 step 3: 0CFR with the 512 KB cart (CartReads-512K.crt, unchanged since its last check; U2's place empty, checked by eye) in place of the 1 MB. Fails (ROMREADS in both runs, and one PTR-ROM mismatch in run A). On the smallest machine the 1 MB cart isn't needed. Start VCC the same as 0CFR's end (5.18). Run A and run B each only after a J18 reset"
+}

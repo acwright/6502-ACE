@@ -1,0 +1,36 @@
+{
+  "step": "0cfr505",
+  "closed": "2026-11-26T17:11:06.650Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.05,
+    "end": 5.04,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr505-2026-11-26T16-40-53-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 2666 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr505-2026-11-26T16-56-20-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 957 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A22's A/B/A, middle leg: 5.05 V again (TP1-TP2 5.05, 5.03 after run A, 5.04 at the end; the supply's display 5.28 V; draw 0.096-0.098 A). Both runs started by power-on (A20/A22: output off, the runner waiting, output on when told; U18's power-on reset). FAILS: run A ROMREADS 2666, run B ROMREADS 957. By A22's readings, fixed before these runs: the start method doesn't explain 4.95 V's clean result; the A/B/A goes on with 0cfr495 again, expecting clean"
+}

@@ -1,0 +1,32 @@
+{
+  "step": "-1",
+  "closed": "2026-11-24T14:52:05.665Z",
+  "parts": "the full machine as built, VGA cable in, no cart (the positive control)",
+  "vcc": {
+    "start": 5.14,
+    "end": 5.14,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1-2026-11-24T14-18-51-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1-2026-11-24T14-32-03-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "Positive control did not find the fault (no cart); owner agreed to re-test with the cart in, by amendment"
+}

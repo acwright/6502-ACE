@@ -1,0 +1,104 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 28,
+  "pages": {
+    "D9": 1,
+    "EF": 27
+  },
+  "progress": [
+    [
+      128,
+      5
+    ],
+    [
+      256,
+      8
+    ],
+    [
+      384,
+      10
+    ],
+    [
+      512,
+      12
+    ],
+    [
+      640,
+      14
+    ],
+    [
+      768,
+      15
+    ],
+    [
+      896,
+      15
+    ],
+    [
+      1024,
+      16
+    ],
+    [
+      1152,
+      18
+    ],
+    [
+      1280,
+      19
+    ],
+    [
+      1408,
+      22
+    ],
+    [
+      1536,
+      23
+    ],
+    [
+      1664,
+      24
+    ],
+    [
+      1792,
+      26
+    ],
+    [
+      1920,
+      26
+    ],
+    [
+      2048,
+      28
+    ]
+  ],
+  "records": 28,
+  "kinds": {
+    "ldaReadFlipped": 0,
+    "ldaReadFF": 1,
+    "ldaReadOther": 16,
+    "cmpWasWrong": 11
+  },
+  "others": [
+    "EF74: read F0, true 4C, A13-flipped 03",
+    "EF2C: read D5, true 46, A13-flipped 99",
+    "EF68: read 26, true 4B, A13-flipped 8A",
+    "EFFF: read B6, true F1, A13-flipped 98",
+    "EF51: read 2A, true 00, A13-flipped 2B",
+    "EF42: read F0, true 0A, A13-flipped 1E",
+    "EFB8: read A9, true D2, A13-flipped DF",
+    "EFC6: read C5, true EC, A13-flipped 10",
+    "EFD1: read 02, true 9B, A13-flipped CC",
+    "EF04: read F0, true B0, A13-flipped E8",
+    "EFB8: read A9, true D2, A13-flipped DF",
+    "EF74: read F0, true 4C, A13-flipped 03",
+    "EF3C: read F0, true 45, A13-flipped 04",
+    "EFD9: read C3, true 33, A13-flipped F0",
+    "EFF8: read 00, true EE, A13-flipped 03",
+    "EF8B: read 00, true FD, A13-flipped A0"
+  ],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "SCOPE_2MHz_U14-HCT_one-wire-fix_noCH2_run1",
+  "started": "2026-11-24T00:26:39.530Z",
+  "finished": "2026-11-24T00:31:32.805Z"
+}

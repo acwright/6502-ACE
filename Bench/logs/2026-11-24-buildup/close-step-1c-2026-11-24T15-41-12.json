@@ -1,0 +1,42 @@
+{
+  "step": "-1c",
+  "closed": "2026-11-24T15:41:12.989Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1c-2026-11-24T15-11-57-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 92 mismatches",
+        "section 6 (RMW): 1 mismatches",
+        "section 6 (RMW): sum 5352, the oracle's 7332"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1c-2026-11-24T15-25-12-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 58 mismatches",
+        "section 8 (STACK): 1 mismatches",
+        "section 8 (STACK): sum F2CB, the oracle's FAAC",
+        "section 13 (VDP): 1 mismatches",
+        "section 13 (VDP): sum 6D03, the oracle's 7D84"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "Amendment A1: step -1 + the 1 MB Flash Cart. The positive control finds the fault (D5/D4 0 read as 1)"
+}

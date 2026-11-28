@@ -1,0 +1,32 @@
+{
+  "step": "0cfr515",
+  "closed": "2026-11-27T05:06:28.097Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.15,
+    "end": 5.12,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr515-2026-11-27T04-37-54-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr515-2026-11-27T04-51-38-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A17 step 6, the return: 5.15 V again (display 5.37 V; bench supply at J19). Both runs started by power-on, the runner waiting (A22). Draw 0.096 A in run A; TP1-TP2 5.13 V during run A, 5.14 V during run B, 5.12 V at the end. CLEAN in both runs (0 mismatches, ROM sums right, 0 NMIs, no damaged output). By A17's reading, fixed before the sweep: the machine changed during the sweep; stop and evaluate. By A21 two clean runs can't tell that from 'not seen in these runs'. Owner, 2026-11-27: A23's positive control, 0cfr505 again."
+}

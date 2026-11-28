@@ -1,0 +1,96 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 15,
+  "pages": {
+    "EF": 15
+  },
+  "progress": [
+    [
+      128,
+      2
+    ],
+    [
+      256,
+      3
+    ],
+    [
+      384,
+      4
+    ],
+    [
+      512,
+      4
+    ],
+    [
+      640,
+      4
+    ],
+    [
+      768,
+      4
+    ],
+    [
+      896,
+      6
+    ],
+    [
+      1024,
+      8
+    ],
+    [
+      1152,
+      8
+    ],
+    [
+      1280,
+      9
+    ],
+    [
+      1408,
+      11
+    ],
+    [
+      1536,
+      12
+    ],
+    [
+      1664,
+      12
+    ],
+    [
+      1792,
+      13
+    ],
+    [
+      1920,
+      13
+    ],
+    [
+      2048,
+      15
+    ]
+  ],
+  "records": 15,
+  "kinds": {
+    "ldaReadFlipped": 0,
+    "ldaReadFF": 0,
+    "ldaReadOther": 9,
+    "cmpWasWrong": 6
+  },
+  "others": [
+    "EFB1: read DA, true 5E, A13-flipped 00",
+    "EF61: read 0A, true 41, A13-flipped 01",
+    "EF61: read 0A, true 41, A13-flipped 01",
+    "EFBA: read 20, true D2, A13-flipped 80",
+    "EF7D: read 26, true EF, A13-flipped 04",
+    "EFAA: read 25, true D8, A13-flipped E8",
+    "EF80: read D0, true E4, A13-flipped 08",
+    "EFF7: read 00, true 64, A13-flipped D0",
+    "EFDB: read 4A, true 64, A13-flipped A5"
+  ],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "SCOPE_2MHz_U14-HCT_one-wire-fix_noCH2_run2",
+  "started": "2026-11-24T00:31:32.985Z",
+  "finished": "2026-11-24T00:36:26.027Z"
+}

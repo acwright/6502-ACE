@@ -1,0 +1,34 @@
+{
+  "step": "0cfr485",
+  "closed": "2026-11-27T02:51:54.880Z",
+  "parts": "",
+  "vcc": {
+    "start": 4.85,
+    "end": 4.84,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr485-2026-11-27T02-21-36-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 18 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr485-2026-11-27T02-37-38-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A20 level 4 (A17): 4.85 V at TP1-TP2, the supply's display 5.09 V; bench supply at J19. Both runs started by power-on, the runner waiting (A22). TP1-TP2 during run A 4.83-4.85 V; draw 0.092-0.093 A in run A. Run A FAIL, ROMREADS 18 mismatches, all on page $FD (passes 158-871), a page no earlier run had missed on: 8 read $FC for $FD (D0 1 read as 0, or A8 1 read as 0: the cart's pages $FC and $FD hold their page number, so the two can't be told apart), 10 unexplained (the first and third reads matched the image). D0 read as 0 isn't new: the $FE misreads on pages $CF and $D7 (six -1C runs, three 0cfr505 runs) have it, with D4/D5 read as 1, which can't show on page $FD. Run B clean. End 4.84 V at TP1-TP2 (display not read at the end)."
+}

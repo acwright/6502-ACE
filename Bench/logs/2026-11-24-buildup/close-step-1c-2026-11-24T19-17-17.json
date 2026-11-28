@@ -1,0 +1,36 @@
+{
+  "step": "-1c",
+  "closed": "2026-11-24T19:17:17.243Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.15,
+    "end": 5.14,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1c-2026-11-24T18-34-22-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 105 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1c-2026-11-24T18-57-42-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 89 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A4 test 1, the card back in after -1NC: fails again (105, 89). The CF card is needed: in fails, out clean, back in fails. Run B started only after a J18 reset (one attempt timed out with no output; not counted)"
+}

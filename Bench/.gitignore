@@ -1,0 +1,16 @@
+# The bench record keeps plain text only (Bench/README.md). These stay on the bench machine.
+
+# Builds and the images the tools make
+tools/*/build/
+tools/scoperom/scoperom.bin
+tools/scoperom/scoperom-fake.bin
+tools/ramsoak/*.bin
+tools/ramsoak/proof/
+
+# Scope captures and screenshots, and ROM, cart and EEPROM images
+captures/
+*.png
+*.svg
+*.bin
+*.crt
+*.hex

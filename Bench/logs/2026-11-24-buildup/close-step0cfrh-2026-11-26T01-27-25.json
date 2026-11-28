@@ -1,0 +1,32 @@
+{
+  "step": "0cfrh",
+  "closed": "2026-11-26T01:27:25.940Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfrh-2026-11-26T00-55-24-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfrh-2026-11-26T01-08-26-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A16 step 1: 0CFR with the Hitachi HM62256LP-70 in U7 in place of the Alliance. Clean (0, 0). Alliance pin 22 intact on removal. Start VCC the same as 0CFR's end (5.18). Run A started without a reset; run B only after a J18 reset"
+}

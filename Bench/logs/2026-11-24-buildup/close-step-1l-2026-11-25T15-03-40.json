@@ -1,0 +1,36 @@
+{
+  "step": "-1l",
+  "closed": "2026-11-25T15:03:40.271Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1l-2026-11-25T14-31-10-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1834 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1l-2026-11-25T14-44-34-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1845 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A7: the full machine with U15 out, U21 and U22 in. Fails (1834, 1845), ROMREADS only, pages $DB and $D7 now. U15 isn't needed: the latches with the rest are enough. Start VCC the same as -1C's end (5.16). Run A started without a reset; run B only after a J18 reset"
+}

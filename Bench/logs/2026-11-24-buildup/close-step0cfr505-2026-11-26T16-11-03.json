@@ -1,0 +1,36 @@
+{
+  "step": "0cfr505",
+  "closed": "2026-11-26T16:11:03.510Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.05,
+    "end": 5.05,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr505-2026-11-26T15-39-47-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1458 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr505-2026-11-26T15-53-19-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1180 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A20 level 2 (A17 step 2): 5.05 V at TP1-TP2, the supply's display 5.30 V at start and end. Draw 0.098 A with the loader waiting, 0.096-0.097 A through both runs (owner). Fails: run A ROMREADS 1458 (878 by pass 1152), run B ROMREADS 1180; ROM sums right both times. Run A started at once, with the loader running since output-on (U18's power-on reset; the wait was the trim and the messages, before A20's power-on rule); run B started at once, the loader waiting after run A, no J18"
+}

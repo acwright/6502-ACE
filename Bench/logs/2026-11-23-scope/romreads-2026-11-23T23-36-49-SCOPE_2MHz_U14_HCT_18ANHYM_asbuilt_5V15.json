@@ -1,0 +1,91 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 4,
+  "pages": {
+    "CF": 1,
+    "DB": 1,
+    "E3": 2
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      384,
+      1
+    ],
+    [
+      512,
+      1
+    ],
+    [
+      640,
+      1
+    ],
+    [
+      768,
+      1
+    ],
+    [
+      896,
+      1
+    ],
+    [
+      1024,
+      1
+    ],
+    [
+      1152,
+      1
+    ],
+    [
+      1280,
+      1
+    ],
+    [
+      1408,
+      1
+    ],
+    [
+      1536,
+      3
+    ],
+    [
+      1664,
+      4
+    ],
+    [
+      1792,
+      4
+    ],
+    [
+      1920,
+      4
+    ],
+    [
+      2048,
+      4
+    ]
+  ],
+  "records": 4,
+  "kinds": {
+    "ldaReadFlipped": 1,
+    "ldaReadFF": 0,
+    "ldaReadOther": 2,
+    "cmpWasWrong": 1
+  },
+  "others": [
+    "E3BC: read 00, true 8D, A13-flipped 61",
+    "E348: read 00, true D0, A13-flipped DF"
+  ],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "SCOPE_2MHz_U14-HCT-18ANHYM_asbuilt_5V15",
+  "started": "2026-11-23T23:36:49.297Z",
+  "finished": "2026-11-23T23:41:42.228Z"
+}

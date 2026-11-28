@@ -1,0 +1,40 @@
+{
+  "step": "0cfr515",
+  "closed": "2026-11-26T15:39:44.386Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.15,
+    "end": 5.15,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr515-2026-11-26T15-02-32-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "the ROM sums differ between the two readings (98EE A2CF, then 98EE A1A8; the image's 98EE A1A8): a read fault before the first pass",
+        "section 1 (ROMREADS): 2 mismatches",
+        "section 6 (RMW): 1 mismatches",
+        "section 6 (RMW): sum 9352, the oracle's 7332"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr515-2026-11-26T15-16-43-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "the ROM sums differ between the two readings (98EE A208, then 98EE A288; the image's 98EE A1A8): a read fault before the first pass",
+        "section 1 (ROMREADS): 5 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A20 level 1 (A17 step 1), the bench supply at J19 (A20's connection note): 5.15 V at TP1-TP2, the supply's display 5.38 V at start and end. Draw 0.101 A with the loader waiting, 0.096-0.097 A through both runs (owner). Fails: run A on the ROM sums (A2CF, then A1A8) before the first pass, then ROMREADS 2 and RMW 1; run B on the ROM sums (A208, then A288), then ROMREADS 5. The supply change alone changed nothing. Run A started the old way (the loader waiting since the owner's J18 and the VCC reading); run B by A20's reset rule: J18 pressed when told, after the runner had waited 10 s with the ACE silent"
+}

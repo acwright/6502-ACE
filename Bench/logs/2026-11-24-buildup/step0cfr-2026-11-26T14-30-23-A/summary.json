@@ -1,0 +1,46 @@
+{
+  "step": "0cfr",
+  "seed": "A",
+  "label": "",
+  "parts": "(not a BUILDUP.md step: HW $1C, the cart in)",
+  "hw_expected": "$1C",
+  "cart": true,
+  "started": "2026-11-26T14:30:23.914Z",
+  "finished": "2026-11-26T14:32:29.334Z",
+  "ended_on": "no progress from the checker for 30 s",
+  "program": {
+    "file": "checker/build/checker-A.prg",
+    "sha256": "52ea7654af83063f1be97296c0f1037c715070cff5ecdfb482cb9e43863a765a",
+    "k0": "3C0C",
+    "seed": "ACE1"
+  },
+  "host_sha256": "b30f3e5e6e6ecef6407eec223827baebf9f43186e8d5ced600f6ee658ba4307b",
+  "frozen": "2026-11-24T07:10:42.902Z",
+  "valid": true,
+  "verdict": "fail",
+  "outcome": "crash in FLOW-ROM",
+  "core": "fail",
+  "devices": "clean",
+  "output_only": false,
+  "invalid": [],
+  "failures": [
+    "74 mismatches were reported before it stopped",
+    "crash in FLOW-ROM in pass 238: it never came back. The machine then reset."
+  ],
+  "failure_kinds": [
+    "core",
+    "core"
+  ],
+  "anomalies": [],
+  "hw": "$1C",
+  "passes_done": 237,
+  "total_mismatches": null,
+  "damaged_lines": 0,
+  "nmis": null,
+  "cf_not_ready": null,
+  "rom_sums": "98EE A1A8 98EE A1A8 K",
+  "brk": null,
+  "sections": {},
+  "kinds": {},
+  "records": []
+}

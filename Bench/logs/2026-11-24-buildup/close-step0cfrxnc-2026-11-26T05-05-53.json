@@ -1,0 +1,38 @@
+{
+  "step": "0cfrxnc",
+  "closed": "2026-11-26T05:05:53.360Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfrxnc-2026-11-26T04-36-33-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 1 mismatches",
+        "section 6 (RMW): 2 mismatches",
+        "section 6 (RMW): sum 7372, the oracle's 7332"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfrxnc-2026-11-26T04-49-45-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 2 (PTR-ROM): 1 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A19 step 1: 0CFRX with the CF card out (adapter in J21); no cart. Fails (run A: ROMREADS and RMW; run B: one PTR-ROM, a pointer low byte $EF read as $FF, D4). The CF card isn't needed on the no-cart machine. Start VCC the same as 0CFRX's end (5.18)"
+}

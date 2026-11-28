@@ -1,0 +1,32 @@
+{
+  "step": "0cfl",
+  "closed": "2026-11-25T18:49:30.961Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfl-2026-11-25T18-19-33-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfl-2026-11-25T18-32-27-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A10: 0CF + U21, U22 (base, Alliance, 1 MB cart, CF adapter and card, the latches; no talkers or listeners, no U15). Clean (0, 0): something among the talkers and listeners is needed too. Start VCC 0.02 V above the last step's end (5.16). Both runs started without a reset"
+}

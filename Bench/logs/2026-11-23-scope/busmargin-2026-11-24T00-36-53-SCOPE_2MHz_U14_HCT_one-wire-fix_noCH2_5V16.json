@@ -1,0 +1,41 @@
+{
+  "step": "busmargin",
+  "passes": 256,
+  "total": 0,
+  "pages": {},
+  "lows": {},
+  "records": 0,
+  "kinds": {
+    "decoded": 0,
+    "cmpWasWrong": 0,
+    "ambiguous": 0,
+    "undecoded": 0
+  },
+  "bitUp": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "bitDown": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "flippedBitLowInBoth": 0,
+  "meanRisingLines": null,
+  "topPairs": [],
+  "examples": [],
+  "label": "SCOPE_2MHz_U14-HCT_one-wire-fix_noCH2_5V16",
+  "started": "2026-11-24T00:36:53.702Z",
+  "finished": "2026-11-24T00:43:55.147Z"
+}

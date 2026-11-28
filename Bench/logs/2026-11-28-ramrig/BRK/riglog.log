@@ -1,0 +1,65 @@
+2026-11-28T16:31:36.908Z # riglog: /dev/cu.usbmodem112301, 1,000,000 baud, termios, IOSSIOSPEED 1,000,000
+2026-11-28T16:31:37.799Z RR normal start v1.0
+2026-11-28T16:32:37.873Z RR normal n=464 r=14966784 sb=00 sc=00 j9=FF l=0 t=0 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:33:37.947Z RR normal n=928 r=29933568 sb=00 sc=00 j9=FF l=0 t=910 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:34:38.024Z RR normal n=1392 r=44900352 sb=00 sc=00 j9=FF l=0 t=959 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:35:38.098Z RR normal n=1856 r=59867136 sb=00 sc=00 j9=FF l=0 t=956 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:36:38.172Z RR normal n=2320 r=74833920 sb=00 sc=00 j9=FF l=0 t=965 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:37:38.250Z RR normal n=2784 r=89800704 sb=00 sc=00 j9=FF l=0 t=954 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:38:38.323Z RR normal n=3248 r=104767488 sb=00 sc=00 j9=FF l=0 t=955 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:39:38.401Z RR normal n=3712 r=119734272 sb=00 sc=00 j9=FF l=0 t=966 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:40:38.475Z RR normal n=4176 r=134701056 sb=00 sc=00 j9=FF l=0 t=955 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:41:38.552Z RR normal n=4640 r=149667840 sb=00 sc=00 j9=FF l=0 t=949 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:42:38.626Z RR normal n=5104 r=164634624 sb=00 sc=00 j9=FF l=0 t=977 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:43:38.704Z RR normal n=5568 r=179601408 sb=00 sc=00 j9=FF l=0 t=954 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:44:38.778Z RR normal n=6032 r=194568192 sb=00 sc=00 j9=FF l=0 t=963 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:45:38.855Z RR normal n=6496 r=209534976 sb=00 sc=00 j9=FF l=0 t=959 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:46:38.929Z RR normal n=6960 r=224501760 sb=00 sc=00 j9=FF l=0 t=978 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:47:39.007Z RR normal n=7424 r=239468544 sb=00 sc=00 j9=FF l=0 t=968 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:48:39.081Z RR normal n=7888 r=254435328 sb=00 sc=00 j9=FF l=0 t=970 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:49:39.159Z RR normal n=8352 r=269402112 sb=00 sc=00 j9=FF l=0 t=979 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:50:39.232Z RR normal n=8816 r=284368896 sb=00 sc=00 j9=FF l=0 t=966 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:51:39.310Z RR normal n=9280 r=299335680 sb=00 sc=00 j9=FF l=0 t=983 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:52:39.383Z RR normal n=9744 r=314302464 sb=00 sc=00 j9=FF l=0 t=980 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:53:39.461Z RR normal n=10208 r=329269248 sb=00 sc=00 j9=FF l=0 t=964 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:54:39.535Z RR normal n=10672 r=344236032 sb=00 sc=00 j9=FF l=0 t=965 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:55:39.613Z RR normal n=11136 r=359202816 sb=00 sc=00 j9=FF l=0 t=964 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:56:39.686Z RR normal n=11600 r=374169600 sb=00 sc=00 j9=FF l=0 t=957 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:57:39.764Z RR normal n=12064 r=389136384 sb=00 sc=00 j9=FF l=0 t=966 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:58:39.838Z RR normal n=12528 r=404103168 sb=00 sc=00 j9=FF l=0 t=969 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T16:59:39.915Z RR normal n=12992 r=419069952 sb=00 sc=00 j9=FF l=0 t=959 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:00:39.989Z RR normal n=13456 r=434036736 sb=00 sc=00 j9=FF l=0 t=981 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:01:40.066Z RR normal n=13920 r=449003520 sb=00 sc=00 j9=FF l=0 t=974 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:02:40.141Z RR normal n=14384 r=463970304 sb=00 sc=00 j9=FF l=0 t=963 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:03:40.214Z RR normal n=14848 r=478937088 sb=00 sc=00 j9=FF l=0 t=975 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:04:40.292Z RR normal n=15312 r=493903872 sb=00 sc=00 j9=FF l=0 t=990 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:05:40.365Z RR normal n=15776 r=508870656 sb=00 sc=00 j9=FF l=0 t=976 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:06:40.443Z RR normal n=16240 r=523837440 sb=00 sc=00 j9=FF l=0 t=983 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:07:40.518Z RR normal n=16704 r=538804224 sb=00 sc=00 j9=FF l=0 t=970 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:08:40.594Z RR normal n=17168 r=553771008 sb=00 sc=00 j9=FF l=0 t=971 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:09:40.668Z RR normal n=17632 r=568737792 sb=00 sc=00 j9=FF l=0 t=977 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:10:40.746Z RR normal n=18096 r=583704576 sb=00 sc=00 j9=FF l=0 t=986 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:11:40.820Z RR normal n=18560 r=598671360 sb=00 sc=00 j9=FF l=0 t=982 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:12:40.893Z RR normal n=19024 r=613638144 sb=00 sc=00 j9=FF l=0 t=985 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:13:40.971Z RR normal n=19488 r=628604928 sb=00 sc=00 j9=FF l=0 t=964 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:14:41.045Z RR normal n=19952 r=643571712 sb=00 sc=00 j9=FF l=0 t=984 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:15:41.123Z RR normal n=20416 r=658538496 sb=00 sc=00 j9=FF l=0 t=983 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:16:41.196Z RR normal n=20880 r=673505280 sb=00 sc=00 j9=FF l=0 t=977 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:17:41.273Z RR normal n=21344 r=688472064 sb=00 sc=00 j9=FF l=0 t=978 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:18:41.347Z RR normal n=21808 r=703438848 sb=00 sc=00 j9=FF l=0 t=973 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:19:41.421Z RR normal n=22272 r=718405632 sb=00 sc=00 j9=FF l=0 t=973 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:20:41.499Z RR normal n=22736 r=733372416 sb=00 sc=00 j9=FF l=0 t=960 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:21:41.573Z RR normal n=23200 r=748339200 sb=00 sc=00 j9=FF l=0 t=972 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:22:41.650Z RR normal n=23664 r=763305984 sb=00 sc=00 j9=FF l=0 t=970 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:23:41.724Z RR normal n=24128 r=778272768 sb=00 sc=00 j9=FF l=0 t=983 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:24:41.801Z RR normal n=24592 r=793239552 sb=00 sc=00 j9=FF l=0 t=981 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:25:41.875Z RR normal n=25056 r=808206336 sb=00 sc=00 j9=FF l=0 t=986 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:26:41.949Z RR normal n=25520 r=823173120 sb=00 sc=00 j9=FF l=0 t=967 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:27:42.027Z RR normal n=25984 r=838139904 sb=00 sc=00 j9=FF l=0 t=964 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:28:42.101Z RR normal n=26448 r=853106688 sb=00 sc=00 j9=FF l=0 t=982 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:29:42.178Z RR normal n=26912 r=868073472 sb=00 sc=00 j9=FF l=0 t=978 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:30:42.252Z RR normal n=27376 r=883040256 sb=00 sc=00 j9=FF l=0 t=979 q=T b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:31:37.106Z # riglog: asked for a line and the dump
+2026-11-28T17:31:37.279Z RR normal n=27801 r=896749056 sb=00 sc=00 j9=FF l=0 t=976 q=D b=0 c=0 B=0 C=0 d=0 f=-
+2026-11-28T17:31:37.280Z RL end
+2026-11-28T17:31:37.280Z # riglog: closed

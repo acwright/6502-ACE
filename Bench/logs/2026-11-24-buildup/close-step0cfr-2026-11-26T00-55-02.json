@@ -1,0 +1,37 @@
+{
+  "step": "0cfr",
+  "closed": "2026-11-26T00:55:02.532Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfr-2026-11-25T23-57-48-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "the ROM sums differ between the two readings (98EE A1D3, then 98EE A1A8; the image's 98EE A1A8): a read fault before the first pass",
+        "section 1 (ROMREADS): 141 mismatches"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfr-2026-11-26T00-11-05-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 159 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A15: 0CFLR without U21 and U22 (base, Alliance, 1 MB cart, CF adapter and card, U18). Fails: run A on the ROM sums (A1D3, then A1A8) and in ROMREADS, run B in ROMREADS, all page $DB. The latches aren't needed: 0CFR is the smallest failing machine. Start VCC the same as 0CFLR's end (5.18). Run A started without a reset; run B only after a J18 reset"
+}

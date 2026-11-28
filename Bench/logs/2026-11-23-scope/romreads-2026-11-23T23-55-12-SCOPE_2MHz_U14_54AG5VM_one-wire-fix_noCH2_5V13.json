@@ -1,0 +1,99 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 28,
+  "pages": {
+    "EF": 28
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      1
+    ],
+    [
+      384,
+      3
+    ],
+    [
+      512,
+      3
+    ],
+    [
+      640,
+      4
+    ],
+    [
+      768,
+      6
+    ],
+    [
+      896,
+      7
+    ],
+    [
+      1024,
+      8
+    ],
+    [
+      1152,
+      11
+    ],
+    [
+      1280,
+      15
+    ],
+    [
+      1408,
+      19
+    ],
+    [
+      1536,
+      22
+    ],
+    [
+      1664,
+      22
+    ],
+    [
+      1792,
+      22
+    ],
+    [
+      1920,
+      25
+    ],
+    [
+      2048,
+      28
+    ]
+  ],
+  "records": 28,
+  "kinds": {
+    "ldaReadFlipped": 1,
+    "ldaReadFF": 0,
+    "ldaReadOther": 12,
+    "cmpWasWrong": 15
+  },
+  "others": [
+    "EF19: read 20, true 05, A13-flipped C8",
+    "EF12: read A9, true 20, A13-flipped 69",
+    "EF20: read F1, true FF, A13-flipped 29",
+    "EFCA: read E5, true E9, A13-flipped A8",
+    "EF76: read 24, true C6, A13-flipped 8A",
+    "EF33: read 0A, true 57, A13-flipped 8A",
+    "EF91: read 30, true 62, A13-flipped 00",
+    "EF90: read 30, true E2, A13-flipped 00",
+    "EF59: read 90, true 52, A13-flipped 00",
+    "EF42: read F0, true 0A, A13-flipped 1E",
+    "EF71: read E0, true 29, A13-flipped 69",
+    "EFBD: read A1, true 5E, A13-flipped 4B"
+  ],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "SCOPE_2MHz_U14-54AG5VM_one-wire-fix_noCH2_5V13",
+  "started": "2026-11-23T23:55:12.547Z",
+  "finished": "2026-11-24T00:00:05.680Z"
+}

@@ -1,0 +1,38 @@
+{
+  "step": "0cfrx",
+  "closed": "2026-11-26T04:36:28.915Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.18,
+    "end": 5.18,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cfrx-2026-11-26T04-08-56-A",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 26 mismatches",
+        "section 6 (RMW): 3 mismatches",
+        "section 6 (RMW): sum 9392, the oracle's 7332"
+      ],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cfrx-2026-11-26T04-22-14-B",
+      "verdict": "fail",
+      "outcome": "completed",
+      "failures": [
+        "section 1 (ROMREADS): 4 mismatches"
+      ],
+      "repeated_after": []
+    }
+  },
+  "verdict": "FAIL",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A18: 0CFR with no cart (BIOS boots to BASIC; checker loaded through BASIC). Fails (run A: ROMREADS and RMW; run B: ROMREADS). No cart is needed on the smallest machine. ROM sums 4850 both times (the BIOS's $C000-$FFFF). Start VCC the same as 0CFR's end (5.18)"
+}

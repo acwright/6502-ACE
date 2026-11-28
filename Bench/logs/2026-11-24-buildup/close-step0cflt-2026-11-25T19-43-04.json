@@ -1,0 +1,32 @@
+{
+  "step": "0cflt",
+  "closed": "2026-11-25T19:43:04.708Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.16,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step0cflt-2026-11-25T19-13-32-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step0cflt-2026-11-25T19-26-31-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A10: 0CFL + the talkers (U9, U3 with a fresh U20 after the U20 incident, the VGA cable). Clean (0, 0): the talkers aren't the missing part; points to the listeners. U20 is a different chip from earlier runs. The first run A attempt (18:49, U20 backwards) received nothing and isn't counted. Start VCC 0.02 V under 0CFL's end. Run A started without a reset; run B only after a J18 reset"
+}

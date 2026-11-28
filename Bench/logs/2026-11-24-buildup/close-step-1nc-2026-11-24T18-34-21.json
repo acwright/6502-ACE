@@ -1,0 +1,32 @@
+{
+  "step": "-1nc",
+  "closed": "2026-11-24T18:34:21.190Z",
+  "parts": "",
+  "vcc": {
+    "start": 5.16,
+    "end": 5.15,
+    "base": null
+  },
+  "runs": {
+    "A": {
+      "dir": "step-1nc-2026-11-24T17-59-54-A",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    },
+    "B": {
+      "dir": "step-1nc-2026-11-24T18-12-58-B",
+      "verdict": "clean",
+      "outcome": "completed",
+      "failures": [],
+      "repeated_after": []
+    }
+  },
+  "verdict": "clean",
+  "problems": [],
+  "notes": [
+    "no base VCC yet: step 0 compares this step's with its own when it closes"
+  ],
+  "note": "A4 test 1: -1C's machine with the CF card out of its adapter, Alliance in U7 (pin 22 uncracked). Clean. Run B started only after a J18 reset: the ACE was silent after run A (run A's log ended with 1 NAK)"
+}
