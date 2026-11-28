@@ -82,6 +82,10 @@
           "J1's plug pins sit inside U1's socket frame; layout B"
         ],
         [
+          "lib_footprint_mismatch|110320000|93810000|52652fab-d6be-493f-b1ee-6ef5441806b0|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
           "pth_inside_courtyard|117940000|100160000|982d6b1a-e89d-4835-a678-7b0691e51d9e|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
           "J1's plug pins sit inside U1's socket frame; layout B"
         ],
@@ -135,46 +139,6 @@
         ],
         [
           "pth_inside_courtyard|117940000|97620000|67b2ca92-2c0f-47ab-b023-ada85043353e|48ed4fb5-7240-4714-bc0e-c89d85a032ef",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|106340000|75970000|944baf4e-1734-4337-ac71-710758ea273e|fa16e8af-a821-4a5d-8320-335013342661",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|109339999|76168997|825d8762-93ed-4ba2-bb3e-4f1cfa34c2c5|d8790bc4-9271-47a3-a73b-c9700519766a",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|109340000|75970000|41fd742c-c3fb-4e32-903e-7913b17eb461|fa16e8af-a821-4a5d-8320-335013342661",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|109340000|75970000|825d8762-93ed-4ba2-bb3e-4f1cfa34c2c5|fa16e8af-a821-4a5d-8320-335013342661",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|111320000|75970000|41fd742c-c3fb-4e32-903e-7913b17eb461|d8790bc4-9271-47a3-a73b-c9700519766a",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|111320000|75970000|944baf4e-1734-4337-ac71-710758ea273e|d8790bc4-9271-47a3-a73b-c9700519766a",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|112860000|75970000|41fd742c-c3fb-4e32-903e-7913b17eb461|6e955cbb-38e7-4df2-848a-78fa25387bea",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|114400000|75970000|2f722562-e1e9-4445-9663-456a5c07ecc8|6e955cbb-38e7-4df2-848a-78fa25387bea",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|116380000|75970000|6e955cbb-38e7-4df2-848a-78fa25387bea|782c1e4e-1526-449e-8a67-b15433a8e6cf",
-          "J1's plug pins sit inside U1's socket frame; layout B"
-        ],
-        [
-          "silk_overlap|116380000|75970000|6e955cbb-38e7-4df2-848a-78fa25387bea|944baf4e-1734-4337-ac71-710758ea273e",
           "J1's plug pins sit inside U1's socket frame; layout B"
         ]
       ],
