@@ -14,7 +14,11 @@
    "boards": [
     {"board": "ACE Board", "rev": "1.1", "at": [10, 10], "rot": 0, "hide_refs": true,
      "_orientation": "The ACE Board is drawn in KiCad as it is used, so it sits as drawn. Its outline has a cut-out where the storage adapter sits and a notch for the VGA Adapter.",
-     "top": {"generated": true, "draft": true, "also": ["1.0"]},
+     "top": {"generated": true, "draft": true, "also": ["1.0"],
+      "openings": [{"refs": ["U3"], "kind": "tall", "why": "the pico9918's socket: a chip a builder swaps"},
+                   {"refs": ["U9"], "kind": "tall", "why": "the SID's socket: a chip a builder swaps"},
+                   {"refs": ["U18"], "kind": "tall", "why": "the RTC's socket, where the RTC Adapter plugs in: a chip a builder swaps"},
+                   {"lever": {"ref": "U8", "above": 16, "length": 20, "towards": "back"}, "kind": "tall", "margin": 2.0, "why": "the ZIF socket's lever, as the KIM Board's has it"}]},
      "label": [150, 78],
      "features": [{"label": "Keyboard", "fpid_has": "SW_Cherry_MX"}]},
     {"board": "ACE SD Adapter Bottom", "rev": "1.1", "at": [295, 30], "rot": 90, "hide_refs": true, "nested": true,
