@@ -16,7 +16,7 @@ GUIDE = {
 PARTS = [
     ['U7, the RAM', 'Hitachi HM62256LP-70, from Jameco (82472)', 'The parts list orders it. Don\'t substitute the Alliance AS6C62256 the silkscreen of older revisions named: it has misread on the family\'s machines, now and then returning a byte with one bit wrong.'],
     ['U14', '74HC00', 'The gate that makes the RAM\'s <code>RB</code> and <code>WB</code>, as the parts list says.'],
-    ['U4, the ACIA', 'Rockwell R6551AP, from Jameco', 'Out of production. Leave JP1 and JP2 open for it. Never fit a W65C51: its transmit-empty bit doesn\'t work.'],
+    ['U4, the ACIA', 'Rockwell R6551AP, from Jameco', 'Out of production. Leave JP1 and JP2 open for it. The stock BIOS works with it. A W65C51 needs JP1 and JP2 closed and is at the builder\'s risk: the stock BIOS doesn\'t work with it.'],
     ['U9, the SID', 'ARMSID', 'Every tested build uses one. Rev 1.1 has no <code>VDD</code> header: the ARMSID needs nothing at pin 28.'],
     ['U3, the video card', 'PICO9918 PRO v2.0', 'Running 6502-PICOVDP. RP2040 PICO9918 boards (v1.x) can\'t run it. Rev 1.1 has the <code>/INT</code> diode on the board, so the card goes straight in its socket.'],
     ['U18, the RTC', 'DS1511Y+, or a DS1501YN+, or the RTC Adapter', 'See <i>The RTC</i> on page 2. Y2, the DS1501\'s 6 pF crystal, is fitted with any of them: lay its can flat on its pad and solder it there.'],

@@ -47,7 +47,7 @@
   "pages": 12,
   "pdf": "Docs/Build Guide/Rev 1.0/ACE Build Guide.pdf",
   "read": [],
-  "sha1": "fcaaa639d1a20d5b8536ed7e4f4fa882ed64e68e"
+  "sha1": "2df0025887ef40894e8663e7978fddde7294c20e"
  },
  "rev11": {
   "calls": [
@@ -101,7 +101,7 @@
      ]
     ],
     "fn": "jumpers",
-    "sha1": "c98e8652c7dd19556a9ec72865cdaec71f6b10c3"
+    "sha1": "3d037938db15a4ed8740c0e86f04da93a09a5e36"
    }
   ],
   "pages": 4,
@@ -109,6 +109,6 @@
   "read": [
    "6502-ACE/CAD/Images/ACE Board/Rev 1.1/Front.png"
   ],
-  "sha1": "9e11bc11e5a18a45c35fb9e9af400be6aa33a9df"
+  "sha1": "ead94573f7077df0b7999a32e9d4678ce0457b22"
  }
 }

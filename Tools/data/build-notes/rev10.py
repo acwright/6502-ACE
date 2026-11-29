@@ -63,7 +63,7 @@ def pages(G):
 <div class="two">{fig(fig_pull(),"<b>Figure 2.</b> R2–R5, beside the CART connector. Note the order: R2, R5, R3, R4.")}{fig(fig_r25(),"<b>Figure 3.</b> R27, between U17 and U21.")}</div>
 {boxes("R1, R2, R3, R4, R5: 10 kΩ.","R27: 10 kΩ.")}
 {h2(2,"U4: fit an R6551AP")}
-<p>The silkscreen and Rev 1.0's BOM say 65C51. The R6551AP is the part the AC6502 machines are tested with. Don't substitute a W65C51N: its transmit-empty status bit does not work.</p>
+<p>The silkscreen and Rev 1.0's BOM say 65C51. The R6551AP is the part the AC6502 machines are tested with, and the stock BIOS works with it. A WDC W65C51N can't run on a Rev 1.0, which has no pads for the crystal jumpers it needs, and on any board it's at the builder's risk: its transmit-empty status bit doesn't work, so the stock BIOS doesn't work with it.</p>
 {boxes("U4 is an R6551AP.")}
 <div class="side" style="grid-template-columns:1fr 2.4in">
 <div>
