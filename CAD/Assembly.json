@@ -14,7 +14,7 @@
    "boards": [
     {"board": "ACE Board", "rev": "1.1", "at": [10, 10], "rot": 0, "hide_refs": true,
      "_orientation": "The ACE Board is drawn in KiCad as it is used, so it sits as drawn. Its outline has a cut-out where the storage adapter sits and a notch for the VGA Adapter.",
-     "top": {"generated": true, "draft": true, "also": ["1.0"],
+     "top": {"generated": true, "also": ["1.0"],
       "openings": [{"refs": ["U3"], "kind": "module", "why": "the pico9918's socket: a module a builder swaps, with room round it (owner)"},
                    {"refs": ["U9"], "kind": "module", "why": "the SID's socket: a module a builder swaps, with room round it (owner)"},
                    {"refs": ["U18"], "kind": "module", "outline": [18.64, 37.02], "why": "the RTC's socket: the RTC Adapter's board, the larger of it and the DS1511Y (owner)"}],
@@ -36,7 +36,7 @@
  ],
  "alternatives": [
   {"board": "ACE CF Adapter", "rev": "1.1", "in_place_of": "ACE SD Adapter Bottom", "hide_refs": true,
-   "top": {"generated": true, "draft": true, "also": ["1.0"]},
+   "top": {"generated": true, "also": ["1.0"]},
    "note": "The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12 pan head through the back of the plate, a female-female standoff, the adapter, and an M3 × 6 pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack."}
  ],
  "positions": {
