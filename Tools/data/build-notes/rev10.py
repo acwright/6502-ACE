@@ -1,55 +1,25 @@
-# Writes notes.html: the ACE Board Rev 1.0 build notes. make.sh prints it to the repo's PDF.
-import os,sys
-HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
-from figs import *
-CSS='''
-@page{size:Letter;margin:0}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#000;font-size:10.2pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:8.5in;height:11in;padding:.45in .5in .55in;position:relative;page-break-after:always;overflow:hidden}
-.page:last-child{page-break-after:auto}
-h1{font-size:19pt;margin:0 0 3pt;line-height:1.15}
-.sub{font-size:10pt;color:#222;margin:0 0 7pt}
-h2{font-size:12.5pt;margin:10pt 0 4pt;border-bottom:1.4pt solid #000;padding-bottom:1.5pt;display:flex;align-items:center;gap:6pt}
-h2:first-child{margin-top:0}
-h2 .n{display:inline-flex;width:17pt;height:17pt;border-radius:50%;background:#c8102e;color:#fff;font-size:10pt;align-items:center;justify-content:center;flex:none}
-h3{font-size:10.6pt;margin:7pt 0 2pt}
-p{margin:0 0 4pt}
-ul{margin:0 0 4pt;padding-left:0;list-style:none}
-ul li{padding-left:16pt;text-indent:-16pt;margin-bottom:2pt}
-.step{display:grid;grid-template-columns:27pt 1fr;column-gap:5pt;margin:7pt 0 0}
-.step>div{min-width:0}
-.num{width:23pt;height:23pt;border:1.4pt solid #000;border-radius:3pt;font-size:12pt;font-weight:700;display:flex;align-items:center;justify-content:center}
-.step h3{margin:0 0 2pt;font-size:10.8pt}
-.fig{margin:4pt 0 2pt}
-.cap{font-size:8.7pt;color:#222;margin:1pt 0 4pt}
-.cap b{color:#000}
-.warn{border:1.4pt solid #c8102e;border-radius:3pt;padding:3.5pt 7pt;margin:4pt 0}
-.warn b:first-child{color:#c8102e}
-.info{border:1pt solid #444;border-radius:3pt;padding:3.5pt 7pt;margin:4pt 0;background:#f3f3f3}
-.foot{position:absolute;left:.5in;right:.5in;bottom:.28in;font-size:8pt;color:#333;display:flex;justify-content:space-between;border-top:.5pt solid #666;padding-top:2pt}
-.box{display:inline-block;width:10pt;height:10pt;border:1.1pt solid #000;margin-right:6pt;vertical-align:-1.2pt;text-indent:0}
-table{border-collapse:collapse;width:100%}
-td,th{border:.7pt solid #000;padding:2.4pt 4.5pt;font-size:9.1pt;text-align:left;vertical-align:top;line-height:1.22}
-th{background:#e8e8e8}
-.c{text-align:center;font-weight:700;color:#c8102e}
-.w{width:40pt}
-.two{display:grid;grid-template-columns:1fr 1fr;column-gap:.2in}
-.side{display:grid;column-gap:.2in;align-items:start}
-code,pre{font-family:Menlo,Consolas,monospace;font-size:8.8pt}
-pre{margin:3pt 0;padding:4pt 7pt;border:.7pt solid #666;border-radius:3pt;line-height:1.28;background:#fafafa}
-'''
-def box(t): return f'<li><span class="box"></span>{t}</li>'
-def boxes(*a): return "<ul>"+"".join(box(x) for x in a)+"</ul>"
-def step(n,title,body): return f'<div class="step"><div class="num">{n}</div><div><h3>{title}</h3>{body}</div></div>'
-def fig(s,cap,style=""): return f'<div class="fig" style="{style}">{s}<div class="cap">{cap}</div></div>'
-def h2(n,t): return f'<h2><span class="n">{n}</span>{t}</h2>'
-CENTER="width:4.8in;margin-left:auto;margin-right:auto"
-pages=[]
+"""The ACE Rev 1.0 build guide: the ACE Board Rev 1.0, with the ACE RAM Patch Rev 1.1 and the ACE CF Adapter Rev 1.0.
+Tools/build-notes/make.py builds it into Docs/Build Guide/Rev 1.0/ACE Build Guide.pdf. The text follows BOM.md's build
+notes; the figures are drawn from the two boards' PCB files (_ace_figs.py)."""
+from guide import *  # noqa: F401,F403
+from _ace_figs import *  # noqa: F401,F403
+from _ace_common import boards_page
 
-pages.append(f'''
-<h1>ACE Board Rev 1.0: Build Notes</h1>
-<p class="sub">The work an ACE Board Rev 1.0 needs beyond its bill of materials, for a new build or for upgrading a built board. Rev 1.1 makes these fixes on the PCB. On Rev 1.0 you make them by hand. Changes 1–8 are done and tested on the owner's Rev 1.0; change 9, which is optional, hasn't been tried on a board yet.</p>
+GUIDE = {
+    'computer': 'ACE',
+    'rev': '1.0',
+    'boards': [('ACE', 'ACE Board', '1.0'), ('ACE', 'ACE RAM Patch', '1.1'), ('ACE', 'ACE CF Adapter', '1.0')],
+    'svgs': {'ace': ('ACE', 'ACE Board', '1.0'), 'patch': ('ACE', 'ACE RAM Patch', '1.1')},
+}
+CENTER = "width:4.8in;margin-left:auto;margin-right:auto"
+
+
+def pages(G):
+    pages=[]
+
+    pages.append(f'''
+<h1>ACE Rev 1.0: Build Guide</h1>
+<p class="sub">How to build an ACE from Rev 1.0 boards: the work its ACE Board needs beyond the bill of materials, for a new build or for upgrading a built board. Rev 1.1 makes these fixes on the PCB. On Rev 1.0 you make them by hand. Changes 1–8 are done and tested on the owner's Rev 1.0; change 9, which is optional, hasn't been tried on a board yet.</p>
 <div class="side" style="grid-template-columns:1fr 2.75in">
 <div>
 <table>
@@ -87,7 +57,7 @@ pages.append(f'''
 <p style="margin-top:6pt"><b>Building a new board?</b> Fit the patch and the underside parts before the keyswitches, sockets and tall parts, while the board still lies flat on its face.</p>
 ''')
 
-pages.append(f'''
+    pages.append(f'''
 {h2(1,"Pull-ups: R1–R5 and R27 are 10 kΩ")}
 <p>Rev 1.0's BOM lists 1 kΩ at these six places. Rev 1.1 makes five of them 10 kΩ and removes R1. R2, R5, R3 and R4 pull up shared lines: BE, RDY, NMIB and IRQB. A 1 kΩ pull-up draws 5 mA, more than the 3.2 mA the 65C22's IRQ output is rated to sink. R27 pulls up the banked RAM's chip enable (U15 pin 22). R1, beside U1's top left corner, holds SOB (U1 pin 38) high. Nothing else holds that pin, so don't leave R1 out. Every other 1 kΩ on the board stays 1 kΩ, including R6, which is the ATmega's reset pull-up.</p>
 <div class="two">{fig(fig_pull(),"<b>Figure 2.</b> R2–R5, beside the CART connector. Note the order: R2, R5, R3, R4.")}{fig(fig_r25(),"<b>Figure 3.</b> R27, between U17 and U21.")}</div>
@@ -104,14 +74,14 @@ pages.append(f'''
 <div style="padding-top:10pt">{fig(fig_j1(),"<b>Figure 4.</b> J1: the shunt covers the highlighted pair.")}</div>
 </div>
 ''')
-pages.append(f'''
+    pages.append(f'''
 {h2(4,"Add the 10 µF supply capacitor")}
 <p>Rev 1.1 adds a 10 µF electrolytic across VCC and GND beside the power input, as bulk capacitance for the whole board. Rev 1.0 has no holes for it, so it goes on the underside, across the pads of J19, the VCC header. J19's pads are close to the power switch and 2.54 mm apart, and J19 can still be fitted. Rev 1.0's own C20 is a 100 nF capacitor elsewhere on the board: leave it alone.</p>
 {fig(fig_cap(),"<b>Figure 5.</b> The capacitor across J19's pads, lying flat. Underside of the ACE, keyboard edge toward you.","width:5.2in;margin-left:auto;margin-right:auto")}
 {boxes("Bend the legs to 2.54 mm. Positive leg to J19 pin 1 (VCC), striped leg to J19 pin 2 (GND).","Lay the body flat on the board, so it stays clear of the plate. Its insulated sleeve can rest on C12's joints. Solder the legs to the pads, or to J19's tails if J19 is fitted, and clip them.")}
 ''')
 
-pages[-1]+=(f'''
+    pages[-1]+=(f'''
 {h2(5,"Reset: the AB Controller firmware and the RESB pull-up")}
 <p>Rev 1.0 has no pull-up on RESB, and older AB Controller firmware drives the line high as well as low, so nothing else can reset the machine. The firmware in the 6502-ACE repository only ever pulls RESB low. That lets the DS1511Y and any card on CART or BUS reset the machine too.</p>
 <div class="side" style="grid-template-columns:1fr 2.5in">
@@ -128,7 +98,7 @@ pages[-1]+=(f'''
 <div style="padding-top:6pt">{fig(fig_resb(),"<b>Figure 6.</b> The RESB pull-up on the underside, keyboard edge toward you. U4's pin 1 is nearest the connectors.")}</div>
 </div>
 ''')
-pages.append(f'''
+    pages.append(f'''
 {h2(6,"The /INT diode, on a socket stack at U3")}
 <p>U3 pin 16 is the video chip's /INT, and Rev 1.0 wires it straight to IRQB. A TMS9918A's /INT is open-drain, but every pico9918 drives it high as well as low, and holds IRQB at about 3.8 V while the VIA tries to pull it low. Keyboard and serial input are then dead. This affects the PRO and the v1.3 alike: a v1.3 can appear to work, but only by luck. Rev 1.1 has a diode on the PCB. Rev 1.0's PCB has no place for one, so it goes in a socket stack: a second socket between U3's socket and the card, with pin 16 routed through the diode.</p>
 <div class="side" style="grid-template-columns:2.2in 1fr">
@@ -143,10 +113,10 @@ pages.append(f'''
 "Fit the card into the riser, with its pin 1 at the connector end. It now sits one socket higher: check that it clears any top panel.")}
 ''')
 
-pages.append(f'''
+    pages.append(f'''
 {h2(7,"The ACE RAM Patch Rev 1.1")}
 <p>Rev 1.0's latches for the banked RAM load at the wrong times, so the RAM doesn't hold a bank. The patch is a small board that replaces U12 and U13. It mounts under the ACE on pin headers, with the same logic as Rev 1.1.</p>
-<div class="info"><b>Status:</b> the patch's logic passes <code>Tests/check-schematics.mjs</code> in every bus state. Its fit and these steps come from the PCB files, and have not yet been confirmed on a real board. The 6502-ACE README's "ACE RAM Patch" section has the current status.</div>
+<div class="info"><b>Status: tested.</b> The patch's logic passes <code>Tests/check-schematics.mjs</code> in every bus state, and on 2026-11-03 an ACE Board Rev 1.0 with the patch fitted found both RAM windows on every restart and held every bank's data. The 6502-ACE README's "ACE RAM Patch" section has the details.</div>
 <h3>Before you start</h3>
 {boxes("U12 and U13 are empty: no chips and no sockets. On a built board, take them off. Take off an older Rev 1.0 patch or any other rework on this part of the logic.","All 28 holes of U12 and U13 are open and clear of solder.")}
 {fig(fig_top(),"<b>Figure 9. Top of the ACE, keyboard toward you.</b> The patch's four parts run in one row: U1, J1, J2, U2. J1 goes in U12's holes and J2 goes in U13's. Pin numbers are marked on both sockets.")}
@@ -156,14 +126,14 @@ pages.append(f'''
 "<p>Do this before soldering anything. Both boards have 0.8 mm holes at these pins. A standard 0.64 mm square pin measures about 0.9 mm across its corners, so it may be tight. Push one strip through J1's row on the patch and through U12's row on the ACE, by hand, then take it out.</p>"
 +boxes("The pins go in with finger pressure: use the strips.","They need force: stop, and use round machined-pin header instead. Forcing a pin can damage the plated hole. Check that the chips still clear the plate (Figure 13)."))}
 ''')
-pages.append(f'''
+    pages.append(f'''
 {step(2,"Clear the underside of the ACE",
 boxes("<b>C27 and C26:</b> clip all four legs to no more than 1 mm below the ACE. C27's GND leg matters most.",
 "The whole strip inside the dashed outline in Figure 10 is free of wires and parts.",
 "<b>J22:</b> its tails stand just past the patch's long edge, about 0.3 mm clear. Keep them straight."))}
 ''')
 
-pages[-1]+=(f'''
+    pages[-1]+=(f'''
 {step(3,"Solder U1 and U2 to the patch",
 "<p>Hold the patch with its text side toward you and the text upright. This is the back. The chips go on this side.</p>"
 +fig(fig_patch_back(),"<b>Figure 11a. The patch's back: text upright.</b> U2 (74HC02) is on the left and U1 (74HC00) on the right. Both have pin 1 at lower left, so both notches point left.")
@@ -175,7 +145,7 @@ pages[-1]+=(f'''
 boxes("Turn the ACE face down, keyboard edge toward you. Hold it up on blocks at the board's edges, so nothing rests on any keycaps or chips and the pins have room below.",
 "Push four 7-pin strips into U12's and U13's holes from the underside: <b>long ends down, through the ACE.</b> The plastic sits flat on the ACE, with the short tails pointing up at you."))}
 ''')
-pages.append(f'''
+    pages.append(f'''
 {step(5,"Lower the patch onto the strips, and check which way round it is",
 boxes("Patch with chips up, so the front faces the ACE. The short tails come up through J1 and J2. The patch rests on the plastic.")
 +'<div class="warn"><b>The patch also fits turned 180°, and that is wrong.</b> Every pin finds a hole, but VCC lands on GND (J1 pin 14 goes in U13 pin 7). Check all of these before any solder:</div>'
@@ -186,17 +156,17 @@ boxes("Patch with chips up, so the front faces the ACE. The short tails come up 
 {fig(fig_flip(),"<b>Figure 12. Steps 4 to 6: the ACE face down, seen from the keyboard edge</b> (one row of pins, to scale). U2 is on the left in this view.",CENTER)}
 ''')
 
-meter=[("J19 pin 1","J19 pin 2","VCC and GND not shorted","<b>No steady beep.</b> A short chirp is fine"),
-("U1 pin 14","C26 VCC leg","Patch has power; not turned 180°","Beep"),
-("U1 pin 7","C26 GND leg","U1 has ground","Beep"),
-("U2 pin 14","C27 VCC leg","U2 has power","Beep"),
-("U2 pin 7","C27 GND leg","U2 has ground","Beep"),
-("U2 pin 8","C27 GND leg","C27's leg not touching U2 pin 8","<b>No beep</b>"),
-("U2 pin 10","U13 pin 8, ACE top","LOADL reaches the ACE","Beep"),
-("U2 pin 13","U13 pin 11, ACE top","LOADH reaches the ACE","Beep"),
-("U12 pin 1, ACE top","U12 pin 2, ACE top","A9 and A8 not bridged","<b>No beep</b>")]
-mt="".join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a,b,c,d in meter)
-pages[-1]+=(f'''
+    meter=[("J19 pin 1","J19 pin 2","VCC and GND not shorted","<b>No steady beep.</b> A short chirp is fine"),
+    ("U1 pin 14","C26 VCC leg","Patch has power; not turned 180°","Beep"),
+    ("U1 pin 7","C26 GND leg","U1 has ground","Beep"),
+    ("U2 pin 14","C27 VCC leg","U2 has power","Beep"),
+    ("U2 pin 7","C27 GND leg","U2 has ground","Beep"),
+    ("U2 pin 8","C27 GND leg","C27's leg not touching U2 pin 8","<b>No beep</b>"),
+    ("U2 pin 10","U13 pin 8, ACE top","LOADL reaches the ACE","Beep"),
+    ("U2 pin 13","U13 pin 11, ACE top","LOADH reaches the ACE","Beep"),
+    ("U12 pin 1, ACE top","U12 pin 2, ACE top","A9 and A8 not bridged","<b>No beep</b>")]
+    mt="".join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a,b,c,d in meter)
+    pages[-1]+=(f'''
 {step(6,"Solder the short tails on the patch's back",
 boxes("On each of the four strips, tack the two end pins only.",
 "Check that the patch lies flat on all the plastic, and the plastic flat on the ACE. Reheat a tack to correct it.",
@@ -207,14 +177,14 @@ boxes("Turn the ACE face up. Hold it on blocks or its standoffs, so the patch ha
 "Solder the rest: 28 joints in U12's and U13's pads. Clip the pins to about 1 mm above the joint."))}
 {fig(fig_final(),"<b>Figure 13. The finished stack, ACE on top, seen from the keyboard edge</b> (one row of pins, to scale).",CENTER)}
 ''')
-pages.append(f'''
+    pages.append(f'''
 <h2>Check the board with the meter, with no power on</h2>
 <p>Use the continuity beep. Figure 10 numbers the U1 and U2 pins, and Figure 9 numbers the U12 and U13 holes. Touch U1 and U2 at the chips' legs, from under the ACE. Inspect every joint first: 28 on the patch's back, 28 on top of the ACE, and U1's and U2's on the patch's front, seen through the gap with a light.</p>
 <table><tr><th>From</th><th>To</th><th>What this checks</th><th>Expect</th></tr>{mt}</table>
 <div class="warn" style="margin-top:6pt"><b>Any row wrong:</b> do not power the ACE. A beep from U1 pin 14 to C26's GND leg means the patch is turned 180°.</div>
 ''')
 
-pages[-1]+=(f'''
+    pages[-1]+=(f'''
 <h2>First power-on</h2>
 {boxes("SW69, IO ENABLE: all eight switches on. Each switch is one I/O window, IO1 to IO8, and the first two are the banked RAM.",
 "A center-positive 5 V supply. Switch on.")}
@@ -227,7 +197,7 @@ pages[-1]+=(f'''
 <tr><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td></tr></table>
 <p style="margin-top:5pt">Without the patch, the BIOS doesn't find the $8400 window, so a full Rev 1.0 prints 253. BIOS 2.0.x could miss an ARMSID on about one boot in a dozen; BIOS 2.1.0 finds it every time, so use 2.1.0 or later.</p>
 ''')
-pages.append(f'''
+    pages.append(f'''
 <h3 style="margin-top:0">Does the banked RAM work?</h3>
 <p>Type this short program. It writes each bank of both windows and reads it back. Then it writes to the addresses that wrongly loaded the bank register on an unpatched board, and checks that the bank didn't move. It takes about a minute at most.</p>
 <pre>NEW
@@ -251,7 +221,7 @@ RUN</pre>
 "The reset button, SW70, restarts the machine to the same boot screen.",
 "Serial works at 19200 baud over a null-modem DB-9 cable. The ACE's port is wired as DTE. J2 (CTS EN) and J4 (DCD EN) both stay on ground unless you need the handshake.")}
 ''')
-pages.append(f'''
+    pages.append(f'''
 {h2(8,"Optional: the SID on J1's clock, for 2 MHz")}
 <p>Only for a board you mean to run at 2 MHz, which is at the builder's risk on any ACE. On Rev 1.0 the SID, U9, takes its clock from U5's 1 MHz output, whatever J1 says, so at 2 MHz it answers only every other CPU cycle. Rev 1.1 clocks the SID from J1's middle pin, PHI2, the clock the CPU runs on. One cut and one wire do the same on a Rev 1.0. After them the SID follows J1 at either setting, so the change does no harm at 1 MHz. Tested on the owner's Rev 1.0 at 2 MHz (2026-11-21): the BIOS finds the SID, an ARMSID, and it plays. Its notes sound an octave higher than at 1 MHz, since a SID's pitch follows its clock and BASIC's <code>SOUND</code> values assume 1 MHz.</p>
 <div class="info"><b>2 MHz needs more than this.</b> In the 2 MHz tests of 2026-11-11, a Rev 1.0 read its RAM clean with the Hitachi HM62256LP-70 at U7, the RAM the parts list orders. With an Alliance AS6C62256 there and one lot of 74HC00 at U14, it misread. See the 6502-ACE README's notes on 2 MHz.</div>
@@ -265,7 +235,7 @@ pages.append(f'''
 </div>
 {fig(fig_sid_wire(),"<b>Figure 15. Underside of the ACE.</b> The wire from J1's middle pin to U9 pin 6. Seen from below the board is mirrored, so J1 is on the right.")}
 ''')
-pages.append(f'''
+    pages.append(f'''
 {h2(9,"Optional: the RCA jacks the right way round")}
 <p>J11 (AUDIO L) and J14 (AUDIO R) are wired the wrong way round on Rev 1.0. Each jack's sleeve, its ground, is the centred slot nearest the board edge, and its tip, the signal, is one of the two holes behind it; the other is the tip's shunt, which touches the tip whenever no plug is in. Rev 1.0 puts the SID's signal on the sleeves and ground on the tip and shunt. Sound still plays, since audio has no polarity, but the signal rides on the cable's shield, so an amplifier that shares a ground with the ACE through another lead can hum. This change swaps them, as Rev 1.1 is drawn: the sleeves go to ground, and the tip and shunt holes to the signal. It hasn't been tried on a board yet.</p>
 <div class="info"><b>Do it before fitting J11 and J14.</b> Four of the cuts are on the top side, under the jacks. On a built board, take the jacks off first. <b>The simpler way round:</b> leave J11 and J14 as they are, and wire a jack on the case to J15, the AUDIO header, which is wired right: pin 1 the signal, pin 2 ground.</div>
@@ -276,8 +246,6 @@ pages.append(f'''
 {step(4,"Check with the meter, power off",boxes("Each sleeve joint to J15 pin 2: beep. Each tip and shunt joint to J15 pin 2: no beep.","Each tip and shunt joint to J15 pin 1: beep. Each sleeve joint to J15 pin 1: no beep.","J15 pin 1 to C8's lead nearest J15: beep. The signal still reaches J15."))}
 ''')
 
-N=len(pages)
-FT="ACE Board Rev 1.0 build notes · github.com/acwright/6502-ACE"
-html="".join(f'<div class="page">{p}<div class="foot"><span>{FT}</span><span>© 2026 A.C. Wright Design</span><span>Page {i+1} of {N}</span></div></div>' for i,p in enumerate(pages))
-open(f"{HERE}/notes.html","w",encoding="utf8").write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>ACE Board Rev 1.0: Build Notes</title><style>{CSS}</style></head><body>{html}</body></html>')
-print("pages",N)
+
+    pages.insert(1, boards_page(G))
+    return pages

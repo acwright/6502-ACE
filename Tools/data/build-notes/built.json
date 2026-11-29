@@ -1,0 +1,114 @@
+{
+ "rev10": {
+  "calls": [
+   {
+    "args": [
+     [
+      "ACE",
+      "ACE Board",
+      "1.0"
+     ],
+     [
+      "ACE",
+      "ACE RAM Patch",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE CF Adapter",
+      "1.0"
+     ]
+    ],
+    "fn": "labels",
+    "sha1": "cc5dbd8ab0283d3892a9569631ac01e8374ccf0e"
+   },
+   {
+    "args": [
+     [
+      "ACE",
+      "ACE Board",
+      "1.0"
+     ],
+     [
+      "ACE",
+      "ACE RAM Patch",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE CF Adapter",
+      "1.0"
+     ]
+    ],
+    "fn": "jumpers",
+    "sha1": "691749a99f1ed1f2e1db6d274e96c65e9f9d10b1"
+   }
+  ],
+  "pages": 12,
+  "pdf": "Docs/Build Guide/Rev 1.0/ACE Build Guide.pdf",
+  "read": [],
+  "sha1": "fcaaa639d1a20d5b8536ed7e4f4fa882ed64e68e"
+ },
+ "rev11": {
+  "calls": [
+   {
+    "args": [
+     [
+      "ACE",
+      "ACE Board",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE CF Adapter",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE SD Adapter Bottom",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE SD Adapter Top",
+      "1.1"
+     ]
+    ],
+    "fn": "labels",
+    "sha1": "9826a5194be426089fe97dfa29d959cb91203749"
+   },
+   {
+    "args": [
+     [
+      "ACE",
+      "ACE Board",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE CF Adapter",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE SD Adapter Bottom",
+      "1.1"
+     ],
+     [
+      "ACE",
+      "ACE SD Adapter Top",
+      "1.1"
+     ]
+    ],
+    "fn": "jumpers",
+    "sha1": "c98e8652c7dd19556a9ec72865cdaec71f6b10c3"
+   }
+  ],
+  "pages": 4,
+  "pdf": "Docs/Build Guide/Rev 1.1/ACE Build Guide.pdf",
+  "read": [
+   "6502-ACE/CAD/Images/ACE Board/Rev 1.1/Front.png"
+  ],
+  "sha1": "9e11bc11e5a18a45c35fb9e9af400be6aa33a9df"
+ }
+}
