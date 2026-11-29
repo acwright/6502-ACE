@@ -1,0 +1,48 @@
+{
+ "_about": "How the ACE is put together: which boards, at which revision, where each sits on the plate and which way round, which tops sit on them, and where the printed parts go. Tools/cad/ reads it, with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
+ "machine": "ACE",
+ "drawing": {
+  "title": "ACE base plate: mounting drawing",
+  "subtitle": "Looking down on the plate, as the computer is used. All dimensions in mm.",
+  "notes": ["ACE Board Rev 1.0 has the same holes as Rev 1.1."]
+ },
+ "builds": [
+  {
+   "name": "ACE",
+   "phrase": "the ACE",
+   "short": "Used by",
+   "boards": [
+    {"board": "ACE Board", "rev": "1.1", "at": [10, 10], "rot": 0, "hide_refs": true,
+     "_orientation": "The ACE Board is drawn in KiCad as it is used, so it sits as drawn. Its outline has a cut-out where the storage adapter sits and a notch for the VGA Adapter.",
+     "top": {"generated": true, "draft": true, "also": ["1.0"]},
+     "label": [150, 78],
+     "features": [{"label": "Keyboard", "fpid_has": "SW_Cherry_MX"}]},
+    {"board": "ACE SD Adapter Bottom", "rev": "1.1", "at": [295, 30], "rot": 90, "hide_refs": true, "nested": true,
+     "_orientation": "Turned 90° clockwise, in the ACE Board's cut-out, plugged into its STORAGE header.",
+     "stack": {
+      "text": "An ACE SD Adapter hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 standoff, the ACE SD Adapter Top, and an M3 × 6 pan head. The adapter takes no top panel.",
+      "below": [["M3 × 10 standoff, female-male", 1], ["M3 × 12 pan head", 1]],
+      "above": [["M3 × 11 standoff, female-female", 1], ["M3 × 6 pan head", 1]]
+     },
+     "_stack": "The 11 mm between the Bottom and the Top is the Top's pin headers seated in the Bottom's 8.5 mm sockets (J7, J9): to be checked on the first made adapter.",
+     "label": [320, 66]}
+   ]
+  }
+ ],
+ "alternatives": [
+  {"board": "ACE CF Adapter", "rev": "1.1", "in_place_of": "ACE SD Adapter Bottom", "hide_refs": true,
+   "top": {"generated": true, "draft": true, "also": ["1.0"]},
+   "note": "The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12 pan head through the back of the plate, a female-female standoff, the adapter, and an M3 × 6 pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack."}
+ ],
+ "positions": {
+  "V1": {"at": [125.75, 22], "builds": {"ACE": "holds_part"}, "part": "VGA Adapter"},
+  "V2": {"at": [171.75, 22], "builds": {"ACE": "holds_part"}, "part": "VGA Adapter"}
+ },
+ "printed_parts": [
+  {"name": "Corner", "holes": "corners", "builds": ["ACE"], "note": "Corners go on all four corners of the plate."},
+  {"name": "Spare (M2)", "spare": true, "hole": 2.2, "holes": [[49, 203], [302, 203]], "builds": ["ACE"],
+   "note": "The board's two spare M2 holes, and the plate's under them, under the keyboard, are there in case the keyboard ever needs support. Nothing goes in them."},
+  {"name": "VGA Adapter", "holes": [], "builds": ["ACE"], "outline": {"at": [121.5, 9], "size": [54.5, 20]},
+   "note": "The VGA Adapter fits the notch in the board's back edge and fastens to the board at V1 and V2, not to the plate. The Reset Button sits in its hole in the top and takes no hardware."}
+ ]
+}
