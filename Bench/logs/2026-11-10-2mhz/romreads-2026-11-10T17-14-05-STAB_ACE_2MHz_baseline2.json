@@ -1,0 +1,86 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 9,
+  "pages": {
+    "DF": 9
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      1
+    ],
+    [
+      384,
+      2
+    ],
+    [
+      512,
+      2
+    ],
+    [
+      640,
+      5
+    ],
+    [
+      768,
+      5
+    ],
+    [
+      896,
+      5
+    ],
+    [
+      1024,
+      6
+    ],
+    [
+      1152,
+      6
+    ],
+    [
+      1280,
+      7
+    ],
+    [
+      1408,
+      8
+    ],
+    [
+      1536,
+      8
+    ],
+    [
+      1664,
+      8
+    ],
+    [
+      1792,
+      8
+    ],
+    [
+      1920,
+      9
+    ],
+    [
+      2048,
+      9
+    ]
+  ],
+  "records": 9,
+  "kinds": {
+    "ldaReadFlipped": 5,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 4
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "STAB_ACE_2MHz_baseline2",
+  "started": "2026-11-10T17:14:05.061Z",
+  "finished": "2026-11-10T17:18:58.055Z"
+}

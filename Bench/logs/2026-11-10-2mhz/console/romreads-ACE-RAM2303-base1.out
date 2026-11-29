@@ -1,0 +1,210 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  20:30:35  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  20:30:53  P 0080 0002
+  20:31:11  P 0100 0004
+  20:31:29  P 0180 000B
+  20:31:47  P 0200 000E
+  20:32:05  P 0280 0015
+  20:32:23  P 0300 0018
+  20:32:40  P 0380 001E
+  20:32:59  P 0400 0028
+  20:33:16  P 0480 002D
+  20:33:34  P 0500 0039
+  20:33:52  P 0580 0040
+  20:34:10  P 0600 0046
+  20:34:28  P 0680 004F
+  20:34:46  P 0700 0054
+  20:35:04  P 0780 005B
+  20:35:22  P 0800 0061
+  20:35:22  C DF 0061
+  20:35:22  R DF 50 84 16 84
+  20:35:22  R DF B8 04 04 A9
+  20:35:22  R DF 57 C9 A5 C9
+  20:35:22  R DF 52 02 02 B9
+  20:35:22  R DF B6 ED 16 ED
+  20:35:22  R DF 5D 3A 3A C9
+  20:35:22  R DF 47 D0 D0 EB
+  20:35:22  R DF F6 A5 A5 00
+  20:35:22  R DF 1E 88 E0 88
+  20:35:22  R DF 3F 2E 20 2E
+  20:35:22  R DF A3 FF 11 FF
+  20:35:22  R DF 89 FF 01 FF
+  20:35:22  R DF 2F A9 D2 A9
+  20:35:22  R DF 2D 20 20 A0
+  20:35:22  R DF 71 71 71 E0
+  20:35:22  R DF 5C 85 85 88
+  20:35:22  R DF 10 ED 85 ED
+  20:35:22  R DF 7B D2 D2 28
+  20:35:22  R DF A8 FF 85 FF
+  20:35:22  R DF C0 E5 E5 DA
+  20:35:22  R DF 60 E0 E0 11
+  20:35:22  R DF 31 AA 71 AA
+  20:35:22  R DF DC 20 20 4A
+  20:35:22  R DF 2D A0 20 A0
+  20:35:22  R DF 47 D0 D0 EB
+  20:35:22  R DF 26 C8 C8 99
+  20:35:22  R DF 5A E5 E5 06
+  20:35:22  R DF 59 90 38 90
+  20:35:22  R DF B8 04 04 A9
+  20:35:22  R DF 0A C8 A5 C8
+  20:35:22  R DF CE E6 4C E6
+  20:35:22  R DF 72 D2 D2 C4
+  20:35:22  R DF 41 D2 D2 F4
+  20:35:22  R DF DE 18 18 4A
+  20:35:22  R DF DD 4A A5 4A
+  20:35:22  R DF 55 85 85 49
+  20:35:22  R DF 62 D1 D1 0A
+  20:35:22  R DF 2F D2 D2 A9
+  20:35:22  R DF A7 12 12 ED
+  20:35:22  R DF AF D2 D2 24
+  20:35:22  R DF 8B 20 20 00
+  20:35:22  R DF B3 A5 A5 A9
+  20:35:22  R DF 49 52 A5 52
+  20:35:22  R DF 1E E0 E0 88
+  20:35:22  R DF C2 C5 C5 86
+  20:35:22  R DF BA 20 16 20
+  20:35:22  R DF 59 38 38 90
+  20:35:22  R DF B6 ED 16 ED
+  20:35:22  R DF 5B 69 3B 69
+  20:35:22  R DF 93 02 FF 02
+  20:35:22  R DF 72 D2 D2 C4
+  20:35:22  R DF 44 C9 D8 C9
+  20:35:22  R DF 4E 3B 3B 86
+  20:35:22  R DF 8E C9 C9 24
+  20:35:22  R DF D8 10 17 10
+  20:35:22  R DF E1 FF 85 FF
+  20:35:22  R DF E5 09 F0 09
+  20:35:22  R DF B7 FF 90 FF
+  20:35:22  R DF 7F 26 A5 26
+  20:35:22  R DF A2 ED A5 ED
+  20:35:22  R DF E3 A4 A4 29
+  20:35:22  R DF 9B D8 D8 D0
+  20:35:22  R DF 3B 0D D2 0D
+  20:35:22  R DF 97 9E 9E 25
+  20:35:22  R DF D4 74 74 A5
+  20:35:22  R DF 19 20 16 20
+  20:35:22  R DF EF 3B 3B A0
+  20:35:22  R DF 82 E6 4B E6
+  20:35:22  R DF F1 00 F7 00
+  20:35:22  R DF 53 A5 A5 00
+  20:35:22  R DF E8 3A 00 3A
+  20:35:22  R DF 2D 20 20 A0
+  20:35:22  R DF 8F 00 2C 00
+  20:35:23  R DF 76 24 20 24
+  20:35:23  R DF 13 0D 3B 0D
+  20:35:23  R DF BD A1 38 A1
+  20:35:23  R DF 03 D2 D2 08
+  20:35:23  R DF A9 A5 3B A5
+  20:35:23  R DF 17 A9 02 A9
+  20:35:23  R DF 3B D2 D2 0D
+  20:35:23  R DF 0B 10 11 10
+  20:35:23  R DF 3B 0D D2 0D
+  20:35:23  R DF 1E 88 E0 88
+  20:35:23  R DF 9E 19 D2 19
+  20:35:23  R DF 64 0A 4C 0A
+  20:35:23  R DF 9B D8 D8 D0
+  20:35:23  R DF AF D2 D2 24
+  20:35:23  R DF 48 C9 1B C9
+  20:35:23  R DF E9 B1 B1 90
+  20:35:23  R DF C7 28 3B 28
+  20:35:23  R DF E2 21 21 68
+  20:35:23  R DF F9 00 0F 00
+  20:35:23  R DF 1B FF 3B FF
+  20:35:23  R DF 27 20 20 00
+  20:35:23  R DF 57 C9 A5 C9
+  20:35:23  R DF D1 A5 A5 02
+  20:35:23  R DF AD 20 20 FF
+  20:35:23  T 0061
+  20:35:23  !
+
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 97,
+  "pages": {
+    "DF": 97
+  },
+  "progress": [
+    [
+      128,
+      2
+    ],
+    [
+      256,
+      4
+    ],
+    [
+      384,
+      11
+    ],
+    [
+      512,
+      14
+    ],
+    [
+      640,
+      21
+    ],
+    [
+      768,
+      24
+    ],
+    [
+      896,
+      30
+    ],
+    [
+      1024,
+      40
+    ],
+    [
+      1152,
+      45
+    ],
+    [
+      1280,
+      57
+    ],
+    [
+      1408,
+      64
+    ],
+    [
+      1536,
+      70
+    ],
+    [
+      1664,
+      79
+    ],
+    [
+      1792,
+      84
+    ],
+    [
+      1920,
+      91
+    ],
+    [
+      2048,
+      97
+    ]
+  ],
+  "records": 97,
+  "kinds": {
+    "ldaReadFlipped": 49,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 48
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "ACE_2MHz_RAM2303_base1",
+  "started": "2026-11-10T20:30:29.353Z",
+  "finished": "2026-11-10T20:35:23.132Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/romreads-2026-11-10T20-30-29-ACE_2MHz_RAM2303_base1.txt and .json

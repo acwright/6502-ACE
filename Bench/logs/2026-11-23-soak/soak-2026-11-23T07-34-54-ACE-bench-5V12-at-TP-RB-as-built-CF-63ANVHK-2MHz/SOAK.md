@@ -1,0 +1,20 @@
+# P18 soak, run B (the one-wire fix), 2026-11-23T07-34-54
+
+Started 2026-11-23T07:35:08.086Z; finished 2026-11-23T07:38:58.843Z.
+HW_PRESENT FF; jobs 7; hangs 0; unexpected resets 0.
+
+| # | Job | Started | Result | Detail |
+|---|---|---|---|---|
+| 1 | writecheck | 07:35:11 | clean | HW FF |
+| 2 | step4d | 07:35:38 | clean | 0 failures, 16 passes (VIAON build) |
+| 3 | check-ram | 07:36:16 | clean | SEED FAILS 000000; SWEEP W00 B55 XAA FAILS 000000; SWEEP W00 BAA X55 FAILS 000000; SWEEP W00 B00 XFF FAILS 000000; SWEEP W00 BFF X00 FAILS 000000; SWEEP W01 B55 XAA FAILS 000000; SWEEP W01 BAA X55 FAILS 000000; SWEEP W01 B00 XFF FAILS 000000; SWEEP W01 BFF X00 FAILS 000000; PASS 1 FAILS 000000; PASS 2 FAILS 000000; PASS 3 FAILS 000000; TOTAL 000000 |
+| 4 | writecheck | 07:36:52 | clean | HW FF |
+| 5 | step4d | 07:37:18 | FAIL | 49 failures, 16 passes (VIAON build) |
+| 6 | check-ram | 07:37:57 | clean | SEED FAILS 000000; SWEEP W00 B55 XAA FAILS 000000; SWEEP W00 BAA X55 FAILS 000000; SWEEP W00 B00 XFF FAILS 000000; SWEEP W00 BFF X00 FAILS 000000; SWEEP W01 B55 XAA FAILS 000000; SWEEP W01 BAA X55 FAILS 000000; SWEEP W01 B00 XFF FAILS 000000; SWEEP W01 BFF X00 FAILS 000000; PASS 1 FAILS 000000; PASS 2 FAILS 000000; PASS 3 FAILS 000000; TOTAL 000000 |
+| 7 | writecheck | 07:38:33 | clean | HW FF |
+
+## Totals
+
+- writecheck: 3 runs, 3 clean, 0 errors
+- step4d: 2 runs, 1 clean, 49 errors
+- check-ram: 2 runs, 2 clean, 0 errors

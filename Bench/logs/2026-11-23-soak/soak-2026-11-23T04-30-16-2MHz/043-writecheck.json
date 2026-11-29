@@ -1,0 +1,80 @@
+{
+  "job": "writecheck",
+  "hw": "FF",
+  "errors": 0,
+  "refused": [],
+  "sections": {
+    "RAM": {
+      "writes": 6144,
+      "errors": 0
+    },
+    "RAMBULK": {
+      "writes": 49152,
+      "errors": 0
+    },
+    "VDP": {
+      "writes": 24672,
+      "errors": 0
+    },
+    "CFREG": {
+      "writes": 6144,
+      "errors": 0
+    },
+    "CFBUF": {
+      "writes": 3072,
+      "errors": 0
+    },
+    "CFREAD": {
+      "writes": 0,
+      "errors": 0
+    },
+    "BANKREG": {
+      "writes": 12288,
+      "errors": 0
+    },
+    "FLASHID": {
+      "writes": 6144,
+      "errors": 0
+    },
+    "FLASHPGM": {
+      "writes": 65560,
+      "errors": 0
+    },
+    "LATCH": {
+      "writes": 6144,
+      "errors": 0
+    },
+    "BANKED": {
+      "writes": 12252,
+      "errors": 0
+    },
+    "RTC": {
+      "writes": 3072,
+      "errors": 0
+    },
+    "VIA": {
+      "writes": 3072,
+      "errors": 0
+    },
+    "ACIA": {
+      "writes": 1674,
+      "errors": 0
+    },
+    "ROM": {
+      "writes": 0,
+      "errors": 0
+    }
+  },
+  "records": [],
+  "roms": [
+    "6A2F 2D"
+  ],
+  "cfSum": [
+    "686D"
+  ],
+  "aciaLines": 18,
+  "passes": 6,
+  "problems": [],
+  "clean": true,
+  "at": "2026-11-23T04:53:57.773Z"
+}

@@ -1,0 +1,6 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  18:00:22  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  18:00:40  P 0080 0000

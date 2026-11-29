@@ -1,0 +1,83 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  21:27:29  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  21:27:47  P 0080 0000
+  21:28:04  P 0100 0000
+  21:28:23  P 0180 0004
+  21:28:40  P 0200 0004
+  21:28:58  P 0280 0004
+  21:29:16  P 0300 0004
+  21:29:34  P 0380 0005
+  21:29:52  P 0400 000A
+  21:29:52  C DF 000A
+  21:29:52  R DF C6 C5 85 C5
+  21:29:52  R DF CC D1 D1 B0
+  21:29:52  R DF BD 38 38 A1
+  21:29:52  R DF D1 02 A5 02
+  21:29:52  R DF 2C D8 D8 D5
+  21:29:52  R DF E3 29 A4 29
+  21:29:52  R DF 54 04 16 04
+  21:29:52  R DF C3 2B 3B 2B
+  21:29:52  R DF 41 D2 D2 F4
+  21:29:52  R DF AB 20 85 20
+  21:29:52  T 000A
+  21:29:52  !
+
+{
+  "step": 1,
+  "passes": 1024,
+  "total": 10,
+  "pages": {
+    "DF": 10
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      384,
+      4
+    ],
+    [
+      512,
+      4
+    ],
+    [
+      640,
+      4
+    ],
+    [
+      768,
+      4
+    ],
+    [
+      896,
+      5
+    ],
+    [
+      1024,
+      10
+    ]
+  ],
+  "records": 10,
+  "kinds": {
+    "ldaReadFlipped": 6,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 4
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "ACE_2MHz_RAM2303_presstest",
+  "started": "2026-11-10T21:27:22.885Z",
+  "finished": "2026-11-10T21:29:52.644Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/romreads-2026-11-10T21-27-22-ACE_2MHz_RAM2303_presstest.txt and .json

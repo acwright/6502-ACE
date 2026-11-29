@@ -1,0 +1,97 @@
+ramwrites.prg: 1359 bytes
+LOAD over XMODEM ...
+  block 4/11  block 8/11  block 11/11
+RUN; waiting for the program
+  00:47:56  STABILITY RAMWRITES: 6 PATTERNS, $1000-$7FFF
+  00:48:28  P 0008 0000 0000
+  00:49:00  P 0010 0000 0000
+  00:49:32  P 0018 0000 0000
+  00:50:03  P 0020 0000 0000
+  00:50:35  P 0028 0000 0000
+  00:51:07  P 0030 0000 0000
+  00:51:39  P 0038 0000 0000
+  00:52:11  P 0040 0000 0000
+  00:52:11  K 0000
+  00:52:11  T 0000
+  00:52:11  !
+
+{
+  "step": "ramwrites",
+  "passes": 64,
+  "total": 0,
+  "codeSumFailures": 0,
+  "byPattern": {},
+  "records": 0,
+  "kinds": {
+    "readFault": 0,
+    "storedWrong": 0
+  },
+  "bitUp": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "bitDown": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "examples": [],
+  "progress": [
+    [
+      8,
+      0,
+      0
+    ],
+    [
+      16,
+      0,
+      0
+    ],
+    [
+      24,
+      0,
+      0
+    ],
+    [
+      32,
+      0,
+      0
+    ],
+    [
+      40,
+      0,
+      0
+    ],
+    [
+      48,
+      0,
+      0
+    ],
+    [
+      56,
+      0,
+      0
+    ],
+    [
+      64,
+      0,
+      0
+    ]
+  ],
+  "label": "ACE_2MHz_RAM2303_U14HCT_soak_ramwrites4",
+  "started": "2026-11-11T00:47:51.232Z",
+  "finished": "2026-11-11T00:52:11.147Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/ramwrites-2026-11-11T00-47-51-ACE_2MHz_RAM2303_U14HCT_soak_ramwrites4.txt and .json

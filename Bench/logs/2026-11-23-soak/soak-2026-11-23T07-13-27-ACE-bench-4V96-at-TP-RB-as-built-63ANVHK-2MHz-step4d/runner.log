@@ -1,0 +1,7 @@
+07:13:27  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T07-13-27-ACE-bench-matched-RB-as-built-63ANVHK-2MHz-step4d
+07:13:27  expect ROM 6A2F 2D; 0.035 h once the loader starts
+07:13:27  waiting for the loader banner (power on, or reset)
+07:15:42  loader is up
+07:16:20  step4d: clean - 0 failures, 16 passes (VIAON build)
+07:16:58  step4d: clean - 0 failures, 16 passes (VIAON build)
+07:17:36  step4d: clean - 0 failures, 16 passes (VIAON build)

@@ -1,0 +1,45 @@
+{
+  "step": "busmargin",
+  "passes": 16,
+  "total": 16,
+  "pages": {
+    "5F": 16
+  },
+  "lows": {
+    "00": 16
+  },
+  "records": 0,
+  "kinds": {
+    "decoded": 0,
+    "cmpWasWrong": 0,
+    "ambiguous": 0,
+    "undecoded": 0
+  },
+  "bitUp": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "bitDown": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "flippedBitLowInBoth": 0,
+  "meanRisingLines": null,
+  "topPairs": [],
+  "examples": [],
+  "label": "emu_fake_test",
+  "source": "build/cftest/BMDUMP.BIN",
+  "decoded": "2026-11-10T18:06:28.880Z"
+}

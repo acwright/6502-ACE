@@ -1,0 +1,16 @@
+{"at":"2026-11-12T16:24:03.698Z","label":"1 MHz write, 1 MHz read","file":"RT1M","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.104,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:27:42.342Z","label":"1 MHz write, 2 MHz read","file":"RT1M","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":0.961,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:27:59.568Z","label":"2 MHz write, 2 MHz read","file":"RT2M","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":0.96,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:28:23.309Z","label":"2 MHz write, 2 MHz read","file":"RT2A","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":0.96,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:28:40.541Z","label":"2 MHz write, 2 MHz read","file":"RT2B","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":0.96,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:28:57.813Z","label":"2 MHz write, 2 MHz read","file":"RT2C","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":0.96,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:29:13.205Z","label":"1 MHz write, 2 MHz read (2)","file":"RT1M","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":0.96,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:34:50.551Z","label":"2 MHz write, 1 MHz read","file":"RT2M","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.119,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:35:06.358Z","label":"2 MHz write, 1 MHz read","file":"RT2A","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.121,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:35:22.182Z","label":"2 MHz write, 1 MHz read","file":"RT2B","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.119,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:38:29.700Z","label":"1 MHz read, after the hang","file":"RT2C","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.12,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:38:45.504Z","label":"1 MHz read, after the hang","file":"RT2C","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.121,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:39:01.341Z","label":"1 MHz read, after the hang","file":"RT2M","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.119,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:39:17.143Z","label":"1 MHz read, after the hang","file":"RT2A","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.12,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:39:32.995Z","label":"1 MHz read, after the hang","file":"RT2B","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.119,"received":16384,"differing":0,"first":[],"flipped":0}
+{"at":"2026-11-12T16:39:48.813Z","label":"1 MHz read, after the hang","file":"RT1M","zeroLoad":"","zeroed":true,"bload":"","bloadSeconds":1.12,"received":16384,"differing":0,"first":[],"flipped":0}

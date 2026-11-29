@@ -1,0 +1,29 @@
+{"at":"2026-11-12T14:46:41.584Z","label":"SID fitted, Promaster, power-on 1","hw":"$FF","sid":true,"cf":true,"polls":4339,"ms":433.9,"stat":"$80"}
+{"at":"2026-11-12T15:39:18.914Z","label":"SID fitted, Promaster, RESET 1","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:39:52.341Z","label":"SID fitted, Promaster, RESET 2","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:40:11.098Z","label":"SID fitted, Promaster, RESET 3","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:40:27.465Z","label":"SID fitted, Promaster, RESET 4","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:40:46.079Z","label":"SID fitted, Promaster, RESET 5","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:41:10.974Z","label":"SID fitted, Promaster, power-on 2","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:41:33.767Z","label":"SID fitted, Promaster, power-on 3","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:41:53.643Z","label":"SID fitted, Promaster, power-on 4","hw":"$FF","sid":true,"cf":true,"polls":4336,"ms":433.6,"stat":"$80"}
+{"at":"2026-11-12T15:42:15.742Z","label":"SID fitted, Promaster, power-on 5","hw":"$FF","sid":true,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:46:22.600Z","label":"IO7 open, Promaster, power-on 1","hw":"$BF","sid":false,"cf":true,"polls":4336,"ms":433.6,"stat":"$80"}
+{"at":"2026-11-12T15:47:07.022Z","label":"IO7 open, Promaster, power-on 2","hw":"$BF","sid":false,"cf":true,"polls":4336,"ms":433.6,"stat":"$80"}
+{"at":"2026-11-12T15:47:31.669Z","label":"IO7 open, Promaster, power-on 3","hw":"$BF","sid":false,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:47:55.197Z","label":"IO7 open, Promaster, power-on 4","hw":"$BF","sid":false,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:48:27.133Z","label":"IO7 open, Promaster, power-on 5","hw":"$BF","sid":false,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:48:47.682Z","label":"IO7 open, Promaster, RESET 1","hw":"$BF","sid":false,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T15:49:10.445Z","label":"IO7 open, Promaster, RESET 2","hw":"$BF","sid":false,"cf":true,"polls":4336,"ms":433.6,"stat":"$80"}
+{"at":"2026-11-12T15:49:27.507Z","label":"IO7 open, Promaster, RESET 3","hw":"$BF","sid":false,"cf":true,"polls":4336,"ms":433.6,"stat":"$80"}
+{"at":"2026-11-12T15:49:43.738Z","label":"IO7 open, Promaster, RESET 4","hw":"$BF","sid":false,"cf":true,"polls":4336,"ms":433.6,"stat":"$80"}
+{"at":"2026-11-12T15:50:03.279Z","label":"IO7 open, Promaster, RESET 5","hw":"$BF","sid":false,"cf":true,"polls":4337,"ms":433.7,"stat":"$80"}
+{"at":"2026-11-12T16:27:20.193Z","label":"2 MHz, IO7 open, Promaster, power-on 1","hw":"$BF","sid":false,"cf":true,"polls":8595,"ms":859.5,"stat":"$80"}
+{"at":"2026-11-12T16:32:21.644Z","label":"2 MHz, IO7 open, Promaster, RESET 1","hw":"$BF","sid":false,"cf":true,"polls":8603,"ms":860.3,"stat":"$80"}
+{"at":"2026-11-12T16:32:39.116Z","label":"2 MHz, IO7 open, Promaster, RESET 2","hw":"$BF","sid":false,"cf":true,"polls":8603,"ms":860.3,"stat":"$80"}
+{"at":"2026-11-12T16:32:58.686Z","label":"2 MHz, IO7 open, Promaster, RESET 3","hw":"$BF","sid":false,"cf":true,"polls":8603,"ms":860.3,"stat":"$80"}
+{"at":"2026-11-12T16:33:38.336Z","label":"2 MHz, IO7 open, Promaster, power-on 2","hw":"$BF","sid":false,"cf":true,"polls":8604,"ms":860.4,"stat":"$80"}
+{"at":"2026-11-12T16:33:56.895Z","label":"2 MHz, IO7 open, Promaster, power-on 3","hw":"$BF","sid":false,"cf":true,"polls":8604,"ms":860.4,"stat":"$80"}
+{"at":"2026-11-12T16:34:34.726Z","label":"1 MHz again, IO7 open, Promaster, power-on","hw":"$BF","sid":false,"cf":true,"polls":4300,"ms":430,"stat":"$80"}
+{"at":"2026-11-12T16:38:08.567Z","label":"1 MHz, IO7 open, Promaster, RESET after the serial hang (not armed)","hw":"$BF","sid":false,"cf":true,"polls":4299,"ms":429.9,"stat":"$80"}
+{"at":"2026-11-12T16:56:12.062Z","label":"2 MHz for B5, IO7 open, Promaster, power-on (not armed)","hw":"$BF","sid":false,"cf":true,"polls":8603,"ms":860.3,"stat":"$80"}

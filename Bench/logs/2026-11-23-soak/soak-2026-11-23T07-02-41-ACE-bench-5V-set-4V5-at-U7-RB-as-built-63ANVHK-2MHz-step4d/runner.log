@@ -1,0 +1,11 @@
+07:02:41  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T07-02-41-ACE-bench-supply-RB-step4d
+07:02:41  expect ROM 6A2F 2D; 0.035 h once the loader starts
+07:02:41  waiting for the loader banner (power on, or reset)
+07:04:15  loader is up
+07:04:53  step4d: clean - 0 failures, 16 passes (VIAON build)
+07:05:31  step4d: clean - 0 failures, 16 passes (VIAON build)
+07:06:04  step4d: RESET - the loader restarted mid-run
+07:06:05  step4d: runner error - XMODEM block 3 refused ten times
+07:06:48  step4d: clean - 0 failures, 16 passes (VIAON build)
+07:06:48  soak time is up
+07:06:48  report: logs/soak-2026-11-23T07-02-41-ACE-bench-supply-RB-step4d/SOAK.md

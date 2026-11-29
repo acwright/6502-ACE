@@ -1,0 +1,5 @@
+07:27:31  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T07-27-31-ACE-bench-5V12-at-TP-one-wire-fix-63ANVHK-2MHz
+07:27:31  expect ROM 6A2F 2D; 0.06 h once the loader starts
+07:27:31  waiting for the loader banner (power on, or reset)
+07:27:48  loader is up
+07:28:12  writecheck: clean - HW F7; skipped CFREG CFBUF CFREAD

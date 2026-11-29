@@ -1,0 +1,7 @@
+{"at":"2026-11-12T16:40:27.827Z","label":"1 MHz, untouched","reads":100,"joy1Not255":0,"joy2Not255":0,"lastJoy1":255,"lastJoy2":255,"seconds":4.154}
+{"at":"2026-11-12T16:47:00Z","label":"1 MHz, built-in keyboard typed during the run","reads":1500,"completed":true,"joy1Not255":0,"joy2Not255":0,"lastJoy1":255,"lastJoy2":255,"note":"read back by hand: the PRINT was dropped while typing flooded the input buffer"}
+{"at":"2026-11-12T16:51:05.480Z","label":"1 MHz, untouched, script check","reads":20,"done":20,"joy1Not255":0,"joy2Not255":60928,"lastJoy1":0,"lastJoy2":0,"seconds":30.939,"complete":true}
+{"at":"2026-11-12T16:51:27.933Z","label":"1 MHz, untouched, script check","reads":20,"complete":true,"joy1Not255":0,"joy2Not255":0,"lastJoy1":255,"lastJoy2":255,"seconds":3.11}
+{"at":"2026-11-12T16:52:28.992Z","label":"1 MHz, PS/2 keyboard space bar during the run","reads":600,"complete":true,"joy1Not255":0,"joy2Not255":0,"lastJoy1":255,"lastJoy2":255,"seconds":17.142}
+{"at":"2026-11-12T16:56:31.964Z","label":"2 MHz, built-in keyboard space bar during the run","reads":1200,"complete":true,"joy1Not255":0,"joy2Not255":0,"lastJoy1":255,"lastJoy2":255,"seconds":16.122}
+{"at":"2026-11-12T16:56:55.052Z","label":"2 MHz, PS/2 keyboard space bar during the run","reads":1200,"complete":true,"joy1Not255":0,"joy2Not255":0,"lastJoy1":255,"lastJoy2":255,"seconds":16.074}

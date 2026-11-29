@@ -1,0 +1,13 @@
+09:00:04  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T09-00-04-ACE-own-supply-5V12-one-wire-fix-CF-63ANVHK-2MHz-bankreads
+09:00:04  expect ROM 6A2F 2D; 0.06 h once the loader starts
+09:00:04  waiting for the loader banner (power on, or reset)
+09:00:16  loader is up
+09:00:50  bankreads: clean - 0 failures, 16 passes: control 0, main abs 0, banked 0
+09:01:26  bankreads: clean - 0 failures, 16 passes: control 0, main abs 0, banked 0
+09:02:01  bankreads: clean - 0 failures, 16 passes: control 0, main abs 0, banked 0
+09:02:36  bankreads: clean - 0 failures, 16 passes: control 0, main abs 0, banked 0
+09:03:11  bankreads: clean - 0 failures, 16 passes: control 0, main abs 0, banked 0
+09:03:46  bankreads: clean - 0 failures, 16 passes: control 0, main abs 0, banked 0
+09:04:21  bankreads: clean - 0 failures, 16 passes: control 0, main abs 0, banked 0
+09:04:21  soak time is up
+09:04:21  report: logs/soak-2026-11-23T09-00-04-ACE-own-supply-5V12-one-wire-fix-CF-63ANVHK-2MHz-bankreads/SOAK.md

@@ -1,0 +1,122 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  17:14:11  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  17:14:29  P 0080 0000
+  17:14:47  P 0100 0001
+  17:15:05  P 0180 0002
+  17:15:22  P 0200 0002
+  17:15:41  P 0280 0005
+  17:15:58  P 0300 0005
+  17:16:16  P 0380 0005
+  17:16:34  P 0400 0006
+  17:16:52  P 0480 0006
+  17:17:10  P 0500 0007
+  17:17:28  P 0580 0008
+  17:17:46  P 0600 0008
+  17:18:04  P 0680 0008
+  17:18:22  P 0700 0008
+  17:18:39  P 0780 0009
+  17:18:58  P 0800 0009
+  17:18:58  C DF 0009
+  17:18:58  R DF EE 00 C4 00
+  17:18:58  R DF F3 3B 3B 00
+  17:18:58  R DF 35 D8 D8 2B
+  17:18:58  R DF D3 25 20 25
+  17:18:58  R DF AB 85 85 20
+  17:18:58  R DF 7F 26 A5 26
+  17:18:58  R DF 2C D8 D8 D5
+  17:18:58  R DF 1F 30 64 30
+  17:18:58  R DF 0B 10 11 10
+  17:18:58  T 0009
+  17:18:58  !
+
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 9,
+  "pages": {
+    "DF": 9
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      1
+    ],
+    [
+      384,
+      2
+    ],
+    [
+      512,
+      2
+    ],
+    [
+      640,
+      5
+    ],
+    [
+      768,
+      5
+    ],
+    [
+      896,
+      5
+    ],
+    [
+      1024,
+      6
+    ],
+    [
+      1152,
+      6
+    ],
+    [
+      1280,
+      7
+    ],
+    [
+      1408,
+      8
+    ],
+    [
+      1536,
+      8
+    ],
+    [
+      1664,
+      8
+    ],
+    [
+      1792,
+      8
+    ],
+    [
+      1920,
+      9
+    ],
+    [
+      2048,
+      9
+    ]
+  ],
+  "records": 9,
+  "kinds": {
+    "ldaReadFlipped": 5,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 4
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "STAB_ACE_2MHz_baseline2",
+  "started": "2026-11-10T17:14:05.061Z",
+  "finished": "2026-11-10T17:18:58.055Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/romreads-2026-11-10T17-14-05-STAB_ACE_2MHz_baseline2.txt and .json

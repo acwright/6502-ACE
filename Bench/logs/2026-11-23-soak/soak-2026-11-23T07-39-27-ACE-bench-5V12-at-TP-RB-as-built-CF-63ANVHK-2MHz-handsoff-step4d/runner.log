@@ -1,0 +1,14 @@
+07:39:27  holding /dev/cu.usbserial-FTDMBHZ7; logs in logs/soak-2026-11-23T07-39-27-ACE-bench-5V12-at-TP-RB-as-built-CF-63ANVHK-2MHz-handsoff-step4d
+07:39:27  expect ROM 6A2F 2D; 0.085 h once the loader starts
+07:39:27  waiting for the loader banner (power on, or reset)
+07:39:41  loader is up
+07:40:20  step4d: FAIL - 114 failures, 16 passes (VIAON build)
+07:40:59  step4d: FAIL - 64 failures, 16 passes (VIAON build)
+07:41:38  step4d: FAIL - 50 failures, 16 passes (VIAON build)
+07:42:16  step4d: FAIL - 48 failures, 16 passes (VIAON build)
+07:42:55  step4d: FAIL - 53 failures, 16 passes (VIAON build)
+07:43:33  step4d: FAIL - 63 failures, 16 passes (VIAON build)
+07:44:12  step4d: FAIL - 64 failures, 16 passes (VIAON build)
+07:44:51  step4d: FAIL - 93 failures, 16 passes (VIAON build)
+07:44:51  soak time is up
+07:44:51  report: logs/soak-2026-11-23T07-39-27-ACE-bench-5V12-at-TP-RB-as-built-CF-63ANVHK-2MHz-handsoff-step4d/SOAK.md

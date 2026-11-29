@@ -1,0 +1,4 @@
+{
+  "error": "timed out after 180000 ms waiting for (buf) => buf.includes(0x15); had \"\"",
+  "at": "2026-11-22T23:37:09.713Z"
+}

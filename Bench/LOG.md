@@ -5,17 +5,23 @@ the parts that matter with their date codes or lots, the jumpers and switches, t
 result, the session's log folder, and a one-line conclusion. A session that used a board from another AC6502
 repository says so, and that repository's `Bench/LOG.md` has a pointer back here.
 
-What the sessions of 2026-11-23 to 2026-11-28 found together is in [ALLIANCE-RAM.md](ALLIANCE-RAM.md). How the
-folders and tools are laid out is in [README.md](README.md).
+What the sessions found together is in the findings: [2MHZ.md](2MHZ.md) (2 MHz, 2026-11-09 to 2026-11-11),
+[ALLIANCE-RAM.md](ALLIANCE-RAM.md) (the Alliance RAM's read fault, 2026-11-21 to 2026-11-28) and [INPUT.md](INPUT.md)
+(the keyboards and joysticks, 2026-11-21 and 22). How the folders and tools are laid out is in [README.md](README.md).
+The tools that write new entries are in `Tools/bench/`.
 
 **The board and parts these entries name:**
 - **The ACE:** the ACE Board Rev 1.0 with the ACE RAM Patch Rev 1.1 soldered in U12 and U13's place, change 8's SID
   wire, the BAT85 stack under U3, the 10k pull-ups and the 10 µF at J19.
+  The build notes' changes went in over the weeks these entries cover: change 8's SID wire on 2026-11-21, so the
+  entries before that date are of an ACE whose ARMSID runs on a fixed 1 MHz. U14 held its own 74HC00, `63ANVHK E4`,
+  until 2026-11-10, then the 74HCT00 `18ANHYM G4` until the RAM work of 2026-11-23 on.
 - **U7, the 32 KB RAM:** the Alliance AS6C62256-55PCN date code 2303, lot CU35010B0862G ("the 2303"); the Alliance
   AS6C62256-55PCN date code 2625, lot CU38037B05W1G ("the 2625", first used on 2026-11-27); and the Hitachi
   HM62256LP-70 marked JAPAN 0432 03225993 ("the Hitachi").
 - **U14, the 74HC00 that makes `RB` (pin 8, the RAM's `/OE`) and `WB`:** the TI SN74HC00N `54AG5VM G4`; also the TI
   74HC00 `63ANVHK E4` and the TI 74HCT00 `18ANHYM G4`.
+- **U4, the ACIA:** a Rockwell R6551AP; a Rockwell R65C51P2 was tried once (2026-11-10).
 - **U1:** a WDC W65C02S6TPG-14 marked A6F180.2 2349G002 ("the first CPU"). The second CPU, used once, has the same
   markings.
 - **The other chips named:** U2 the VIA (W65C22N), U3 the PICO9918 PRO video card, U6 the ATmega keyboard controller,
@@ -306,3 +312,332 @@ folders and tools are laid out is in [README.md](README.md).
   `busmargin` run logs
 - **Conclusion:** `romreads` failed in every setup, the 74HCT00 and the one-wire fix included. The session's own
   review found its runs too few, and too often across a handled break, to rank the setups.
+
+## 2026-11-23 · The EEPROM to BIOS 2.2.0
+
+- **Machine:** no machine: U8's AT28C256, out of the ACE, in the TL866II+.
+- **Parts:** U8's AT28C256.
+- **Program:** `minipro`: written, verified, and read back to the image twice.
+- **Result:** BIOS 2.1.0 → 2.2.0, SHA-256 `ff71d418…`, every read-back matching.
+- **Log:** none; the reads are binary and stay on the bench machine.
+- **Conclusion:** the ACE runs BIOS 2.2.0 from here on, the release every later entry names.
+
+## 2026-11-23 · The one-wire fix at 2 MHz, the supply voltage, and the banked RAM
+
+- **Machine:** the ACE as on 2026-11-22, with U7's pin 22 bent out and clipped either to U14 pin 6 (inverted `RWB`,
+  the one-wire fix) or to U14 pin 8 (`RB`, as built). The 1 MB Flash Cart (6502-VCS) in J17 with
+  `CartReads-1M.crt`. Every card on, SW69-6 closed.
+- **Other boards:** the Flash Cart Rev 1.0, 1 MB build (6502-VCS).
+- **Parts:** the 2303 in U7. U14 in turn: the 74HCT00 `18ANHYM G4`; the 74HC00 `54AG5VM G4`; the 74HC00
+  `63ANVHK E4`.
+- **Supply:** first the ACE's own brick; from 07:02 UTC a bench supply clipped on J19, set for 4.58, 4.96–5.00, 5.12,
+  5.17 and 5.24 V at TP1–TP2; for `bankreads`, the brick again (5.12 V at TP1–TP2).
+- **Jumpers and switches:** J1 at 2 MHz; every SW69 position closed.
+- **Clock:** 2 MHz.
+- **ROM:** BIOS 2.1.0, with the cart's loader.
+- **Program:** the soak runner (`soak.mjs`): the write check, `step4d` and `check-ram`, then `step4d` alone for the
+  voltage runs, then `bankreads`.
+- **Result,** in order:
+
+  | UTC | Setup | Result |
+  |---|---|---|
+  | 04:30–05:30 | the one-wire fix, 74HCT00 | 36 rounds clean: 7,178,040 writes checked, `step4d` 0, `check-ram` 0 |
+  | 05:43 | the one-wire fix, `54AG5VM G4` | one round clean |
+  | 05:49 | the one-wire fix, `63ANVHK E4` | one round clean |
+  | 05:56 | as built, `63ANVHK E4` | the write check and `check-ram` clean; `step4d` **85** |
+  | 07:02 | as built, 4.58 V | `step4d` 0, 0, 0 (one run lost to a knock) |
+  | 07:13 | as built, 4.96–5.00 V | `step4d` 0, 0, 0 |
+  | 07:18 | as built, 5.12 V, no CF card | `step4d` **4,717, 4,656, 5,384** |
+  | 07:29 | the one-wire fix, 5.12 V | clean in three rounds |
+  | 07:35 | as built, 5.12 V, CF card in | `step4d` 0, then **49** |
+  | 07:39 | as built, 5.12 V, CF card in, hands off | `step4d` **114, 64, 50, 48, 53, 63, 64, 93** |
+  | 07:47 | the one-wire fix, 5.12 V, no CF card | clean |
+  | 07:54, 08:00 | the one-wire fix, 5.24 V, without and with the CF card | clean |
+  | 08:07 | as built, 5.17 V, no CF card | `step4d` 21, 23, 27, 25, 29, 34, 28 |
+  | 08:53 | as built, the brick, 5.12 V: `bankreads` | the controls 21,291; the loop from main RAM 146; from either banked window 0 |
+  | 09:00 | the one-wire fix, the same | 0 in every condition |
+
+  Two starts are void and filed with the rest: 07:27 (no CF card found) and the runner's crash at 5.00 V.
+- **Log:** [`logs/2026-11-23-soak/`](logs/2026-11-23-soak/), one folder a soak
+- **Conclusion:** as built, the fault depends steeply on VCC (none at 5.00 V, thousands a run at 5.12 V); the one-wire
+  fix read clean in every setup tried, up to 5.24 V; the banked RAM didn't show the fault where the main RAM did.
+  The ACE moved to the Hitachi on 2026-11-28, and the one-wire fix was dropped then ([ALLIANCE-RAM.md](ALLIANCE-RAM.md)).
+
+## 2026-11-22 · The one-wire fix, soaked for three hours at 1 MHz
+
+- **Machine:** the ACE as on 2026-11-21, U7's pin 22 bent out and clipped to U14 pin 6 (the one-wire fix). Everything
+  on: the write check read `HW_PRESENT` `FF` every round. The CF card in, the 1 MB Flash Cart (6502-VCS) in J17 with
+  `CartReads-1M.crt`, verified on the Flash Helper Rev 1.0 (6502-VCS) first.
+- **Other boards:** the Flash Cart Rev 1.0, 1 MB build, and the Flash Helper Rev 1.0 (both 6502-VCS).
+- **Parts:** the 2303 in U7; the 74HCT00 `18ANHYM G4` in U14.
+- **Jumpers and switches:** J1 at 1 MHz; every SW69 position closed.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.1.0 (ROM sum `6A2F 2D`, checked every round), with the cart's loader.
+- **Program:** `soak.mjs`, unattended, 23:38 to 02:28 UTC: the write check (every part that takes its byte late,
+  each write followed by one of 252 opcodes), `step4d` (the `VIAON` build) and `check-ram`, round after round.
+- **Result:** 53 rounds. The write check: 10,567,670 writes, 0 errors. `step4d`: 0 in 848 passes. `check-ram`: 0.
+  No hang, no reset. The first start is void: the runner lost the write check's first line and chose the wrong
+  `step4d` build ([`soak-2026-11-22T23-22-08-VOID_runner_lost_H_line/`](logs/2026-11-22-soak/)).
+- **Log:** [`logs/2026-11-22-soak/`](logs/2026-11-22-soak/) (`SOAK.md` lists every round; `serial.raw` is everything
+  the ACE sent)
+- **Conclusion:** the one-wire fix lost no write in this setup at 1 MHz.
+
+## 2026-11-22 · The joysticks and the keyboard encoder's ports
+
+- **Machine:** the ACE as on 2026-11-21, with Wizards Lab on the ROM Cart, then BASIC, then BankedDemo on the 512 KB
+  Flash Cart (6502-VCS). Joystick 1 a RetroRadionics Arcader at one point.
+- **Other boards:** the ROM Cart Rev 1.0 and the Flash Cart Rev 1.0, 512 KB build (both 6502-VCS).
+- **Parts:** U6, the ATmega1284 keyboard controller, reprogrammed in the TL866II+ between steps, from the firmware
+  the ACE had (`87aa80b2…`, from 2026-11-21) to builds G1 to G4 and diagnostic builds with counters.
+- **Jumpers and switches:** every SW69 position closed.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.1.0.
+- **Program:** by hand: keys typed on the ACE keyboard and the PS/2 keyboard while a stick was held, counted on the
+  screen; the diagnostic builds' counters read with F12.
+- **Result:**
+  - Joystick 1 grounds the keyboard matrix's code lines on PORT B, so a key typed with a stick held arrived wrong,
+    and a held stick shorted an ATmega output.
+  - The first fix (G1) lost about a third of the PS/2 keyboard's bytes. The counters showed the bytes corrupted on
+    arrival, and builds that changed one thing at a time found why: PORT B idling as pulled-up inputs let the PS/2
+    clock line see false edges. Rejecting those edges (G2) made it clean.
+  - G3 counts a held key as the explanation for a read-back that doesn't match; G4 checks the sticks before each row
+    of the matrix sweep. With G4: no stray keys with a stick moved, Wizards Lab and BankedDemo working, `:` typed.
+- **Log:** [`logs/2026-11-22-joystick-ports/`](logs/2026-11-22-joystick-ports/): the fuse reads after every write.
+  The flash and EEPROM reads, and the firmware images, are binary and stay on the bench machine.
+- **Conclusion:** fixed in the keyboard controller's firmware, as [INPUT.md](INPUT.md) says; the KEH and IB Controllers,
+  6502-COB's and 6502-VCS's copies, take the same change.
+
+## 2026-11-21 · The 1 MB cart's reads: the CF card, the RAM and the cart
+
+- **Machine:** the ACE with the build notes' change 8 (the SID on J1's clock, fitted that day), the `/INT` diode, the
+  PICOVDP, SW69-6 open (the VIA off), the VGA unplugged. The 1 MB Flash Cart (6502-VCS) in J17 with
+  `CartReads-1M.crt`, verified on the Flash Helper Rev 1.0 (6502-VCS) first.
+- **Other boards:** the Flash Cart Rev 1.0, 1 MB build, and the Flash Helper Rev 1.0 (both 6502-VCS).
+- **Parts:** U7 the 2303, or the Hitachi (runs 9–10); the 74HCT00 `18ANHYM G4` in U14; the ARMSID in U9 or out; the
+  Promaster 128 MB CF card or a SanDisk Ultra II 2 GB.
+- **Jumpers and switches:** J1 at 1 MHz; SW69-6 open, the rest closed.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.1.0, with the cart's loader.
+- **Program:** `step4d` through `daemon.mjs`, 16 passes a run; failing at 50 or more, clean at 0.
+- **Result:** full ACE 2,271; ARMSID out 1,467; ARMSID, CF card and adapter out 0, 0; the adapter back, no card 0; the
+  card back 1,415; ARMSID back, no card 0; full ACE with the SanDisk 2,865; the Hitachi in U7 0, 0; the 2303 back 668;
+  100 pF from D5 to ground at J18 1,628. Then U7's pin 22 clipped to U14 pin 6 (the one-wire fix) in run 1's setup: 0.
+  One start with the clip is void (the Promaster in and IO6 closed, so not the failing setup).
+- **Log:** [`logs/2026-11-21-cart-reads/`](logs/2026-11-21-cart-reads/)
+- **Conclusion:** the reads failed only with the Alliance in U7, a CF card and the 1 MB cart together: the cart was
+  cleared, and the fault is the ACE's. Two days later the CF card was found not to be needed (2026-11-23).
+
+## 2026-11-21 · The serial mirror, and the ARMSID at 2 MHz
+
+- **Machine:** the ACE with the build notes' change 8 (the SID on J1's clock).
+- **Parts:** the ARMSID in U9.
+- **Jumpers and switches:** every SW69 position closed.
+- **Clock:** 1 MHz for the mirror; 2 MHz for the ARMSID.
+- **ROM:** a BIOS 2.x build from `main` at `9227e24`, for the mirror check; then 2.1.0 again, read back twice
+  (`991ba3c2…`).
+- **Program:** acectl's serial library: `POKE 774,2`, a 300-line print loop, 100 rounds of two mirrored bytes then a
+  serial write, a 20-line paste with the mirror on. At 2 MHz, `SOUND` by hand.
+- **Result:** the mirror was off at boot and silent; `POKE 774,2` answered over serial; the print loop arrived whole
+  and in order; the 100 rounds arrived as `WXY` each, none overwritten; the paste listed back exactly; `POKE 774,0`
+  and a reset turned it off. At 2 MHz the BIOS found the ARMSID and `SOUND` played an octave up.
+- **Log:** none kept.
+- **Conclusion:** the serial mirror works on the ACE, and with change 8 an ARMSID follows the CPU's clock at 2 MHz.
+
+## 2026-11-21 · BankedDemo's input
+
+- **Machine:** the ACE with the PICOVDP, BankedDemo on the 512 KB Flash Cart (6502-VCS), the ACE keyboard and a PS/2
+  keyboard, joystick 1.
+- **Other boards:** the Flash Cart Rev 1.0, 512 KB build (6502-VCS).
+- **Parts:** U6, the ATmega1284 keyboard controller, swapped between the firmware the ACE had (F0, read back first
+  and found to match its build exactly) and the fix (F1), each read back after writing.
+- **Jumpers and switches:** every SW69 position closed, but IO6 open for step 3.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.1.0.
+- **Program:** BankedDemo as shipped, a diagnostic build printing each step over serial, the fixed demo, and its
+  diagnostic build; serial input sent by the session's script, the rest typed and counted by eye.
+- **Result:** with the old firmware and demo, the ACE keyboard did nothing, the stick stepped twice a push, and `A`
+  followed by Return over serial stepped twice. The firmware fix alone brought the keyboard back (A/B/A: dead, works,
+  dead); the demo fix alone cleared all three; with both, every key, push and byte stepped once. A `BREAK IN 10`
+  seen in BASIC afterwards was explained, not a fault of the fix.
+- **Log:** [`logs/2026-11-21-bankeddemo-input/`](logs/2026-11-21-bankeddemo-input/): the session's serial log, and a
+  dry run against the emulator. The chip reads and firmware images are binary and stay on the bench machine.
+- **Conclusion:** three causes, both fixes shipped ([INPUT.md](INPUT.md)).
+
+## 2026-11-19 · The DS1511Y's pins 2, 3, 21 and 25
+
+- **Machine:** no machine: the DS1511Y from U18, out of its socket.
+- **Program:** by eye.
+- **Result:** the module has no physical pin at 2, 3, 21 or 25; the package leaves those positions empty.
+- **Log:** none.
+- **Conclusion:** a DS1501 adapter can tie pins 21 and 25 to ground and fit its crystal always, with no jumpers,
+  whichever RTC goes in the socket.
+
+## 2026-11-12 · BIOS 2.1.0: the SID probe, the CF probe at 1 and 2 MHz, and the keyboard settle delay
+
+- **Machine:** the ACE, every card fitted, the Promaster 128 MB CF card.
+- **Parts:** U8's AT28C256, reprogrammed with BIOS 2.1.0 before the session; the 74HCT00 `18ANHYM G4` in U14.
+- **Jumpers and switches:** every SW69 position closed, then IO7 open (the ARMSID disabled); J1 at 1 MHz, then 2 MHz.
+- **Clock:** 1 MHz, then 2 MHz.
+- **ROM:** BIOS 2.1.0, `991ba3c2…`, read back three times after writing; 2.0.2 before.
+- **Program:** acectl's serial library: `HW_PRESENT` and the CF probe's poll count read after every boot, with the
+  bytes set to `$FF` first; a CF round trip (16 KB of ROM saved to the card and loaded back, compared on the Mac);
+  `JOY(1)` and `JOY(2)` read in a loop while a keyboard was kept busy.
+- **Result:**
+  - The SID probe: ARMSID enabled, `HW_PRESENT` `$FF` on 10 of 10 boots (5 power-on, 5 RESET); IO7 open, `$BF` on
+    10 of 10.
+  - The CF probe at 1 MHz: the Promaster ready in 433.6–433.9 ms, against a 3.0 s limit. At 2 MHz: found on 6 of 6
+    boots, 429.8–430.2 ms.
+  - The round trip: 0 bytes differing whichever clock wrote or read the files.
+  - The settle delay: every `JOY()` read 255 while either keyboard was busy (1,500 and 600 reads at 1 MHz, 1,200 of
+    each at 2 MHz).
+  - One serial hang, back at 1 MHz after several XMODEM sends: deaf until RESET, not seen again in the checks after.
+  - A direct `GOTO` or `GOSUB` typed at the prompt did nothing (filed as 6502-BIOS issue #3).
+- **Log:** [`logs/2026-11-12-bios/`](logs/2026-11-12-bios/): `boots.jsonl` (each boot), `rt.jsonl` (the round trip),
+  `joy.jsonl` (the keyboard check)
+- **Conclusion:** BIOS 2.1.0 passed on the ACE at both clocks.
+
+## 2026-11-11 · The Flash Carts at 1 MHz with the 74HCT00, the other writes, and an R65C51P2
+
+- **Machine:** the ACE, the VGA unplugged. A Flash Cart in J17 with the loader for the cart runs.
+- **Other boards:** the Flash Cart Rev 1.0, 1 MB and 512 KB builds (6502-VCS); for 13:00, a Serial Card Rev 1.0
+  (6502-COB) at IO5.
+- **Parts:** the 2303 in U7; the 74HCT00 `18ANHYM G4` in U14. At 13:00 the Serial Card held an R65C51P2 with JP2 and
+  JP3 closed (1 MΩ across XTLI–XTLO, 22 pF from XTLI to ground), and the ACE's own IO5 was disabled.
+- **Jumpers and switches:** J1 at 1 MHz; SW69-6 open, but closed for 12:10.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.0.x, with the cart's loader for the cart runs.
+- **Program:** `step4d` (through `daemon.mjs`); 6502-ACE `Tests/check-ram.mjs` and `hctwrites`; `aciareads` and
+  `loadloop.mjs`.
+- **Result:**
+
+  | UTC | What | Result |
+  |---|---|---|
+  | 11:18–11:39 | the 1 MB cart, `step4d` ×16 | 1,134 rising to 2,298 a run: no change from before the 74HCT00 |
+  | 11:40–11:59 | the 512 KB cart, `step4d` ×8 | 0 in all eight |
+  | 12:10–12:29 | no cart, SW69-6 closed: the banked RAM, the RTC's memory, the CF card | 0 failures in each |
+  | 13:00–13:12 | the R65C51P2 on the Serial Card | 6.3 million register reads and 100 XMODEM loads, 0 errors |
+  | 16:29–16:39 | the 1 MB cart after an ultrasonic clean, `step4d` ×8 | 1,016 rising to 2,505: no change |
+
+- **Log:** [`logs/2026-11-11-1mhz/`](logs/2026-11-11-1mhz/)
+- **Conclusion:** the 74HCT00 didn't cure the 1 MB cart's reads, and the clean didn't either; every other part that
+  takes a write did so cleanly; the R65C51P2 runs with the crystal parts the ACE's own Y1 lacks.
+
+## 2026-11-10 · The read fault at 2 MHz: the RAM, U14 and a soak
+
+- **Machine:** the ACE with no cart, from 20:30 UTC the VGA unplugged for most runs. Between the ACE's runs the same
+  serial cable went to the KIM (its own entry in 6502-KIM).
+- **Parts:** U7 the 2303 or the Hitachi; U14 the 74HC00 `63ANVHK E4` (the ACE's own), the 74HC00 `54AG5VM G4`, or
+  the 74HCT00 `18ANHYM G4`; U4 the R6551AP, or an R65C51P2 for one try.
+- **Jumpers and switches:** J1 at 2 MHz; SW69-6 open, the rest closed (closed for 18:29).
+- **Clock:** 2 MHz, but 1 MHz for the CF round trip at 18:54.
+- **ROM:** BIOS 2.0.x.
+- **Program:** `romreads` (2,048 passes a run), `cfinit`, `aciareads`, `ramwrites`.
+- **Result,** each a pair of runs unless said:
+
+  | UTC | Change | `romreads` |
+  |---|---|---|
+  | 17:09–17:28 | from power-on, J1 just moved to 2 MHz | 39, 9, 5, 5 |
+  | 17:33–18:00 | J1's shunt reseated; the capture box off; shaded from the sun | 1; 0; 0, 0, 0 |
+  | 20:30 | the 2303 back in U7 after the KIM | 97, 102 |
+  | 20:51 | the Hitachi | 0, 0 |
+  | 21:06 | the 2303 again | 1,023, 1,010 |
+  | 21:27 | the 2303 not reseated, after a power cycle; pressed, then released | 10 in 1,024 passes |
+  | 21:34 | the VGA unplugged | 787, 550 |
+  | 21:46 | the VGA back in | 521, 460 |
+  | 22:01–22:31 | the Hitachi, VGA out: six runs | 0 in all six |
+  | 22:32 | the 2303, U14 `63ANVHK E4` | 108, 65 |
+  | 23:06 | U14 `54AG5VM G4` | 0, 0 |
+  | 23:19 | U14 `63ANVHK E4` back | 157, 110 |
+  | 23:44 | U14 the 74HCT00 | 0, 0 |
+  | 00:15–01:11 | the 74HCT00, six `romreads` and six `ramwrites`, alternating | all 0: about 200 million pointer reads, 66 million bytes written and read back |
+
+  Also: with an R65C51P2 in U4 there was no serial at all, and the R6551AP refitted read 0 wrong in `aciareads`. The
+  CF card's `DIR` showed D2 read as 0 in names: the USB CF reader on the Mac had written them so (its pin 50 bent into
+  pin 49's hole). A SanDisk card written on the Mac and run from the ACE at 1 MHz read back clean (`romreads` card
+  build, 0).
+- **Log:** [`logs/2026-11-10-2mhz/`](logs/2026-11-10-2mhz/), with each run's console output in `console/` and the two
+  soaks' one-line summaries (`soak-ACE-*.summary`)
+- **Conclusion:** at 2 MHz the read fault needs both an Alliance in U7 and an early-releasing 74HC00 lot in U14:
+  change either and it stops ([2MHZ.md](2MHZ.md)). The rate of one pair wanders by a factor of ten with power cycles
+  and refitting, so only A/B/A within minutes counts.
+
+## 2026-11-10 · The 1 MB cart's reads: the bisection's first state, a cold cart, and the tap test
+
+- **Machine:** the ACE as on 2026-11-09, the 1 MB Flash Cart (6502-VCS) in J17 with `CartReads-1M.crt`, the CF card in.
+- **Other boards:** the Flash Cart Rev 1.0, 1 MB and 512 KB builds (6502-VCS).
+- **Parts:** the 2303 in U7; the 74HC00 `63ANVHK E4` in U14.
+- **Jumpers and switches:** SW69-6 open, the rest closed; J1 at 1 MHz, and at 2 MHz for the no-cart runs.
+- **Clock:** 1 MHz; 2 MHz for the runs with no cart.
+- **ROM:** BIOS 2.0.x, and BIOS 1.6 for three runs; the cart's loader.
+- **Program:** `step4d` through `daemon.mjs`; `aciareads`, `romreads` and `loadloop.mjs` with no cart.
+- **Result:**
+  - From power-on, `step4d` rose from 20 to 733 a run over 23 minutes.
+  - No cart, 2 MHz: `romreads` 1,275, every bad read at page `$DF` with D5 read as 1; under BIOS 1.6, 1,027.
+    `aciareads` 0 at 1 and 2 MHz. 100 XMODEM loads under BIOS 1.6 at 2 MHz: no replayed input, no errors.
+  - The cart cooled outdoors and put in cold: 1,019 in its first run, then 0 in seven.
+  - Hands off 1; the cart tapped 559, and 542 hands off after; the 512 KB cart 0 hands off and 0 tapped.
+  - After the owner reflowed the 1 MB cart's U5–U7 and its flash chips: 2,247.
+- **Log:** [`logs/2026-11-10-cart-bisection/`](logs/2026-11-10-cart-bisection/), with the runners' console output in
+  `console/`
+- **Conclusion:** the bare ACE fails at 2 MHz with the cart's own signature, so the fault is on the ACE's data bus,
+  and the 1 MB cart only tips it over at 1 MHz. The bisection by parts was set aside for `romreads` at 2 MHz.
+
+## 2026-11-09 · The 1 MB cart's reads: steps 1 to 6
+
+- **Machine:** the ACE with the PICOVDP, the CF card in, and a Flash Cart in J17 with the loader for steps 3 on.
+- **Other boards:** the Flash Cart Rev 1.0, 1 MB and 512 KB builds (6502-VCS), each programmed on the Flash Helper
+  Rev 1.0 (6502-VCS) with `CartReads-1M.crt` or `CartReads-512K.crt` and verified.
+- **Parts:** the 2303 in U7; the 74HC00 `63ANVHK E4` in U14.
+- **Jumpers and switches:** J1 at 1 MHz; every SW69 position closed, but positions 4 and 6 set as each run says.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.0.x, and the cart's loader.
+- **Program:** `romreads`, `openbus`, `cartreads`, `step4`, `step4b`, `sweep`, `step4d`.
+- **Result:**
+  - Step 1: no cart, `romreads` 0 and 0, cold and after 20 minutes.
+  - Step 2: the open bus reads the last byte on the bus, never `$FF`.
+  - Step 3: with the loader, 4,393 bad reads at `$CFxx` and 186 at `$D7xx`, every one from the address with A13 (and
+    sometimes A12) set.
+  - Step 4: only `(zp),y` failed, and only with the pointer at `$3B`/`$3C` (4b) or a few other zero-page places (4c).
+  - Step 4d: the CF card's select is a seesaw: connected, `$CF` fails; open, `$D7` fails.
+  - Step 6: the 512 KB cart 0 in every run; the 1 MB cart straight after 768, 770, 828; after cleaning its fingers
+    and reseating, 132, 1,653, 384. In today's KIM the same cart read 0 (6502-KIM's log, 2026-11-10).
+- **Log:** [`logs/2026-11-09-cart-reads/`](logs/2026-11-09-cart-reads/)
+- **Conclusion:** the bad reads need the 1 MB cart in this ACE, and the CPU latches the pointer byte with D5 set.
+
+## 2026-11-09 · The Flash Cart on the ACE: BankedDemo, the bank test and a save
+
+- **Machine:** the ACE with the PICOVDP, the CF card in.
+- **Other boards:** the Flash Cart Rev 1.0, 512 KB and 1 MB builds (6502-VCS), programmed on the Flash Helper Rev 1.0
+  (6502-VCS).
+- **Parts:** the 2303 in U7; the 74HC00 `63ANVHK E4` in U14.
+- **Jumpers and switches:** J1 at 1 MHz; every SW69 position closed.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.0.x.
+- **Program:** BankedDemo on the 512 KB cart; the bank test (`BankTest-1M.crt`), then `ReadTwice` and `ReadModes`,
+  on the 1 MB cart; the DOCS `flash-save` sample on the 512 KB cart. Their source is in 6502-VCS
+  `Bench/tools/flash-cart-bringup/`.
+- **Result:**
+  - BankedDemo booted from the cart and showed all eight pictures in bank order; its input misbehaved (the
+    2026-11-21 entry).
+  - The bank test: every bank value `$00`–`$7F` answered with its own data, U2's 64 banks included; a few sums were
+    off by a byte or two a run.
+  - `ReadTwice`: 347 mismatches, every failed read `$FF` or the next read wrong; `ReadModes`: `(zp),y` failed,
+    `abs,y` never did.
+  - `flash-save`: `BEFORE $FF`, `AFTER $5A`, and after a power-off `BEFORE $5A`, as expected.
+- **Log:** [`logs/2026-11-09-flash-cart/`](logs/2026-11-09-flash-cart/): the serial captures, the expected sums and
+  the emulator's run
+- **Conclusion:** both builds bank and save on the ACE. The odd sums started the read tests (the next entry).
+
+## 2026-11-03 · The ACE RAM Patch Rev 1.1
+
+- **Machine:** the ACE with the ACE RAM Patch Rev 1.1 in U12 and U13's place; first with some cards out, then with
+  every card fitted.
+- **Jumpers and switches:** every SW69 position closed.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.0.
+- **Program:** 6502-ACE `Tests/check-ram.mjs`: 10 restarts reading `HW_PRESENT`, then three runs over every byte of all
+  256 banks of both banked-RAM windows.
+- **Result:** with every card fitted, `HW_PRESENT` `$FF` on all 10 restarts, and 0 failures in all three runs (12 of 12
+  sections each). With fewer cards, `$77` every time and 0 failures.
+- **Log:** [`logs/2026-11-03-ram-patch/`](logs/2026-11-03-ram-patch/)
+- **Conclusion:** the RAM Patch Rev 1.1 works.

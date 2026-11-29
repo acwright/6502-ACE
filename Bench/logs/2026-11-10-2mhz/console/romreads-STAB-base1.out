@@ -1,0 +1,152 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  17:09:18  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  17:09:35  P 0080 0009
+  17:09:53  P 0100 000D
+  17:10:11  P 0180 0012
+  17:10:29  P 0200 0014
+  17:10:47  P 0280 0016
+  17:11:05  P 0300 0017
+  17:11:23  P 0380 0018
+  17:11:41  P 0400 0019
+  17:11:59  P 0480 001A
+  17:12:16  P 0500 001A
+  17:12:35  P 0580 001D
+  17:12:52  P 0600 0020
+  17:13:10  P 0680 0022
+  17:13:28  P 0700 0022
+  17:13:46  P 0780 0024
+  17:14:04  P 0800 0027
+  17:14:04  C DF 0027
+  17:14:04  R DF 76 24 20 24
+  17:14:04  R DF 7F A5 A5 26
+  17:14:04  R DF 5F 0C 0C 90
+  17:14:04  R DF 54 16 16 04
+  17:14:04  R DF 2D A0 20 A0
+  17:14:04  R DF F1 00 F7 00
+  17:14:04  R DF 78 50 D8 50
+  17:14:04  R DF 1C 20 20 A0
+  17:14:04  R DF EF A0 3B A0
+  17:14:04  R DF 7B 28 D2 28
+  17:14:04  R DF 5F 0C 0C 90
+  17:14:04  R DF 57 C9 A5 C9
+  17:14:04  R DF 9A CA AB CA
+  17:14:04  R DF 5F 90 0C 90
+  17:14:04  R DF 31 AA 71 AA
+  17:14:04  R DF 62 0A D1 0A
+  17:14:04  R DF 4C 3B 3B 86
+  17:14:04  R DF 67 20 20 0A
+  17:14:04  R DF AF 24 D2 24
+  17:14:04  R DF CF 24 B9 24
+  17:14:04  R DF 5F 0C 0C 90
+  17:14:04  R DF 2B D0 AB D0
+  17:14:04  R DF 6F C8 D2 C8
+  17:14:04  R DF 27 20 20 00
+  17:14:04  R DF E5 09 F0 09
+  17:14:04  R DF D0 D0 C8 D0
+  17:14:04  R DF 70 20 20 D0
+  17:14:04  R DF BE 24 A5 24
+  17:14:04  R DF B2 D8 D8 FF
+  17:14:04  R DF 71 71 71 E0
+  17:14:04  R DF 97 9E 9E 25
+  17:14:04  R DF B2 FF D8 FF
+  17:14:04  R DF 8F 2C 2C 00
+  17:14:04  R DF F4 00 85 00
+  17:14:04  R DF DF 69 69 20
+  17:14:04  R DF F2 00 A5 00
+  17:14:04  R DF 3E C9 D2 C9
+  17:14:04  R DF 8C FF A4 FF
+  17:14:04  R DF 22 03 D1 03
+  17:14:04  T 0027
+  17:14:04  !
+
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 39,
+  "pages": {
+    "DF": 39
+  },
+  "progress": [
+    [
+      128,
+      9
+    ],
+    [
+      256,
+      13
+    ],
+    [
+      384,
+      18
+    ],
+    [
+      512,
+      20
+    ],
+    [
+      640,
+      22
+    ],
+    [
+      768,
+      23
+    ],
+    [
+      896,
+      24
+    ],
+    [
+      1024,
+      25
+    ],
+    [
+      1152,
+      26
+    ],
+    [
+      1280,
+      26
+    ],
+    [
+      1408,
+      29
+    ],
+    [
+      1536,
+      32
+    ],
+    [
+      1664,
+      34
+    ],
+    [
+      1792,
+      34
+    ],
+    [
+      1920,
+      36
+    ],
+    [
+      2048,
+      39
+    ]
+  ],
+  "records": 39,
+  "kinds": {
+    "ldaReadFlipped": 24,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 15
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "STAB_ACE_2MHz_baseline1",
+  "started": "2026-11-10T17:09:11.662Z",
+  "finished": "2026-11-10T17:14:04.945Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/romreads-2026-11-10T17-09-11-STAB_ACE_2MHz_baseline1.txt and .json

@@ -2,9 +2,11 @@
 
 The ACE's bench record: every bench session on the ACE, what it ran on, what it found, and the tools that ran it.
 
-- **[LOG.md](LOG.md):** the running log, newest first, one entry per session.
-- **[ALLIANCE-RAM.md](ALLIANCE-RAM.md):** what the sessions of 2026-11-23 to 2026-11-28 found about the Alliance RAM's
+- **[LOG.md](LOG.md):** the running log, newest first, one entry per session, from 2026-11-03.
+- **[2MHZ.md](2MHZ.md):** what the sessions of 2026-11-09 to 2026-11-12 found about running at 2 MHz.
+- **[ALLIANCE-RAM.md](ALLIANCE-RAM.md):** what the sessions of 2026-11-21 to 2026-11-28 found about the Alliance RAM's
   read fault, and the next test.
+- **[INPUT.md](INPUT.md):** what the sessions of 2026-11-21 and 22 found about the keyboards and joysticks.
 - **`logs/<date>-<label>/`:** each session's raw logs and summaries, as the tools wrote them.
 - **`tools/`:** the tools those sessions used, as source.
 
@@ -15,13 +17,27 @@ the jumpers and switches; the clock; the ROM; the program; the result; the log f
 session that used a board from another AC6502 repository names it, with its revision and repository, and that
 repository's `Bench/LOG.md` gets a one-line pointer back here.
 
-A new session adds its entry to the top of `LOG.md` and its plain-text logs to a new `logs/<date>-<label>/`, by hand
-for now.
+The bench tools in `Tools/bench/` write this log themselves: each run of `run.mjs`, `daemon.mjs`, `soak.mjs` or
+`loadloop.mjs` needs a session and its setup, saves its raw text and summary in the session's `logs/<date>-<label>/`,
+and rewrites the session's entry at the top of `LOG.md` ([`Tools/bench/README.md`](../Tools/bench/README.md)). A
+session run with other tools, such as the scope's below, adds its entry and folder by hand, in the same form.
 
 ## The folders
 
 | Folder | What it holds |
 |---|---|
+| `logs/2026-11-03-ram-patch/` | The ACE RAM Patch Rev 1.1's test: `check-ram.mjs`'s output, with fewer cards and with every card |
+| `logs/2026-11-09-flash-cart/` | The Flash Cart's first runs on the ACE: the bank test's and the read tests' serial captures, the expected sums and the emulator's run |
+| `logs/2026-11-09-cart-reads/` | The 1 MB cart's read tests, steps 1 to 6: each run's `.txt` and `.json`, and the runner's console |
+| `logs/2026-11-10-cart-bisection/` | The cart's reads from power-on, with no cart at 2 MHz, cold and tapped; the runners' console in `console/` |
+| `logs/2026-11-10-2mhz/` | The read fault at 2 MHz: every `romreads` run, the RAM and U14 swaps and the soak (`soak-ACE-*.summary`), the console in `console/`, and an emulator check in `emulator/` |
+| `logs/2026-11-11-1mhz/` | The carts at 1 MHz with the 74HCT00, the other writes (`check-ram`, `hctwrites`), the R65C51P2 and the cleaned cart |
+| `logs/2026-11-12-bios/` | BIOS 2.1.0's round: `boots.jsonl` (every boot), `rt.jsonl` (the CF round trip), `joy.jsonl` (the keyboards and `JOY()`) |
+| `logs/2026-11-21-bankeddemo-input/` | BankedDemo's input: the session's serial log, and a dry run against the emulator in `dry-run/` |
+| `logs/2026-11-21-cart-reads/` | The 1 MB cart's reads with the RAM, the CF card and the ARMSID in and out, and the one-wire fix |
+| `logs/2026-11-22-joystick-ports/` | The keyboard controller's fuse reads after every write (`fuses/`) |
+| `logs/2026-11-22-soak/` | The three-hour soak of the one-wire fix: `SOAK.md`, every job's text and summary, `serial.raw`, and a void start |
+| `logs/2026-11-23-soak/` | The one-wire fix at 2 MHz, the supply voltage and `bankreads`: one folder a soak, voids included |
 | `logs/2026-11-23-scope/` | SCOPE, 2026-11-23: PHI2-to-`RB` delays and the RAM's `/OE`, as numbers, and the `romreads` and `busmargin` run logs |
 | `logs/2026-11-24-scope-rb/` | SCOPE, 2026-11-24: the traces of `RB` against PHI2, for both 74HC00 lots |
 | `logs/2026-11-24-buildup/` | The build-up, all three sittings and the VCC sweep: one folder a run (`raw.txt`, `summary.json`, `progress.json`), one `close-step…json` a step, `STEPS.md` (the table `bu.mjs close` writes), the cart's read logs in `cart-verify/`, and the runner's last output (`.runsay-last.txt`). They share one folder because `bu.mjs` reads them together |
@@ -32,14 +48,31 @@ for now.
 | `tools/ramrig/` | The RAM rig's firmware generator, its proof and its logger |
 | `tools/ramsoak/` | A soak ROM for U8, built and proven in the emulator, never burned |
 | `tools/checker/`, `tools/bu.mjs` | The build-up's checker, BU2, and its host tool |
+| `tools/bios-2.1/` | BIOS 2.1.0's round (2026-11-12): `boot.mjs` (a boot's `HW_PRESENT` and CF poll count), `rt.mjs` (the CF round trip), `joy.mjs` (`JOY()` with a keyboard busy), `raw.mjs`, `listen.mjs` |
+| `tools/bankeddemo-input/` | BankedDemo's input (2026-11-21): `p15.mjs`, the session's serial tool, `emucheck.mjs`, its check in the emulator, `hex2bin.py`, and the firmware and demo fixes as patches |
+| `tools/abcontroller-diag/` | The keyboard controller with PS/2 counters added (2026-11-22): one folder a build, `diag` (G1d), `diag-f1` (F1d), `diag-v1` to `diag-v5` and `diag-g2`, each `main.cpp`, `platformio.ini` and `fuses.cfg` |
 
 A leg's or run's folder holds its notes (`bench.md`, written at the bench), the watcher's `summary.md`, `watch.log`,
 `events.csv` and `settings.json`, and the rig's `riglog.log`. `ACK` is the empty file that ended a leg.
 
 ## What isn't here, and where it is
 
-Only plain text goes in git. These stay on the bench machine, in the `archive/ram-fault/` folder of the working folder
-`6502-WORKING`, beside the plans the tools were written for:
+Only plain text goes in git. From the sessions of 2026-11-09 to 2026-11-22, these stay on the bench machine, in the
+working folder `6502-WORKING`'s `archive/`:
+
+- **CF card images and backups:** `p11/cart-reads/cfcard/` (248 MB), among them the two backups the faulty USB reader
+  damaged, which must not be restored.
+- **Builds:** `p11/cart-reads/build/`, the programs and cart images as built then, and the BIOS images they were
+  checked against. `Tools/bench/` rebuilds every one byte for byte.
+- **The runner's queue:** `p11/cart-reads/queue/`, the jobs `daemon.mjs` took, ran and finished.
+- **Chip reads and firmware images:** the keyboard controller's flash and EEPROM reads and every firmware build tried
+  (`p15/p15/`, `p17/p17/`), and the carts' images (`p15/p15/carts/`, `p17/p17/carts/`, and the bank test's `.crt`s in
+  `flash-cart-bringup-2026-11-09/banktest/`).
+- **The diagnostic firmware's builds:** the `.pio/` folders of `p17/p17/diag*/`. Their sources are in
+  `tools/abcontroller-diag/`.
+
+From the sessions of 2026-11-23 to 2026-11-28, these stay in the `archive/ram-fault/` folder, beside the plans the
+tools were written for:
 
 - **Scope captures:** every leg's and run's `captures/` folder (the scope's raw traces, two screenshots and a plot a
   capture), in `buildup/logs/scoperom-2026-11-27/` and `buildup/logs/ramrig-2026-11-28/`; the rig's `BC/diag/` and

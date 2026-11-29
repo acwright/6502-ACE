@@ -1,0 +1,110 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  00:24:38  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  00:24:55  P 0080 0000
+  00:25:13  P 0100 0000
+  00:25:31  P 0180 0000
+  00:25:49  P 0200 0000
+  00:26:07  P 0280 0000
+  00:26:25  P 0300 0000
+  00:26:43  P 0380 0000
+  00:27:01  P 0400 0000
+  00:27:19  P 0480 0000
+  00:27:37  P 0500 0000
+  00:27:55  P 0580 0000
+  00:28:12  P 0600 0000
+  00:28:31  P 0680 0000
+  00:28:48  P 0700 0000
+  00:29:06  P 0780 0000
+  00:29:24  P 0800 0000
+  00:29:24  T 0000
+  00:29:24  !
+
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 0,
+  "pages": {},
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      384,
+      0
+    ],
+    [
+      512,
+      0
+    ],
+    [
+      640,
+      0
+    ],
+    [
+      768,
+      0
+    ],
+    [
+      896,
+      0
+    ],
+    [
+      1024,
+      0
+    ],
+    [
+      1152,
+      0
+    ],
+    [
+      1280,
+      0
+    ],
+    [
+      1408,
+      0
+    ],
+    [
+      1536,
+      0
+    ],
+    [
+      1664,
+      0
+    ],
+    [
+      1792,
+      0
+    ],
+    [
+      1920,
+      0
+    ],
+    [
+      2048,
+      0
+    ]
+  ],
+  "records": 0,
+  "kinds": {
+    "ldaReadFlipped": 0,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 0
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "ACE_2MHz_RAM2303_U14HCT_soak_romreads2",
+  "started": "2026-11-11T00:24:31.695Z",
+  "finished": "2026-11-11T00:29:24.646Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/romreads-2026-11-11T00-24-31-ACE_2MHz_RAM2303_U14HCT_soak_romreads2.txt and .json

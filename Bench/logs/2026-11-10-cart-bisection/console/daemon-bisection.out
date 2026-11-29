@@ -1,0 +1,50 @@
+holding /dev/cu.usbserial-FTDMBHZ7; raw log /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/daemon-2026-11-10T14-41-42.raw
+step4d (S0_1MHz): waiting for the loader to start (power on or reset)
+step4d (S0_1MHz): waiting for the loader's NAK
+step4d: sent at 14:44:38
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-44-38-S0_1MHz.json
+aciareads (S0_1MHz): waiting for the loader's NAK
+aciareads: sent at 14:45:53
+aciareads: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/aciareads-2026-11-10T14-45-53-S0_1MHz.json
+step4d (S0_1MHz_rerun1): waiting for the loader's NAK
+step4d: sent at 14:49:57
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-49-57-S0_1MHz_rerun1.json
+step4d (S0_1MHz_rerun2): waiting for the loader's NAK
+step4d: sent at 14:51:13
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-51-13-S0_1MHz_rerun2.json
+step4d (S0_1MHz_warm3): waiting for the loader's NAK
+step4d: sent at 14:52:47
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-52-47-S0_1MHz_warm3.json
+step4d (S0_1MHz_warm4): waiting for the loader's NAK
+step4d: sent at 14:54:02
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-54-02-S0_1MHz_warm4.json
+step4d (S0_1MHz_warm5): waiting for the loader's NAK
+step4d: sent at 14:55:19
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-55-19-S0_1MHz_warm5.json
+step4d (S0_1MHz_warm6): waiting for the loader's NAK
+step4d: sent at 14:56:35
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-56-35-S0_1MHz_warm6.json
+step4d (S0_1MHz_warm7): waiting for the loader's NAK
+step4d: sent at 14:58:21
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-58-21-S0_1MHz_warm7.json
+step4d (S0_1MHz_warm8): waiting for the loader's NAK
+step4d: sent at 14:59:38
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T14-59-38-S0_1MHz_warm8.json
+step4d (S0_1MHz_warm9): waiting for the loader's NAK
+step4d: sent at 15:00:54
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-00-54-S0_1MHz_warm9.json
+step4d (S0_1MHz_warm10): waiting for the loader's NAK
+step4d: sent at 15:02:11
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-02-11-S0_1MHz_warm10.json
+step4d (S0_1MHz_warm11): waiting for the loader's NAK
+step4d: sent at 15:03:27
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-03-27-S0_1MHz_warm11.json
+step4d (S0_1MHz_warm12): waiting for the loader's NAK
+step4d: sent at 15:04:43
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-04-43-S0_1MHz_warm12.json
+step4d (S0_1MHz_warm13): waiting for the loader's NAK
+step4d: sent at 15:05:59
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-05-59-S0_1MHz_warm13.json
+step4d (S0_1MHz_warm14): waiting for the loader's NAK
+step4d: sent at 15:07:16
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-07-16-S0_1MHz_warm14.json

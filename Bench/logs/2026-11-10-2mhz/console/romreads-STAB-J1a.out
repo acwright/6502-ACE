@@ -1,0 +1,74 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  17:33:20  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  17:33:37  P 0080 0000
+  17:33:55  P 0100 0000
+  17:34:13  P 0180 0000
+  17:34:31  P 0200 0001
+  17:34:49  P 0280 0001
+  17:35:07  P 0300 0001
+  17:35:25  P 0380 0001
+  17:35:43  P 0400 0001
+  17:35:43  C DF 0001
+  17:35:43  R DF 15 ED 16 ED
+  17:35:43  T 0001
+  17:35:43  !
+
+{
+  "step": 1,
+  "passes": 1024,
+  "total": 1,
+  "pages": {
+    "DF": 1
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      384,
+      0
+    ],
+    [
+      512,
+      1
+    ],
+    [
+      640,
+      1
+    ],
+    [
+      768,
+      1
+    ],
+    [
+      896,
+      1
+    ],
+    [
+      1024,
+      1
+    ]
+  ],
+  "records": 1,
+  "kinds": {
+    "ldaReadFlipped": 1,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 0
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "STAB_ACE_2MHz_J1_reseat1",
+  "started": "2026-11-10T17:33:13.633Z",
+  "finished": "2026-11-10T17:35:43.334Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/romreads-2026-11-10T17-33-13-STAB_ACE_2MHz_J1_reseat1.txt and .json

@@ -1,0 +1,24 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 0,
+  "pages": {},
+  "progress": [
+    [
+      2048,
+      0
+    ]
+  ],
+  "records": 0,
+  "kinds": {
+    "ldaReadFlipped": 0,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 0
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "ACE_1MHz_sandisk_cf_roundtrip",
+  "source": "cfcard/RRDUMP.BIN",
+  "decoded": "2026-11-10T19:05:19.124Z"
+}

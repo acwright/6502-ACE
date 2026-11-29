@@ -1,0 +1,118 @@
+romreads.prg: 2685 bytes
+LOAD over XMODEM ...
+  block 4/21  block 8/21  block 12/21  block 16/21  block 20/21  block 21/21
+RUN; waiting for the program
+  17:19:09  CART-READS STEP 1: ROM (ZP),Y READ-TWICE, PAGES C0-FF
+  17:19:26  P 0080 0000
+  17:19:44  P 0100 0001
+  17:20:02  P 0180 0001
+  17:20:20  P 0200 0002
+  17:20:38  P 0280 0002
+  17:20:56  P 0300 0002
+  17:21:14  P 0380 0002
+  17:21:32  P 0400 0002
+  17:21:50  P 0480 0002
+  17:22:08  P 0500 0003
+  17:22:26  P 0580 0004
+  17:22:43  P 0600 0004
+  17:23:01  P 0680 0005
+  17:23:19  P 0700 0005
+  17:23:37  P 0780 0005
+  17:23:55  P 0800 0005
+  17:23:55  C DF 0005
+  17:23:55  R DF 94 B5 80 B5
+  17:23:55  R DF 72 D2 D2 C4
+  17:23:55  R DF 07 1B 20 1B
+  17:23:55  R DF A3 FF 11 FF
+  17:23:55  R DF BE A5 A5 24
+  17:23:55  T 0005
+  17:23:55  !
+
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 5,
+  "pages": {
+    "DF": 5
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      1
+    ],
+    [
+      384,
+      1
+    ],
+    [
+      512,
+      2
+    ],
+    [
+      640,
+      2
+    ],
+    [
+      768,
+      2
+    ],
+    [
+      896,
+      2
+    ],
+    [
+      1024,
+      2
+    ],
+    [
+      1152,
+      2
+    ],
+    [
+      1280,
+      3
+    ],
+    [
+      1408,
+      4
+    ],
+    [
+      1536,
+      4
+    ],
+    [
+      1664,
+      5
+    ],
+    [
+      1792,
+      5
+    ],
+    [
+      1920,
+      5
+    ],
+    [
+      2048,
+      5
+    ]
+  ],
+  "records": 5,
+  "kinds": {
+    "ldaReadFlipped": 3,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 2
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "STAB_ACE_2MHz_warm3",
+  "started": "2026-11-10T17:19:02.728Z",
+  "finished": "2026-11-10T17:23:55.700Z"
+}
+
+saved /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/romreads-2026-11-10T17-19-02-STAB_ACE_2MHz_warm3.txt and .json

@@ -1,0 +1,41 @@
+{
+  "step": "aciareads",
+  "passes": 64,
+  "readsPerCondition": 1048576,
+  "counts": {
+    "SC_CTRL as set": 0,
+    "SC_CMD as set": 0,
+    "SC_CTRL = $FF": 0,
+    "SC_CTRL = $6F": 0,
+    "SC_CMD = $E3 + TIC": 0,
+    "RAM $FF (reference)": 0
+  },
+  "total": 0,
+  "records": 0,
+  "bits": {
+    "oneReadAsZero": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "zeroReadAsOne": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "againWrong": 0,
+  "label": "S0_1MHz",
+  "started": "2026-11-10T14:45:53.810Z",
+  "finished": "2026-11-10T14:47:18.390Z"
+}

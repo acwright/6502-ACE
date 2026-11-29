@@ -1,0 +1,54 @@
+{
+  "step": 1,
+  "passes": 1024,
+  "total": 1,
+  "pages": {
+    "DF": 1
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      384,
+      0
+    ],
+    [
+      512,
+      1
+    ],
+    [
+      640,
+      1
+    ],
+    [
+      768,
+      1
+    ],
+    [
+      896,
+      1
+    ],
+    [
+      1024,
+      1
+    ]
+  ],
+  "records": 1,
+  "kinds": {
+    "ldaReadFlipped": 1,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 0
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "STAB_ACE_2MHz_J1_reseat1",
+  "started": "2026-11-10T17:33:13.633Z",
+  "finished": "2026-11-10T17:35:43.334Z"
+}

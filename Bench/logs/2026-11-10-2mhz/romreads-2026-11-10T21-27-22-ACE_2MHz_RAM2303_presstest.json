@@ -1,0 +1,54 @@
+{
+  "step": 1,
+  "passes": 1024,
+  "total": 10,
+  "pages": {
+    "DF": 10
+  },
+  "progress": [
+    [
+      128,
+      0
+    ],
+    [
+      256,
+      0
+    ],
+    [
+      384,
+      4
+    ],
+    [
+      512,
+      4
+    ],
+    [
+      640,
+      4
+    ],
+    [
+      768,
+      4
+    ],
+    [
+      896,
+      5
+    ],
+    [
+      1024,
+      10
+    ]
+  ],
+  "records": 10,
+  "kinds": {
+    "ldaReadFlipped": 6,
+    "ldaReadFF": 0,
+    "ldaReadOther": 0,
+    "cmpWasWrong": 4
+  },
+  "others": [],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "ACE_2MHz_RAM2303_presstest",
+  "started": "2026-11-10T21:27:22.885Z",
+  "finished": "2026-11-10T21:29:52.644Z"
+}

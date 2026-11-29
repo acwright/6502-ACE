@@ -1,0 +1,42 @@
+holding /dev/cu.usbserial-FTDMBHZ7; raw log /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/daemon-2026-11-10T15-50-17.raw
+step4d (cooled_cart_1): waiting for the loader to start (power on or reset)
+step4d (cooled_cart_1): waiting for the loader's NAK
+step4d: sent at 15:51:45
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-51-45-cooled_cart_1.json
+step4d (cooled_cart_2): waiting for the loader's NAK
+step4d: sent at 15:53:02
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-53-02-cooled_cart_2.json
+step4d (cooled_cart_3): waiting for the loader's NAK
+step4d: sent at 15:54:16
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-54-16-cooled_cart_3.json
+step4d (cooled_cart_4): waiting for the loader's NAK
+step4d: sent at 15:55:30
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-55-30-cooled_cart_4.json
+step4d (cooled_cart_5): waiting for the loader's NAK
+step4d: sent at 15:56:44
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-56-44-cooled_cart_5.json
+step4d (cooled_cart_6): waiting for the loader's NAK
+step4d: sent at 15:57:58
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-57-58-cooled_cart_6.json
+step4d (cooled_cart_7): waiting for the loader's NAK
+step4d: sent at 15:59:12
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T15-59-12-cooled_cart_7.json
+step4d (cooled_cart_8): waiting for the loader's NAK
+step4d: sent at 16:00:26
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T16-00-26-cooled_cart_8.json
+step4d (tap_A_hands_off): waiting for the loader's NAK
+step4d: sent at 16:04:25
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T16-04-25-tap_A_hands_off.json
+step4d (tap_B_U5_U6_U7_A13): waiting for the loader's NAK
+step4d: sent at 16:06:13
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T16-06-13-tap_B_U5_U6_U7_A13.json
+step4d (1M_hands_off_after_tap): waiting for the loader's NAK
+step4d: sent at 16:10:05
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T16-10-05-1M_hands_off_after_tap.json
+step4d (512K_hands_off): waiting for the loader to start (power on or reset)
+step4d (512K_hands_off): waiting for the loader's NAK
+step4d: sent at 16:12:03
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T16-12-03-512K_hands_off.json
+step4d (512K_tapped): waiting for the loader's NAK
+step4d: sent at 16:13:37
+step4d: done, /Users/acwright/Desktop/6502-WORKING/cart-reads/logs/step4d-2026-11-10T16-13-37-512K_tapped.json

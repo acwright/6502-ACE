@@ -1,0 +1,65 @@
+{
+  "step": 2,
+  "rows": [
+    {
+      "mode": "lda abs,y",
+      "page": "8C",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    },
+    {
+      "mode": "lda abs,y",
+      "page": "8D",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    },
+    {
+      "mode": "lda abs,y",
+      "page": "8E",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    },
+    {
+      "mode": "lda abs,y",
+      "page": "8F",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    },
+    {
+      "mode": "lda (zp),y",
+      "page": "8C",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    },
+    {
+      "mode": "lda (zp),y",
+      "page": "8D",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    },
+    {
+      "mode": "lda (zp),y",
+      "page": "8E",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    },
+    {
+      "mode": "lda (zp),y",
+      "page": "8F",
+      "equalsPage": 4096,
+      "ff": 0,
+      "other": 0
+    }
+  ],
+  "others": [],
+  "label": "sw69-4-open-cf-in",
+  "started": "2026-11-10T03:59:23.828Z",
+  "finished": "2026-11-10T03:59:31.943Z"
+}

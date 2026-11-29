@@ -1,0 +1,41 @@
+{
+  "step": "aciareads",
+  "passes": 64,
+  "readsPerCondition": 1048576,
+  "counts": {
+    "SC_CTRL as set": 0,
+    "SC_CMD as set": 0,
+    "SC_CTRL = $FF": 0,
+    "SC_CTRL = $6F": 0,
+    "SC_CMD = $E3 + TIC": 0,
+    "RAM $FF (reference)": 0
+  },
+  "total": 0,
+  "records": 0,
+  "bits": {
+    "oneReadAsZero": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "zeroReadAsOne": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "againWrong": 0,
+  "label": "ACE_R6551AP_control_after_R65C51P2",
+  "started": "2026-11-10T19:34:09.182Z",
+  "finished": "2026-11-10T19:35:38.769Z"
+}

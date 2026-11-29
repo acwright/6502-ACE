@@ -1,8 +1,9 @@
 # The Alliance RAM read fault
 
 With an Alliance AS6C62256 in U7, the ACE's 32 KB RAM, and J1 at 2 MHz, the ACE now and then reads one bit of a byte
-from that RAM wrong. This file says what the bench sessions of 2026-11-23 to 2026-11-28 found about it, what they ruled
-out, what they didn't show, and where the work stopped. It ends with the next test, NT-A, and the tests kept for
+from that RAM wrong. This file says what the bench sessions of 2026-11-21 to 2026-11-28 found about it, what they ruled
+out, what they didn't show, and where the work stopped. The fault was first seen at 2 MHz on 2026-11-10, before any of
+this: [2MHZ.md](2MHZ.md). It ends with the next test, NT-A, and the tests kept for
 later.
 
 Each bench fact links to its session's log folder in `logs/`. The sessions themselves are in [LOG.md](LOG.md), which
@@ -124,6 +125,31 @@ bent out of its socket and jumpered ([LOG.md](LOG.md#2026-11-23--scope-rbs-timin
   `54AG5VM G4` and with the 74HCT00, and the misreads that decode are the pointer `$EF` read as `$FF`
   ([`logs/2026-11-23-scope/`](logs/2026-11-23-scope/)). The session's own review found these runs too few, and too
   often across a handled break, to rank the setups.
+
+## Before the scope: the 1 MB cart, the one-wire fix and the supply (2026-11-21 to 23)
+
+These sessions counted failures with `step4d`, a test that reads the 1 MB Flash Cart's pages through a pointer in
+zero page, so the pointer's byte comes from U7 just before each read of the cart. They had no scope, so by the rule
+these records follow they rank below the scope's and the strip-down's evidence.
+
+- **The cart was cleared (2026-11-21).** The 1 MB cart's misreads in the ACE needed the Alliance in U7: with the
+  Hitachi the full ACE read the cart cleanly, A/B/A, and the cart read cleanly in the KIM and on the Flash Helper.
+  That day they also seemed to need a CF card, but two days later the ACE failed with the card out
+  ([LOG.md](LOG.md#2026-11-21--the-1-mb-carts-reads-the-cf-card-the-ram-and-the-cart)).
+- **The one-wire fix read clean wherever `step4d` was run on it.** With U7's `/OE` clipped to inverted `RWB`: 0 on
+  2026-11-21; a three-hour soak at 1 MHz with 10.5 million writes checked, 0 errors and 0 misreads (2026-11-22); and
+  on 2026-11-23 at 2 MHz with three U14 chips and up to 5.24 V, against 85 to about 5,000 a run as built minutes
+  before ([LOG.md](LOG.md#2026-11-23--the-one-wire-fix-at-2-mhz-the-supply-voltage-and-the-banked-ram)). The same
+  evening `romreads` failed with the one-wire fix (the section above), so a clean `step4d` doesn't show the fix
+  works: the two tests provoke the fault differently, and no test of the fix outranks the scope's.
+- **The supply voltage mattered as built.** On one bench supply, as built at 2 MHz: 0 a run at 4.58 and 5.00 V, about
+  5,000 a run at 5.12 V. The later sweep, with the base alone and the strip-down's checker, failed at every level from
+  4.85 to 5.15 V ([LOG.md](LOG.md#2026-11-26-to-27--the-build-up-the-vcc-sweep-on-0cfr)).
+- **The banked RAM didn't show it.** `bankreads` ran `step4d`'s loop from main RAM (146 misreads as built) and from
+  each banked window (0 in both), so the AS6C4008 stays on `RB` (2026-11-23).
+- **The COB showed it too, as built, at 1 MHz.** With an Alliance on its Memory Card 1.0 and the 1 MB cart, the COB
+  read 0 at about 4.6 V (USB through the Backplane Pro 1.0's diode) and 21–25 a run at about 5 V (6502-COB's
+  `Bench/LOG.md`, 2026-11-23).
 
 ## What the datasheets say
 

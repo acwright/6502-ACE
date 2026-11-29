@@ -1,0 +1,69 @@
+{
+  "step": 3,
+  "passes": 64,
+  "total": 4579,
+  "pages": {
+    "CE": 0,
+    "CF": 4393,
+    "D6": 0,
+    "D7": 186
+  },
+  "progress": [
+    [
+      8,
+      566
+    ],
+    [
+      16,
+      1102
+    ],
+    [
+      24,
+      1671
+    ],
+    [
+      32,
+      2262
+    ],
+    [
+      40,
+      2838
+    ],
+    [
+      48,
+      3431
+    ],
+    [
+      56,
+      3961
+    ],
+    [
+      64,
+      4579
+    ]
+  ],
+  "records": 400,
+  "kinds": {
+    "fixedBankSamePage": 116,
+    "fixedBankOtherPage": 96,
+    "ff": 0,
+    "pointerByte": 0,
+    "windowData": 3,
+    "cmpWasWrong": 185
+  },
+  "badLdaValues": {
+    "37": 2,
+    "EF": 111,
+    "FE": 96,
+    "F7": 5,
+    "00": 1
+  },
+  "chips": {
+    "U1": 226,
+    "U2": 174
+  },
+  "thirdReadNotMatchingImage": 0,
+  "label": "ref-1M-cf-in",
+  "started": "2026-11-10T04:11:08.221Z",
+  "finished": "2026-11-10T04:13:37.963Z"
+}
