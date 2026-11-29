@@ -16,7 +16,8 @@ import { fileURLToPath } from 'node:url'
 import { Emu, readLabels } from '../ramsoak/emu.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const EMULATOR = process.env.SCOPEROM_EMULATOR ?? '/Users/acwright/Developer/NodeJS/6502-EMULATOR'
+const EMULATOR = process.env.SCOPEROM_EMULATOR ?? process.env.EMULATOR_DIR
+if (!EMULATOR) throw new Error('set SCOPEROM_EMULATOR or EMULATOR_DIR to the path to a built 6502-EMULATOR checkout (npm run build:cli)')
 const L = readLabels(join(here, 'build', 'scoperom.lbl'))
 const hex = (n, w = 2) => '$' + n.toString(16).toUpperCase().padStart(w, '0')
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')

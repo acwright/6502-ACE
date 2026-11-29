@@ -386,7 +386,7 @@ The tools that write new entries are in `Tools/bench/`.
 
 - **Machine:** the ACE as on 2026-11-21, with Wizards Lab on the ROM Cart, then BASIC, then BankedDemo on the 512 KB
   Flash Cart (6502-VCS). Joystick 1 a RetroRadionics Arcader at one point.
-- **Other boards:** the ROM Cart Rev 1.0 and the Flash Cart Rev 1.0, 512 KB build (both 6502-VCS).
+- **Other boards:** the ROM Cart Rev 1.0a (the AT28C256 build) and the Flash Cart Rev 1.0, 512 KB build (both 6502-VCS).
 - **Parts:** U6, the ATmega1284 keyboard controller, reprogrammed in the TL866II+ between steps, from the firmware
   the ACE had (`87aa80b2…`, from 2026-11-21) to builds G1 to G4 and diagnostic builds with counters.
 - **Jumpers and switches:** every SW69 position closed.

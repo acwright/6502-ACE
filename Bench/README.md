@@ -91,13 +91,14 @@ tools were written for:
 ## The tools
 
 They were written on the bench machine and need, between them: Python 3, Node 22 or later, cc65 (`ca65`, `ld65`), a
-built 6502-EMULATOR checkout (`npm run build:cli`) for the emulator proofs, PlatformIO's AVR toolchain under
+built 6502-EMULATOR checkout (`npm run build:cli`) for the emulator proofs, named by `EMULATOR_DIR` (or each
+tool's own `SCOPEROM_EMULATOR`, `RAMSOAK_EMULATOR` or `RAMRIG_EMULATOR`), PlatformIO's AVR toolchain under
 `~/.platformio` for the rig, and the Rigol DS1054Z on the network (SCPI on port 5555). Their comments cite the plans
 they were written for, which are in the archive above.
 
 - **`tools/scoperom/`:** `scoperom.asm` and `scoperom.cfg`, the scope ROM; `build.sh`, which assembles it, checks the
   image (`imagecheck.mjs`) and writes `SHA256SUMS`; `prove.mjs`, its proof in 6502-EMULATOR (its record is
-  `PROOF.md`; `SCOPEROM_EMULATOR` names another checkout); `watch.py`, which runs one leg on the scope; `alert.sh`, its
+  `PROOF.md`; `SCOPEROM_EMULATOR` or `EMULATOR_DIR` names the 6502-EMULATOR checkout); `watch.py`, which runs one leg on the scope; `alert.sh`, its
   voice alert (macOS `say`); `probecheck.py`, a check of the probes.
 - **`tools/scope/`:** `rigol.py`, `raw.py` and `grab.py`, which the watcher and the probe check import; and SCOPE's own
   scripts, `comp.py`, `delay.py`, `oe.py`, `pulse.py` and `rbcap.py`, which write their results into their working

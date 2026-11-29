@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const EMULATOR = process.env.RAMSOAK_EMULATOR ?? '/Users/acwright/Developer/NodeJS/6502-EMULATOR'
+export const EMULATOR = process.env.RAMSOAK_EMULATOR ?? process.env.EMULATOR_DIR ?? null   // the path to a built 6502-EMULATOR checkout (npm run build:cli)
 
 // The machine RAMSOAK.md names: the target's slots, empty but for the video card, at 2 MHz.
 export const RUN_ARGS = ['--headless', '--vdp', 'picovdp', '--console', 'video', '--freq', '2',
@@ -17,6 +17,7 @@ const HOME = join(dirname(fileURLToPath(import.meta.url)), 'build', 'emu-session
 export async function startEmulator(rom, { home = HOME, port = 49000 + (process.pid % 1000) } = {}) {
   mkdirSync(home, { recursive: true })
   const token = 'ramsoak' + Date.now().toString(16)
+  if (!EMULATOR) throw new Error('set RAMSOAK_EMULATOR or EMULATOR_DIR to the path to a built 6502-EMULATOR checkout')
   const args = [join(EMULATOR, 'out', 'cli', 'index.js'), 'run', ...RUN_ARGS, '--rom', rom,
     '--debug', '--debug-port', String(port), '--debug-token', token, '--pause', '--quiet']
   const child = spawn(process.execPath, args, { env: { ...process.env, SIXTY5O2_HOME: home }, stdio: ['ignore', 'pipe', 'pipe'] })

@@ -22,7 +22,9 @@ import argparse, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCOPEROM = os.path.join(HERE, '..', 'scoperom')
-HARTE = '/Users/acwright/Developer/NodeJS/6502-EMULATOR/test-suites/harte'
+# 6502-EMULATOR: the path to a built 6502-EMULATOR checkout (npm run build:cli), from RAMRIG_EMULATOR or EMULATOR_DIR
+_EMU = os.environ.get('RAMRIG_EMULATOR') or os.environ.get('EMULATOR_DIR') or ''
+HARTE = os.path.join(_EMU, 'test-suites', 'harte')
 
 # The opcodes in scoperom.asm's loop (Pass .. bra Next), read from build/scoperom.lst.
 OPCODES = {0xA2: 'ldx #', 0x86: 'stx zp', 0xA0: 'ldy #', 0xB1: 'lda (zp),y', 0xDD: 'cmp abs,x', 0x80: 'bra',
@@ -173,6 +175,8 @@ class FlatBus:
 
 def validate(opcodes=OPCODES, harte=HARTE, log=print):
     """Every case of every opcode: cycles, then the final state. Returns (cases, failures)."""
+    if not _EMU:
+        raise SystemExit('set RAMRIG_EMULATOR or EMULATOR_DIR to the path to a 6502-EMULATOR checkout, for its test-suites/harte/')
     total = fails = 0
     per = {}
     for op in sorted(opcodes):
@@ -347,7 +351,7 @@ def trace(passes=2, rom_mode='rig', faults=None, max_cycles=None, rom=None, ram=
 
 
 # ==== The instruction flow, against 6502-EMULATOR (RAMRIG.md, *The proof before any chip*) ===========================
-EMULATOR = os.environ.get('RAMRIG_EMULATOR', '/Users/acwright/Developer/NodeJS/6502-EMULATOR')
+EMULATOR = _EMU
 
 
 class Emu:
@@ -361,6 +365,8 @@ class Emu:
         os.makedirs(home, exist_ok=True)
         self.port = 49500 + os.getpid() % 400
         self.token = 'ramrig' + secrets.token_hex(6)
+        if not EMULATOR:
+            raise SystemExit('set RAMRIG_EMULATOR or EMULATOR_DIR to the path to a built 6502-EMULATOR checkout')
         args = ['node', os.path.join(EMULATOR, 'out', 'cli', 'index.js'), 'run', '--headless', '--vdp', 'picovdp',
                 '--console', 'video', '--freq', str(freq), '--rom', rom, '--debug', '--debug-port', str(self.port),
                 '--debug-token', self.token, '--pause', '--quiet']
