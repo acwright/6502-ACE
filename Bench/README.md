@@ -57,6 +57,10 @@ A leg's or run's folder holds its notes (`bench.md`, written at the bench), the 
 
 ## What isn't here, and where it is
 
+**The write-ups are here,** in [`writeups/`](writeups/README.md): the plans the tools' comments name (SCOPEROM.md,
+RAMRIG.md, BUILDUP.md, RAMSOAK.md), the reviews, SCOPE's write-up, and the earlier sessions' notes (STABILITY,
+CART-READS, the soaks, P15, P17, the BIOS plan), copied unchanged on 2026-11-29.
+
 Only plain text goes in git. From the sessions of 2026-11-09 to 2026-11-22, these stay on the bench machine, in the
 working folder `6502-WORKING`'s `archive/`:
 
@@ -83,8 +87,6 @@ tools were written for:
 - **Builds:** the frozen BU2 build in `buildup/checker/build/` (the programs, the BIOS 2.2.0 and cart images it was
   checked against, the oracle, the proof, `FROZEN.json` and a copy of every frozen file); `buildup/ramrig/build/`;
   `buildup/ramsoak/build/` and `proof/`; `buildup/scoperom/build/`.
-- **The plans and reviews** the tools' comments name (SCOPEROM.md, RAMRIG.md, BUILDUP.md, RAMSOAK.md and the reviews
-  in `buildup/logs/reviews/`), and SCOPE's write-up, `scope/SCOPE.md`.
 
 `Bench/.gitignore` keeps builds, images and captures made here out of git.
 
@@ -94,7 +96,7 @@ They were written on the bench machine and need, between them: Python 3, Node 22
 built 6502-EMULATOR checkout (`npm run build:cli`) for the emulator proofs, named by `EMULATOR_DIR` (or each
 tool's own `SCOPEROM_EMULATOR`, `RAMSOAK_EMULATOR` or `RAMRIG_EMULATOR`), PlatformIO's AVR toolchain under
 `~/.platformio` for the rig, and the Rigol DS1054Z on the network (SCPI on port 5555). Their comments cite the plans
-they were written for, which are in the archive above.
+they were written for, which are in `writeups/`.
 
 - **`tools/scoperom/`:** `scoperom.asm` and `scoperom.cfg`, the scope ROM; `build.sh`, which assembles it, checks the
   image (`imagecheck.mjs`) and writes `SHA256SUMS`; `prove.mjs`, its proof in 6502-EMULATOR (its record is
