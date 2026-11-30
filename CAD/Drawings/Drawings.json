@@ -7,8 +7,14 @@
   "ACE Board/Rev 1.1": {
    "approved": "2026-11-29"
   },
-  "ACE CF Adapter/Rev 1.1": {},
-  "ACE Board/Rev 1.0": {},
-  "ACE CF Adapter/Rev 1.0": {}
+  "ACE CF Adapter/Rev 1.1": {
+   "approved": "2026-11-29"
+  },
+  "ACE Board/Rev 1.0": {
+   "approved": "2026-11-29"
+  },
+  "ACE CF Adapter/Rev 1.0": {
+   "approved": "2026-11-29"
+  }
  }
 }
