@@ -274,7 +274,7 @@
 <text x="469" y="332.4" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">3 mm clear acrylic, three layers</text>
 <line x1="443" y1="334.8" x2="561" y2="334.8" stroke="#16202c" stroke-width="0.2"/>
 <text x="445.5" y="339.8" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Cut file</text>
-<text x="469" y="339.8" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">CAD/Bases/Plate.svg</text>
+<text x="469" y="339.8" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">CAD/Parts/Plate/Plate.svg</text>
 <line x1="443" y1="342.2" x2="561" y2="342.2" stroke="#16202c" stroke-width="0.2"/>
 <text x="445.5" y="347.2" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Made from</text>
 <text x="469" y="347.2" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">CAD/Assembly.json, Tools/cad/standards.json</text>
