@@ -1,12 +1,12 @@
 {
  "ACE|ACE Alliance RAM Patch|1.0": "9bfc2f444c9f4dc0f061509bb53e6445c2b5896b",
- "ACE|ACE Board|1.0": "cc5a5d66455b1ee966369dbc1fd8f5e94218cb32",
- "ACE|ACE Board|1.1": "9873a69a68bab2969fee27347489046a68425844",
- "ACE|ACE CF Adapter|1.0": "f448c8db5b7bb8b33677a3abcdc501733e71d9d5",
- "ACE|ACE CF Adapter|1.1": "75715c378ac4543eda5a04a6f87fa2197c13949c",
+ "ACE|ACE Board|1.0": "81e68227af817250d8f82a7624dd111c70d681eb",
+ "ACE|ACE Board|1.1": "338766ac912d199d50f627150fa3f0fc50193b8c",
+ "ACE|ACE CF Adapter|1.0": "a605d21b6479101af31b3deef7d41c97bfd64304",
+ "ACE|ACE CF Adapter|1.1": "b1a0bc58580574fd8e7d13b1c48b608b0c0ad947",
  "ACE|ACE RAM Patch|1.0": "7caa1d604c36f391124e527ee65e9518142e93a8",
  "ACE|ACE RAM Patch|1.1": "052f1d81d424d15ed4654b185f605f94619a0b76",
- "ACE|ACE SD Adapter Bottom|1.1": "c72e76d5d86e5208829d0e1226534fea5b6c675d",
- "ACE|ACE SD Adapter Top|1.1": "461a73acb0944b137b6d7368cd9450b592e51564",
+ "ACE|ACE SD Adapter Bottom|1.1": "44a01e54e497bf712e2eb9df735d03aa2e996c39",
+ "ACE|ACE SD Adapter Top|1.1": "28d06095d358d1a25580658e3d33369b5d544409",
  "_about": "What each revision's PCB looked like when its images were rendered. Tools/board-images/render.py writes it, and derived-check.py compares."
 }
