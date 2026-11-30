@@ -158,15 +158,15 @@
 <line x1="-26" y1="270" x2="-41.5" y2="270" stroke="#1f5fbf" stroke-width="0.15"/>
 <line x1="-40" y1="0" x2="-40" y2="270" stroke="#1f5fbf" stroke-width="0.22" marker-start="url(#a)" marker-end="url(#a)"/>
 <text x="-41.3" y="135" font-size="3.4" text-anchor="middle" fill="#1f5fbf" font-weight="normal" transform="rotate(-90 -41.3 135)">270</text>
-<line x1="190.5" y1="145.6" x2="178.652" y2="136.152" stroke="#16202c" stroke-width="0.2" marker-end="url(#k)"/>
-<line x1="190.5" y1="145.6" x2="215.5" y2="145.6" stroke="#16202c" stroke-width="0.2"/>
+<line x1="190.5" y1="145.6" x2="178.776" y2="135.966" stroke="#16202c" stroke-width="0.2" marker-end="url(#k)"/>
+<line x1="190.5" y1="145.6" x2="224.964" y2="145.6" stroke="#16202c" stroke-width="0.2"/>
 <text x="191.5" y="144.6" font-size="3.2" text-anchor="start" fill="#16202c" font-weight="bold">17 × Ø3.2 through</text>
-<line x1="315" y1="213.6" x2="302.792" y2="203.792" stroke="#16202c" stroke-width="0.2" marker-end="url(#k)"/>
-<line x1="315" y1="213.6" x2="340" y2="213.6" stroke="#16202c" stroke-width="0.2"/>
+<line x1="315" y1="213.6" x2="302.877" y2="203.664" stroke="#16202c" stroke-width="0.2" marker-end="url(#k)"/>
+<line x1="315" y1="213.6" x2="347.672" y2="213.6" stroke="#16202c" stroke-width="0.2"/>
 <text x="316" y="212.6" font-size="3.2" text-anchor="start" fill="#16202c" font-weight="bold">2 × Ø2.2 through</text>
-<line x1="362.536" y1="-7.5355" x2="353.536" y2="1.4645" stroke="#16202c" stroke-width="0.2" marker-end="url(#k)"/>
-<line x1="362.536" y1="-7.5355" x2="375.536" y2="-7.5355" stroke="#16202c" stroke-width="0.2"/>
-<text x="363.536" y="-8.5355" font-size="3.2" text-anchor="start" fill="#16202c" font-weight="bold">R5, 4 corners</text>
+<line x1="359.536" y1="274.536" x2="353.536" y2="268.536" stroke="#16202c" stroke-width="0.2" marker-end="url(#k)"/>
+<line x1="359.536" y1="274.536" x2="335.536" y2="274.536" stroke="#16202c" stroke-width="0.2"/>
+<text x="335.536" y="273.536" font-size="3.2" text-anchor="start" fill="#16202c" font-weight="bold">R5, 4 corners</text>
 <text x="177.5" y="282" font-size="3.2" text-anchor="middle" fill="#7b8794" font-weight="normal">Plan, seen from above as the computer is used: front edge at the bottom. Scale 1:1.</text>
 <rect x="0" y="296" width="355" height="3" fill="#eef1f4" stroke="#16202c" stroke-width="0.35"/>
 <line x1="356" y1="296" x2="364.5" y2="296" stroke="#1f5fbf" stroke-width="0.15"/>
@@ -283,7 +283,7 @@
 <text x="469" y="354.6" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">1:1 printed at full size</text>
 <line x1="443" y1="357" x2="561" y2="357" stroke="#16202c" stroke-width="0.2"/>
 <text x="445.5" y="362" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="469" y="362" font-size="3.3" text-anchor="start" fill="#b4561e" font-weight="normal">Draft, for the owner’s approval</text>
+<text x="469" y="362" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">Approved by the owner, 2026-11-29</text>
 <line x1="466.5" y1="320" x2="466.5" y2="364.4" stroke="#16202c" stroke-width="0.2"/>
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">ACE base plate: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.</text>
