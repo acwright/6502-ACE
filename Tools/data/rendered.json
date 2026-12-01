@@ -8,5 +8,5 @@
  "ACE|ACE RAM Patch|1.1": "052f1d81d424d15ed4654b185f605f94619a0b76",
  "ACE|ACE SD Adapter Bottom|1.1": "44a01e54e497bf712e2eb9df735d03aa2e996c39",
  "ACE|ACE SD Adapter Top|1.1": "28d06095d358d1a25580658e3d33369b5d544409",
- "_about": "What each revision's PCB looked like when its images were rendered. Tools/board-images/render.py writes it, and derived-check.py compares."
+ "_about": "What each revision's PCB looked like when its images were rendered. Tools/board-images/render.py writes it, and forge check compares."
 }
