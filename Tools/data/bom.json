@@ -1,0 +1,65 @@
+{
+ "_about": "Each board revision's parts-list data the KiCad files can't hold (bom/apply.py, bom/gen_bom.py): fit, a reference's catalogue part where the build notes fit something else; dnp, a reference's Value when it's not fitted; extra, rows not on the board (shunts come from jumpers.json); skip, references left out; note, a line under its table; strip, header pins cut from a strip a footprint doesn't count; notes, a line on one reference's row; issues, a known issue on one reference; board_issue, one on the whole revision; silk_says, what the parts list says the silk prints, where the silk alone doesn't tell.",
+ "ACE|ACE Alliance RAM Patch|1.0": {
+  "notes": {
+   "C1": "Leave it off for the first test of the RAM on the patch, then fit it. See the build notes."
+  }
+ },
+ "ACE|ACE Board|1.0": {
+  "fit": {
+   "R1": "10k|axial",
+   "R2": "10k|axial",
+   "R3": "10k|axial",
+   "R4": "10k|axial",
+   "R5": "10k|axial",
+   "R27": "10k|axial"
+  },
+  "extra": [
+   {
+    "part": "Panasonic EEA-GA1C100, 10 µF, on the underside across J19",
+    "digikey": "P14482-ND",
+    "mouser": "667-EEA-GA1C100",
+    "qty": 1,
+    "refs": "Added",
+    "other": ""
+   },
+   {
+    "part": "Vishay BAT85S-TR, for the video card /INT",
+    "digikey": "BAT85SCT-ND",
+    "mouser": "78-BAT85S",
+    "qty": 1,
+    "refs": "Added",
+    "other": ""
+   }
+  ],
+  "skip": [
+   "U12",
+   "U13"
+  ],
+  "note": "U12 and U13 are not listed: fit the ACE RAM Patch Rev 1.1 in their sockets. See the build notes.",
+  "issues": {
+   "J5": "`VDD` is the supply for a real SID at pin 28: 12 V for a 6581, 9 V for an 8580. The standard build does not provide it, and it has never been tested. Leave it unconnected with an ARMSID."
+  }
+ },
+ "ACE|ACE Board|1.1": {
+  "notes": {
+   "U18": "Or a DS1501YN+, which runs on Y2. See the build notes.",
+   "Y2": "Fit it with a DS1511Y too, which has no pins to meet it."
+  }
+ },
+ "ACE|ACE RAM Patch|1.0": {
+  "notes": {
+   "J1": "Pins, not a chip: the value names the ACE Board socket whose holes they are soldered into. They plug into no socket, so ordinary square header strip does as well: the tested patch was built with it. Try the pins in the holes first, as the build notes say."
+  },
+  "board_issue": "Boards were made, and testing showed the decode is wrong. Do not fit one: use Rev 1.1."
+ },
+ "ACE|ACE RAM Patch|1.1": {
+  "notes": {
+   "J1": "Pins, not a chip: the value names the ACE Board socket whose holes they are soldered into. They plug into no socket, so ordinary square header strip does as well: the tested patch was built with it. Try the pins in the holes first, as the build notes say.",
+   "J2": "Pins, not a chip: the value names the ACE Board socket whose holes they are soldered into. They plug into no socket, so ordinary square header strip does as well: the tested patch was built with it. Try the pins in the holes first, as the build notes say."
+  }
+ },
+ "ACE|ACE SD Adapter Bottom|1.1": {
+  "strip": 40
+ }
+}

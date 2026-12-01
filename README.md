@@ -399,7 +399,7 @@ The table lists every off-board header on each board's newest revision, read fro
 - **[ACE Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/ACE%20Build%20Guide.pdf)**: the ACE Board Rev 1.0, with the ACE RAM Patch Rev 1.1 and the ACE CF Adapter Rev 1.0. It has the work a Rev 1.0 needs beyond its bill of materials, step by step: the pull-up values, the ACIA, the supply capacitor, the `RESB` pull-up and firmware, the `/INT` diode's socket stack and fitting the ACE RAM Patch, followed by the boards, the jumpers, the programmed parts, the meter checks and the first power-on. An optional change 8 puts the SID on J1's clock, for 2 MHz, with one cut and one wire, and an optional change 9 turns the RCA jacks' wiring the right way round.
 - **[ACE Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/ACE%20Build%20Guide.pdf)**: the ACE Board Rev 1.1, with the ACE CF Adapter Rev 1.1 or the ACE SD Adapter Rev 1.1. Rev 1.1 needs no hand work, and the guide says so: it gives the parts that matter, the jumpers, the programmed parts, the meter check and the first power-on.
 
-`Tools/build-notes/make.py` builds both from the boards' PCB files and the guides' sources in `Tools/data/build-notes/`.
+`Tools/forge/forge build` builds both (with `Tools/build-notes/`) from the boards' PCB files and the guides' sources in `Tools/data/build-notes/`.
 
 **[Bench](Bench/README.md)**: the log of every bench session on the ACE, with the sessions' raw logs and tools, and what they found.
 

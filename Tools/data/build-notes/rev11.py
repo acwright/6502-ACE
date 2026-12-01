@@ -1,6 +1,6 @@
 """The ACE Rev 1.1 build guide: the ACE Board Rev 1.1, with the ACE CF Adapter Rev 1.1 or the ACE SD Adapter Rev 1.1.
 Rev 1.1 makes every Rev 1.0 change on the PCB, so the guide has no hand work: it gives the parts that matter, the
-jumpers, the programmed parts, the meter check and the first power-on. Tools/build-notes/make.py builds it into
+jumpers, the programmed parts, the meter check and the first power-on. Tools/build-notes/guides.py builds it into
 Docs/Build Guide/Rev 1.1/ACE Build Guide.pdf."""
 from guide import *  # noqa: F401,F403
 from _ace_common import boards_page

@@ -1,5 +1,5 @@
 """The ACE Rev 1.0 build guide: the ACE Board Rev 1.0, with the ACE RAM Patch Rev 1.1 and the ACE CF Adapter Rev 1.0.
-Tools/build-notes/make.py builds it into Docs/Build Guide/Rev 1.0/ACE Build Guide.pdf. The text follows BOM.md's build
+Tools/build-notes/guides.py builds it into Docs/Build Guide/Rev 1.0/ACE Build Guide.pdf. The text follows BOM.md's build
 notes; the figures are drawn from the two boards' PCB files (_ace_figs.py)."""
 from guide import *  # noqa: F401,F403
 from _ace_figs import *  # noqa: F401,F403

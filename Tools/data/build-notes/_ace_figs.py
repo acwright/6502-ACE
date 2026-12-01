@@ -1,5 +1,5 @@
 """The ACE's own figures for its Rev 1.0 build guide, in the ACE Board Rev 1.0's PCB coordinates. The drawing
-primitives are the shared ones in Tools/build-notes/figs.py; make.py exports the boards these figures show as 'ace'
+primitives are the shared ones in Tools/build-notes/figs.py; guides.py exports the boards these figures show as 'ace'
 (the ACE Board Rev 1.0) and 'patch' (the ACE RAM Patch Rev 1.1)."""
 from figs import *  # noqa: F401,F403
 # The patch's holes land on the ACE's at this offset between the two PCB files.
