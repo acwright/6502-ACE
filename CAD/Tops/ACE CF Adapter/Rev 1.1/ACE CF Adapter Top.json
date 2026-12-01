@@ -1,0 +1,31 @@
+{
+ "_about": "A top, as it is cut. spec: what a person decides and no rule gives, as forge derive reads it. approved: the date the owner approved its drawing. The rest is the top itself, which forge derive proposes from the board's PCB and 3D model by the rules and forge build makes the cut file, STL, mock-up and drawing from: size and outline (a rounded rectangle, or its points); each opening, what it is for, its box and corner radius, and how it is cut (a rounded rectangle, the polygons it was cut as, or none when it is a notch in the outline); each hole; the parts the top covers that it shouldn't (covers, none on an approved top). derived: the files the shape came from and the rules' notes on it, for agents. Millimetres, from the top's back-left corner, seen from above.",
+ "board": "ACE CF Adapter",
+ "rev": "1.1",
+ "part": "board top",
+ "spec": {},
+ "approved": "2026-11-29",
+ "sheet": 3,
+ "material": "clear acrylic",
+ "standoff": 10,
+ "rot": 90,
+ "size": [50.0, 75.0],
+ "outline": {"points": [[5.0, 75.0], [4.782, 74.998], [4.347, 74.96], [3.917, 74.884], [3.496, 74.771], [3.086, 74.622], [2.69, 74.437], [2.312, 74.219], [1.955, 73.969], [1.62, 73.688], [1.312, 73.38], [1.031, 73.045], [0.781, 72.688], [0.563, 72.31], [0.378, 71.914], [0.229, 71.504], [0.116, 71.083], [0.04, 70.653], [0.002, 70.218], [0.0, 70.0], [0.0, 5.0], [0.002, 4.782], [0.04, 4.347], [0.116, 3.917], [0.229, 3.496], [0.378, 3.086], [0.563, 2.69], [0.781, 2.312], [1.031, 1.955], [1.312, 1.62], [1.62, 1.312], [1.955, 1.031], [2.312, 0.781], [2.69, 0.563], [3.086, 0.378], [3.496, 0.229], [3.917, 0.116], [4.347, 0.04], [4.782, 0.002], [5.0, 0.0], [50.0, 0.0], [50.0, 75.0]]},
+ "openings": [],
+ "holes": [
+  {"at": [5.0, 70.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [45.0, 70.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [5.0, 5.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"},
+  {"at": [45.0, 5.0], "d": 3.2, "mount": true, "for": "the mounting holes, an M3 screw into each standoff"}
+ ],
+ "covers": [],
+ "derived": {
+  "from": [
+   "Hardware/ACE CF Adapter/Rev 1.1/ACE CF Adapter.kicad_pcb",
+   "CAD/Models/ACE CF Adapter/Rev 1.1/ACE CF Adapter.step",
+   "Tools/cad/standards.json"
+  ],
+  "placed_by": "CAD/Assembly.json",
+  "notes": []
+ }
+}

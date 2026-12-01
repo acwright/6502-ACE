@@ -1,11 +1,12 @@
 {
- "_about": "How the ACE is put together: which boards, at which revision, where each sits on the plate and which way round, which tops sit on them, and where the printed parts go. Tools/cad/ reads it, with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
+ "_about": "How the ACE is put together: which boards, at which revision, where each sits on the plate and which way round, and where the printed parts go. Tools/cad/ reads it, and each top's data file beside the top (CAD/Tops/, CAD/Enclosures/) is the top itself; plate_drawing.approved is the date the owner approved the plate's dimensioned drawing; with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
  "machine": "ACE",
  "drawing": {
   "title": "ACE base plate: mounting drawing",
   "subtitle": "Looking down on the plate, as the computer is used. All dimensions in mm.",
   "notes": ["ACE Board Rev 1.0 has the same holes as Rev 1.1."]
  },
+ "plate_drawing": {"approved": "2026-11-29"},
  "builds": [
   {
    "name": "ACE",
@@ -14,12 +15,6 @@
    "boards": [
     {"board": "ACE Board", "rev": "1.1", "at": [10, 10], "rot": 0, "hide_refs": true,
      "_orientation": "The ACE Board is drawn in KiCad as it is used, so it sits as drawn. Its outline has a cut-out where the storage adapter sits and a notch for the VGA Adapter.",
-     "top": {"generated": true, "also": ["1.0"],
-      "openings": [{"refs": ["U3"], "kind": "module", "why": "the pico9918's socket: a module a builder swaps, with room round it (owner)"},
-                   {"refs": ["U9"], "kind": "module", "why": "the SID's socket: a module a builder swaps, with room round it (owner)"},
-                   {"refs": ["U18"], "kind": "module", "outline": [18.64, 37.02], "why": "the RTC's socket: the RTC Adapter's board, the larger of it and the DS1511Y (owner)"}],
-      "keep": [{"name": "the keyboard's strip", "at": [297.76, 140], "size": [7.8, 62.28], "why": "between the main keys and the right-hand column, as Fusion's top has it: it fills the gap between the keycaps (owner)"},
-               {"name": "the keyboard's tab", "at": [306.01, 202.74], "size": [24, 18.6], "why": "under the right-hand column, where no key is, as Fusion's top has it: it fills the gap between the keycaps (owner)"}]},
      "label": [150, 78],
      "features": [{"label": "Keyboard", "fpid_has": "SW_Cherry_MX"}]},
     {"board": "ACE SD Adapter Bottom", "rev": "1.1", "at": [295, 30], "rot": 90, "hide_refs": true, "nested": true,
@@ -36,7 +31,6 @@
  ],
  "alternatives": [
   {"board": "ACE CF Adapter", "rev": "1.1", "in_place_of": "ACE SD Adapter Bottom", "hide_refs": true,
-   "top": {"generated": true, "also": ["1.0"]},
    "note": "The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12 pan head through the back of the plate, a female-female standoff, the adapter, and an M3 × 6 pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack."}
  ],
  "positions": {
