@@ -68313,7 +68313,7 @@
 		)
 		(property "Value" "10uF"
 			(at 0.75 3.25 90)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(uuid "ab7c16d8-235e-4d0e-9cf7-f8342bed214b")
 			(effects
 				(font
