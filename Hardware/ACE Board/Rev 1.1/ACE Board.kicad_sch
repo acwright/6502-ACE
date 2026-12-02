@@ -17280,6 +17280,195 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Jumper:SolderJumper_2_Bridged"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Bridged"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Bridged*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_0_1"
+				(rectangle
+					(start -0.508 0.508)
+					(end 0.508 -0.508)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.254 1.016) (xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016) (xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Bridged_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Jumper:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
@@ -20532,6 +20721,12 @@
 		(uuid "51e551c5-25cc-4ecf-8e81-5ba1f7cb4cb5")
 	)
 	(junction
+		(at 219.71 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "528e88df-7a37-479c-ba8d-8db5c9f4830d")
+	)
+	(junction
 		(at 713.74 166.37)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -20940,6 +21135,12 @@
 		(uuid "9345774b-0391-4535-b581-39aac51b4fb2")
 	)
 	(junction
+		(at 252.73 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "93668696-bede-589e-be7d-2220ade5ec3a")
+	)
+	(junction
 		(at 107.95 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -21172,6 +21373,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b8303bd8-d1b8-4cb4-a5f2-8efc2ff8ac62")
+	)
+	(junction
+		(at 212.09 172.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b98d2950-6b3b-4baf-9f7b-780f31063807")
 	)
 	(junction
 		(at 713.74 149.86)
@@ -21444,6 +21651,12 @@
 		(uuid "ec90d99b-7f33-4da5-b417-9ec394aa06ff")
 	)
 	(junction
+		(at 212.09 185.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ed094dd2-68f6-4b4f-9f3b-dfc4bc01d5ca")
+	)
+	(junction
 		(at 25.4 267.97)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -21538,6 +21751,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fe0ca0b4-d656-478c-b90f-1edf09d64980")
+	)
+	(junction
+		(at 240.03 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fe1d9e3e-10eb-5aec-9b9a-dd6bfef875d3")
 	)
 	(no_connect
 		(at 189.23 185.42)
@@ -24003,6 +24222,16 @@
 	)
 	(wire
 		(pts
+			(xy 212.09 185.42) (xy 224.79 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cf5cc83-58f7-4a32-b040-aef5dbba9b2b")
+	)
+	(wire
+		(pts
 			(xy 713.74 96.52) (xy 713.74 100.33)
 		)
 		(stroke
@@ -24110,6 +24339,16 @@
 			(type default)
 		)
 		(uuid "2f44c8e7-cb6f-4bf2-8373-fce6f46b8e99")
+	)
+	(wire
+		(pts
+			(xy 240.03 96.52) (xy 241.3 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f6c8bff-8311-5526-afa0-52d8ad661975")
 	)
 	(wire
 		(pts
@@ -25453,7 +25692,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 90.17) (xy 231.14 90.17)
+			(xy 228.6 90.17) (xy 240.03 90.17)
 		)
 		(stroke
 			(width 0)
@@ -25850,6 +26089,16 @@
 			(type default)
 		)
 		(uuid "48413a80-0358-4dd7-9ab4-68f2728f9a09")
+	)
+	(wire
+		(pts
+			(xy 219.71 190.5) (xy 219.71 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48885e8a-22c0-464e-a9f3-e7cb232a6ed2")
 	)
 	(wire
 		(pts
@@ -26363,6 +26612,16 @@
 	)
 	(wire
 		(pts
+			(xy 219.71 190.5) (xy 224.79 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "516a7c3f-5e4f-4f93-b254-37307ead4222")
+	)
+	(wire
+		(pts
 			(xy 706.12 63.5) (xy 708.66 63.5)
 		)
 		(stroke
@@ -26703,6 +26962,16 @@
 	)
 	(wire
 		(pts
+			(xy 212.09 185.42) (xy 212.09 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "587f3fc3-c4f7-47ce-91bb-1d0181f8a3ee")
+	)
+	(wire
+		(pts
 			(xy 187.96 115.57) (xy 187.96 118.11)
 		)
 		(stroke
@@ -26850,6 +27119,16 @@
 			(type default)
 		)
 		(uuid "5bc27425-ea03-4707-8f52-2af62b6e844f")
+	)
+	(wire
+		(pts
+			(xy 240.03 90.17) (xy 240.03 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5beef4b9-ed19-5bf5-bb51-a9769fa0eb03")
 	)
 	(wire
 		(pts
@@ -27260,6 +27539,16 @@
 			(type default)
 		)
 		(uuid "635a6ca2-af63-42f8-acbf-9dc46e601290")
+	)
+	(wire
+		(pts
+			(xy 251.46 96.52) (xy 252.73 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6414a204-0d90-5bfc-a967-936d0a1befc1")
 	)
 	(wire
 		(pts
@@ -28663,6 +28952,16 @@
 	)
 	(wire
 		(pts
+			(xy 212.09 172.72) (xy 219.71 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "820596df-2556-410c-bf2b-3593517b17a8")
+	)
+	(wire
+		(pts
 			(xy 74.93 167.64) (xy 74.93 143.51)
 		)
 		(stroke
@@ -28910,6 +29209,16 @@
 			(type default)
 		)
 		(uuid "88659091-8154-46d4-be21-50026d49a23d")
+	)
+	(wire
+		(pts
+			(xy 212.09 172.72) (xy 212.09 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "887fcc9d-45df-4322-9b30-7db33d1ac3e5")
 	)
 	(wire
 		(pts
@@ -29430,6 +29739,16 @@
 			(type default)
 		)
 		(uuid "91e2340d-52f0-4aa7-a13f-283b1c099f00")
+	)
+	(wire
+		(pts
+			(xy 252.73 96.52) (xy 252.73 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92006cbf-83de-581c-9b05-312fa731cdff")
 	)
 	(wire
 		(pts
@@ -30800,6 +31119,16 @@
 			(type default)
 		)
 		(uuid "ad4ff35f-cf76-4547-bd62-771d67178ec8")
+	)
+	(wire
+		(pts
+			(xy 219.71 175.26) (xy 219.71 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "adb2fabf-490f-4ad7-8599-2ec27cf84436")
 	)
 	(wire
 		(pts
@@ -32183,6 +32512,16 @@
 	)
 	(wire
 		(pts
+			(xy 240.03 90.17) (xy 242.57 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c646719b-f151-5050-9089-509c95497b4f")
+	)
+	(wire
+		(pts
 			(xy 132.08 384.81) (xy 132.08 387.35)
 		)
 		(stroke
@@ -32443,6 +32782,16 @@
 	)
 	(wire
 		(pts
+			(xy 252.73 90.17) (xy 256.54 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca89173e-9d63-5d88-ad2a-9a814900e514")
+	)
+	(wire
+		(pts
 			(xy 78.74 349.25) (xy 81.28 349.25)
 		)
 		(stroke
@@ -32520,6 +32869,16 @@
 			(type default)
 		)
 		(uuid "cc1f48a6-7ddd-483d-bfb2-345d614fbc0c")
+	)
+	(wire
+		(pts
+			(xy 212.09 175.26) (xy 212.09 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc2752de-2a7b-4cdc-be54-9fcaee5127c0")
 	)
 	(wire
 		(pts
@@ -35160,6 +35519,16 @@
 			(type default)
 		)
 		(uuid "fd5ab3b2-acfc-4249-a064-e9c013eb9e9e")
+	)
+	(wire
+		(pts
+			(xy 252.73 90.17) (xy 250.19 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdca11e8-84de-5f79-97c4-c18e7993c3a1")
 	)
 	(wire
 		(pts
@@ -40669,7 +41038,7 @@
 	)
 	(global_label "IRQB"
 		(shape output)
-		(at 231.14 90.17 0)
+		(at 256.54 90.17 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -40679,7 +41048,7 @@
 		)
 		(uuid "69aac030-763b-4a25-8c60-3c48e6ba712d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.6005 90.17 0)
+			(at 264.001 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -47841,6 +48210,28 @@
 			)
 		)
 	)
+	(global_label "VCC"
+		(shape passive)
+		(at 212.09 170.18 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ee503085-fdcc-44c1-b015-cf1d1dc2e46c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 212.09 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "D7"
 		(shape input)
 		(at 236.22 350.52 180)
@@ -51020,7 +51411,7 @@
 			)
 		)
 		(property "Value" "HM62256LP-70"
-			(at 52.07 142.748 0)
+			(at 54.356 142.748 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -65901,6 +66292,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Jumper:SolderJumper_2_Bridged")
+		(at 246.38 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "817e6af3-f123-5857-a1f0-3ed6a227414c")
+		(property "Reference" "JP3"
+			(at 246.38 99.568 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Bridged"
+			(at 246.38 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+			(at 246.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
+			(at 246.38 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9a575356-31f6-5c07-b41f-168e14c840fa")
+		)
+		(pin "1"
+			(uuid "e355b4cf-cb2c-5473-8e97-38544546eba9")
+		)
+		(instances
+			(project "ACE Board"
+				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 603.25 276.86 90)
 		(unit 1)
@@ -70019,7 +70490,7 @@
 			)
 		)
 		(property "Value" "W65C22N"
-			(at 206.502 35.814 0)
+			(at 208.788 35.814 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -74917,6 +75388,275 @@
 			(project "ACE Board"
 				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
 					(reference "SW34")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 212.09 179.07 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c2d23804-971f-4e94-913b-fe0f18cb78ca")
+		(property "Reference" "R39"
+			(at 215.9 177.6222 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 215.9 179.9336 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
+			(at 213.868 179.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 212.09 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1/8 W Resistor"
+			(at 212.09 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" "13-MFR-12FTF52-10KCT-ND"
+			(at 212.09 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "603-MFR-12FTF52-10K"
+			(at 212.09 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Jameco" ""
+			(at 212.09 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 212.09 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Other" ""
+			(at 212.09 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f5d6bff7-65a2-4ec9-a749-a98d52055f6a")
+		)
+		(pin "2"
+			(uuid "574ad490-839c-4e5d-a593-96328cd010b4")
+		)
+		(instances
+			(project "ACE Board"
+				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
+					(reference "R39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 246.38 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c43d6680-7e05-50af-996b-548886e18137")
+		(property "Reference" "D6"
+			(at 246.126 86.868 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT85"
+			(at 246.062 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" "BAT85SCT-ND"
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "78-BAT85S"
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Jameco" ""
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Other" ""
+			(at 246.38 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c4e816d2-4275-5071-b392-5cbad16fa856")
+		)
+		(pin "1"
+			(uuid "e0b6ec5e-ec0a-5f2e-9489-174ee4b89a18")
+		)
+		(instances
+			(project "ACE Board"
+				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -83280,6 +84020,140 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 219.71 179.07 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fb28f4e8-92e9-40a6-a1de-f39e818e3ca4")
+		(property "Reference" "R40"
+			(at 223.52 177.6222 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 223.52 179.9336 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
+			(at 221.488 179.07 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 219.71 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1/8 W Resistor"
+			(at 219.71 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" "13-MFR-12FTF52-10KCT-ND"
+			(at 219.71 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "603-MFR-12FTF52-10K"
+			(at 219.71 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Jameco" ""
+			(at 219.71 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 219.71 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Other" ""
+			(at 219.71 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bd545403-dcdc-48f3-9845-6017c4f02b64")
+		)
+		(pin "2"
+			(uuid "891a881f-5d23-4342-bf2d-18f8757a5a33")
+		)
+		(instances
+			(project "ACE Board"
+				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
+					(reference "R40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 699.77 256.54 0)
 		(unit 1)
@@ -83680,394 +84554,6 @@
 				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
 					(reference "J15")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(junction
-		(at 212.09 185.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ed094dd2-68f6-4b4f-9f3b-dfc4bc01d5ca")
-	)
-	(wire
-		(pts
-			(xy 212.09 185.42) (xy 224.79 185.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2cf5cc83-58f7-4a32-b040-aef5dbba9b2b")
-	)
-	(wire
-		(pts
-			(xy 212.09 185.42) (xy 212.09 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "587f3fc3-c4f7-47ce-91bb-1d0181f8a3ee")
-	)
-	(junction
-		(at 219.71 190.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "528e88df-7a37-479c-ba8d-8db5c9f4830d")
-	)
-	(wire
-		(pts
-			(xy 219.71 190.5) (xy 224.79 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "516a7c3f-5e4f-4f93-b254-37307ead4222")
-	)
-	(wire
-		(pts
-			(xy 219.71 190.5) (xy 219.71 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48885e8a-22c0-464e-a9f3-e7cb232a6ed2")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 212.09 179.07 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c2d23804-971f-4e94-913b-fe0f18cb78ca")
-		(property "Reference" "R39"
-			(at 215.9 177.6222 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 215.9 179.9336 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
-			(at 213.868 179.07 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 212.09 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1/8 W Resistor"
-			(at 212.09 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Digikey" "13-MFR-12FTF52-10KCT-ND"
-			(at 212.09 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser" "603-MFR-12FTF52-10K"
-			(at 212.09 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Jameco" ""
-			(at 212.09 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 212.09 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Other" ""
-			(at 212.09 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f5d6bff7-65a2-4ec9-a749-a98d52055f6a")
-		)
-		(pin "2"
-			(uuid "574ad490-839c-4e5d-a593-96328cd010b4")
-		)
-		(instances
-			(project "ACE Board"
-				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
-					(reference "R39")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 219.71 179.07 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fb28f4e8-92e9-40a6-a1de-f39e818e3ca4")
-		(property "Reference" "R40"
-			(at 223.52 177.6222 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 223.52 179.9336 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal"
-			(at 221.488 179.07 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 219.71 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "1/8 W Resistor"
-			(at 219.71 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Digikey" "13-MFR-12FTF52-10KCT-ND"
-			(at 219.71 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser" "603-MFR-12FTF52-10K"
-			(at 219.71 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Jameco" ""
-			(at 219.71 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 219.71 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Other" ""
-			(at 219.71 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bd545403-dcdc-48f3-9845-6017c4f02b64")
-		)
-		(pin "2"
-			(uuid "891a881f-5d23-4342-bf2d-18f8757a5a33")
-		)
-		(instances
-			(project "ACE Board"
-				(path "/34a60d42-c14a-479d-bef3-5ff0ee57bad5"
-					(reference "R40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 212.09 175.26) (xy 212.09 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc2752de-2a7b-4cdc-be54-9fcaee5127c0")
-	)
-	(wire
-		(pts
-			(xy 219.71 175.26) (xy 219.71 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "adb2fabf-490f-4ad7-8599-2ec27cf84436")
-	)
-	(wire
-		(pts
-			(xy 212.09 172.72) (xy 219.71 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "820596df-2556-410c-bf2b-3593517b17a8")
-	)
-	(wire
-		(pts
-			(xy 212.09 172.72) (xy 212.09 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "887fcc9d-45df-4322-9b30-7db33d1ac3e5")
-	)
-	(junction
-		(at 212.09 172.72)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b98d2950-6b3b-4baf-9f7b-780f31063807")
-	)
-	(global_label "VCC"
-		(shape passive)
-		(at 212.09 170.18 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ee503085-fdcc-44c1-b015-cf1d1dc2e46c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 212.09 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
 				)
 			)
 		)

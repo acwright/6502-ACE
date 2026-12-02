@@ -76,5 +76,20 @@
   "do": "Leave them open for the R6551AP, the part the board is tested with. Close both for a Rockwell R65C51P1 or R65C51P2, whose oscillator won't start on the bare crystal (an R65C51P2 ran clean this way on a Serial Card on 2026-11-11). A WDC W65C51 needs them closed too, but it's at the builder's risk: the stock BIOS doesn't work with it.",
   "need": null,
   "shunts": 0
+ },
+ {
+  "repo": "ACE",
+  "board": "ACE Board",
+  "revs": [
+   "1.1"
+  ],
+  "refs": [
+   "JP3"
+  ],
+  "what": "Across D6, the diode in the W65C22N's interrupt line.",
+  "shipped": "Bridged.",
+  "do": "Leave it. The W65C22N's interrupt output is open-drain: it only pulls the line low, so the board works as shipped and D6 isn't needed. To fit a part that drives its interrupt high as well as low, such as a W65C22S, cut JP3 so the interrupt goes through D6.",
+  "need": null,
+  "shunts": 0
  }
 ]

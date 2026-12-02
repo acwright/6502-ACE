@@ -13,6 +13,14 @@ NEEDS = {
 }
 
 
+BIOS = 'BIOS 2.2.0 or later'
+
+
+def rtc(rev):
+    """What U18 takes: on the boards page in the Rev 1.0 guide, with the parts that matter in the Rev 1.1 guide."""
+    return f'''<p><b>The RTC</b>, U18, takes a DS1511Y+, the part every ACE has been tested with, or the RTC Adapter from 6502-COB, a DS1501 and its crystal on a plug{", or, on Rev 1.1 only, a DS1501YN+, which runs on the board's crystal Y2" if rev == "1.1" else ""}. Both alternatives are untested. With either, keep the CR2032 in BT1, its only backup, and use {BIOS}, which clears the DS1501's Crystal Select bit at every boot.</p>'''
+
+
 def boards_page(G):
     rev = G['rev']
     lab = labels(G['boards'])
@@ -21,7 +29,7 @@ def boards_page(G):
         status, label = lab.get((repo, board, r), ('', ''))
         status = re.sub(r'^Made\. Yes, ', 'Made, tested ', status)
         rows.append([f'<b>{board}</b>', r, f'<b>{label}</b>. {status}', NEEDS[(board, r)]])
-    bios = 'BIOS 2.2.0 or later'
+    bios = BIOS
     other = ('The ACE SD Adapter, the CF Adapter\'s SD-card replacement, has only a Rev 1.1, and is in the ACE Rev 1.1 '
              'guide. Its two boards take the CF Adapter\'s place on the STORAGE header, on either ACE Board.' if rev == '1.0' else
              'An ACE Board Rev 1.0 is in the ACE Rev 1.0 guide: it needs hand work this guide doesn\'t cover. The ACE CF '
@@ -30,7 +38,7 @@ def boards_page(G):
 {h2(None, "The boards in this build")}
 {table(["Board", "Rev", "Label", "What it needs"], rows, ["92pt", "26pt", "150pt", None])}
 <p style="margin-top:4pt">{other} The label says how far each board is proven: <b>Tested</b> on a built board, a <b>Proven design</b> copied from tested circuits, or <b>Untested</b>.</p>
-<p><b>The RTC</b>, U18, takes a DS1511Y+, the part every ACE has been tested with, or the RTC Adapter from 6502-COB, a DS1501 and its crystal on a plug{", or, on Rev 1.1 only, a DS1501YN+, which runs on the board's crystal Y2" if rev == "1.1" else ""}. Both alternatives are untested. With either, keep the CR2032 in BT1, its only backup, and use {bios}, which clears the DS1501's Crystal Select bit at every boot.</p>
+{rtc(rev) if rev == "1.0" else ""}
 {h2(None, "Jumpers and switches to set before the first power-on")}
 {jumper_table([(repo, b, r) for repo, b, r in G['boards']])}
 <p style="margin-top:4pt"><b>SW69, IO ENABLE:</b> all eight switches on. Each switch is one I/O window, IO1 to IO8; switching one off hides that card from the BIOS.</p>

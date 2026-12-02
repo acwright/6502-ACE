@@ -411,6 +411,16 @@ function checkSharedLines(board) {
     const ok = [...board.comps.keys()].some(ref => /^D\d+$/.test(ref) && board.net(ref, 1) === intb && board.net(ref, 2) === irqb)
     if (!ok) errs.push(`${board.parts.vdp}.16 (/INT) does not reach IRQB through a diode, cathode toward ${board.parts.vdp}`)
   }
+  // The VIA reaches IRQB through a diode with a solder jumper across it, shipped bridged for the W65C22N, so a W65C22S,
+  // which drives its interrupt high as well as low, can be fitted with the jumper cut. Only Rev 1.1 is checked: Rev 1.0's
+  // VIA is wired straight to the line.
+  const via = board.pin('via', 21)
+  const across = (re, a, b) => [...board.comps.keys()].some(ref => re.test(ref) && board.net(ref, 1) === a && board.net(ref, 2) === b)
+  if (via === irqb) errs.push(`the VIA's interrupt (${board.parts.via}.21) is wired straight to IRQB, with no diode for a W65C22S`)
+  else {
+    if (!across(/^D\d+$/, via, irqb)) errs.push(`${board.parts.via}.21 does not reach IRQB through a diode, cathode toward ${board.parts.via}`)
+    if (!across(/^JP\d+$/, via, irqb) && !across(/^JP\d+$/, irqb, via)) errs.push(`${board.parts.via}.21's diode has no solder jumper across it`)
+  }
   const pull = [...board.comps.keys()].some(ref => /^R\d+$/.test(ref) &&
     ((board.net(ref, 1) === resb && board.net(ref, 2) === vcc) || (board.net(ref, 2) === resb && board.net(ref, 1) === vcc)))
   if (!pull) errs.push('RESB has no pull-up resistor to VCC')
