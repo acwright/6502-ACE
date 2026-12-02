@@ -223,8 +223,8 @@
 <text x="423" y="132.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The VGA Adapter fits the notch in the board's back edge and fastens to the board at V1 and V2, not to the</text>
 <text x="423" y="136.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">plate. The Reset Button sits in its hole in the top and takes no hardware.</text>
 <text x="423" y="142.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12</text>
-<text x="423" y="146.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">pan head through the back of the plate, a female-female standoff, the adapter, and an M3 × 6 pan head. Its</text>
-<text x="423" y="150.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack.</text>
+<text x="423" y="146.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">pan head through the back of the plate, a female-female nylon standoff, the adapter, and an M3 × 6 pan head.</text>
+<text x="423" y="150.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack.</text>
 <text x="423" y="155.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">ACE Board Rev 1.0 has the same holes as Rev 1.1.</text>
 <text x="423" y="161.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from Plate.svg.</text>
 <text x="423" y="167.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>
@@ -232,11 +232,11 @@
 <text x="423" y="183.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
 <text x="515" y="183.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Used by</text>
 <line x1="423" y1="185.3" x2="619" y2="185.3" stroke="#16202c" stroke-width="0.25"/>
-<text x="423" y="189.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 standoff, female-male</text>
+<text x="423" y="189.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-male</text>
 <text x="515" y="189.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">13</text>
-<text x="423" y="194.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 standoff, female-female</text>
+<text x="423" y="194.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-female</text>
 <text x="515" y="194.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">9</text>
-<text x="423" y="200" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 11 standoff, female-female</text>
+<text x="423" y="200" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 11 nylon standoff, female-female</text>
 <text x="515" y="200" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
 <text x="423" y="205.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 12 pan head</text>
 <text x="515" y="205.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">13</text>
@@ -250,10 +250,10 @@
 <text x="515" y="225.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
 <text x="423" y="236.3" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">How a hole goes together</text>
 <text x="423" y="242.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">A normal hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male</text>
-<text x="423" y="246.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">standoff, the board, a female-female standoff, the top, and an M3 × 6 pan head.</text>
+<text x="423" y="246.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 pan head.</text>
 <text x="423" y="252.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">An ACE SD Adapter hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a</text>
-<text x="423" y="256.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-male standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 standoff, the ACE SD Adapter</text>
-<text x="423" y="260.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Top, and an M3 × 6 pan head. The adapter takes no top panel.</text>
+<text x="423" y="256.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-male nylon standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 nylon standoff, the ACE</text>
+<text x="423" y="260.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">SD Adapter Top, and an M3 × 6 pan head. The adapter takes no top panel.</text>
 <text x="423" y="265.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">V1 and V2 on the ACE: an M3 × 6 pan head down through the board into a nut in the VGA Adapter. Nothing</text>
 <text x="423" y="269.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">goes to the plate, and the top has no hole there.</text>
 <text x="423" y="275.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners: an M3 × 16 countersunk screw from the top, through the plate, into a nut in the part below.</text>
