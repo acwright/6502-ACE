@@ -58,8 +58,9 @@ const CONFIGS = [
     jumpers: { J1: [1, 2] },
     // The ACIA's and the SID's values name the parts tested on the family's machines
     // (2026-10-26 and 2026-11-05). The RTC's names both chips its socket takes (2026-11-20).
-    // The RAM's names the Hitachi the parts list orders (2026-11-28).
-    values: { acia: 'R6551AP', sid: 'ARMSID', rtc: 'DS1511Y / DS1501', ram: 'HM62256LP-70' },
+    // The RAM's names the Hitachi the parts list orders (2026-11-28). The CPU's and the VIA's name
+    // the WDC parts (2026-12-02).
+    values: { cpu: 'W65C02S', via: 'W65C22N', acia: 'R6551AP', sid: 'ARMSID', rtc: 'DS1511Y / DS1501', ram: 'HM62256LP-70' },
     rules: ['decode', 'clock', 'shared-lines']
   },
   {
@@ -67,7 +68,7 @@ const CONFIGS = [
     // stayed on the 1 MHz tap and missed every other access.
     name: 'ACE Board Rev 1.1, J1 on 2 MHz',
     board: 'ACE Board/Rev 1.1/ACE Board.kicad_sch',
-    values: { acia: 'R6551AP', sid: 'ARMSID', rtc: 'DS1511Y / DS1501', ram: 'HM62256LP-70' },
+    values: { cpu: 'W65C02S', via: 'W65C22N', acia: 'R6551AP', sid: 'ARMSID', rtc: 'DS1511Y / DS1501', ram: 'HM62256LP-70' },
     jumpers: { J1: [2, 3] },
     rules: ['clock-2mhz']
   },

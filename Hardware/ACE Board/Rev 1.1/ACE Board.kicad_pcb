@@ -49974,7 +49974,7 @@
 				)
 			)
 		)
-		(property "Value" "65C02"
+		(property "Value" "W65C02S"
 			(at 7.62 50.59 0)
 			(layer "F.SilkS")
 			(uuid "04eeaa9f-e01c-4622-8440-9689a139a136")
@@ -57235,7 +57235,7 @@
 				)
 			)
 		)
-		(property "Value" "65C22"
+		(property "Value" "W65C22N"
 			(at 7.62 50.59 0)
 			(layer "F.SilkS")
 			(uuid "a929c7ec-87ea-4946-b0d8-4e19741c7976")
