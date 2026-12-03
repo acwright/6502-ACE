@@ -463,8 +463,8 @@
 <text x="348.00" y="175.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The section lines A and B are red; the numbers on the views are the rows above.</text>
 <text x="348.00" y="180.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Fits the ACE Board 1.0 and 1.1 and the VCS Board 1.0. The board's back edge is at y 19, and the adapter's socket edge</text>
 <text x="348.00" y="184.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">at y 24.5, 5.5 past it: the HDMI adapter is deeper than the notch.</text>
-<text x="348.00" y="189.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">It bolts to the board with the VGA Adapter's screws and nuts; two M3 × 6 nylon pan heads and two nylon nuts hold the</text>
-<text x="348.00" y="193.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">adapter.</text>
+<text x="348.00" y="189.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">It bolts to the board with the VGA Adapter's screws and nuts: two M3 × 8 nylon countersunk screws from its top,</text>
+<text x="348.00" y="193.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">through the board, into nylon nuts in its bosses. Two M3 × 6 nylon pan heads and two nylon nuts hold the adapter.</text>
 <text x="348.00" y="203.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
 <text x="366.00" y="203.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">HDMI SCART Adapter</text>
 <text x="348.00" y="208.80" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Data</text>

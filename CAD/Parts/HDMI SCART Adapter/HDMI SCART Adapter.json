@@ -5,7 +5,7 @@
  "what": "Holds the pico9918's HDMI or SCART adapter in the notch in the board's back edge, in the VGA Adapter's place, and bolts to the board.",
  "approved": "2026-12-03",
  "frame": "from its front-left corner, as the VGA Adapter is; z 0 is its underside, and the board is between z 4.05 and 5.65",
- "notes": ["Fits the ACE Board 1.0 and 1.1 and the VCS Board 1.0. The board's back edge is at y 19, and the adapter's socket edge at y 24.5, 5.5 past it: the HDMI adapter is deeper than the notch.", "It bolts to the board with the VGA Adapter's screws and nuts; two M3 × 6 nylon pan heads and two nylon nuts hold the adapter."],
+ "notes": ["Fits the ACE Board 1.0 and 1.1 and the VCS Board 1.0. The board's back edge is at y 19, and the adapter's socket edge at y 24.5, 5.5 past it: the HDMI adapter is deeper than the notch.", "It bolts to the board with the VGA Adapter's screws and nuts: two M3 × 8 nylon countersunk screws from its top, through the board, into nylon nuts in its bosses. Two M3 × 6 nylon pan heads and two nylon nuts hold the adapter."],
  "sections": {"y": 21.17, "x": 14.895},
  "steps": [
   {"do": "add", "what": "a boss for each nut to the board", "z": [0, 2.25], "plan": {"circle": [0, 0], "d": 8.5}, "at": [[4.25, 7], [50.25, 7]]},

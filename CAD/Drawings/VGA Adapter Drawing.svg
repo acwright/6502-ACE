@@ -308,14 +308,16 @@
 <text x="348.00" y="127.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">3D-printed, one piece, 54.5 × 20 × 7.76 overall.</text>
 <text x="348.00" y="131.80" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Measured from its front-left corner; z 0 is the underside of its bosses. x to the right, y towards the back, z up.</text>
 <text x="348.00" y="136.20" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The section lines A and B are red; the numbers on the views are the rows above.</text>
-<text x="348.00" y="146.60" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
-<text x="366.00" y="146.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">VGA Adapter</text>
-<text x="348.00" y="151.60" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Data</text>
-<text x="366.00" y="151.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">the part's own .json, which its STL is made from</text>
-<text x="348.00" y="156.60" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Scale</text>
-<text x="366.00" y="156.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">views 2:1, sections 2:1</text>
-<text x="348.00" y="161.60" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
-<text x="366.00" y="161.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">Approved by the owner, 2026-12-02</text>
+<text x="348.00" y="140.60" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Two M3 × 8 nylon countersunk screws go down from its top, through the board, into nylon nuts in its bosses. An M3 × 6</text>
+<text x="348.00" y="145.00" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">reaches only 0.5 mm into a nut.</text>
+<text x="348.00" y="155.40" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
+<text x="366.00" y="155.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">VGA Adapter</text>
+<text x="348.00" y="160.40" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Data</text>
+<text x="366.00" y="160.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">the part's own .json, which its STL is made from</text>
+<text x="348.00" y="165.40" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Scale</text>
+<text x="366.00" y="165.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">views 2:1, sections 2:1</text>
+<text x="348.00" y="170.40" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">Status</text>
+<text x="366.00" y="170.40" font-size="3" text-anchor="start" fill="#16202c" font-weight="bold">Approved by the owner, 2026-12-02</text>
 <text x="12.00" y="15.00" font-size="7" text-anchor="start" fill="#16202c" font-weight="bold">VGA Adapter: dimensioned drawing</text>
 <text x="12.00" y="22.50" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Holds the pico9918's VGA adapter in the notch in the board's back edge, and bolts to the board. All dimensions in mm.</text>
 <line x1="12.00" y1="186.52" x2="580.00" y2="186.52" stroke="#16202c" stroke-width="0.2"/>

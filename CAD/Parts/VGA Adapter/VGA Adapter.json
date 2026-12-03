@@ -5,6 +5,7 @@
  "what": "Holds the pico9918's VGA adapter in the notch in the board's back edge, and bolts to the board.",
  "approved": "2026-12-02",
  "frame": "from its front-left corner; z 0 is the underside of its bosses",
+ "notes": ["Two M3 × 8 nylon countersunk screws go down from its top, through the board, into nylon nuts in its bosses. An M3 × 6 reaches only 0.5 mm into a nut."],
  "sections": {"y": 7, "x": 14.75},
  "steps": [
   {"do": "add", "what": "a boss for each nut", "z": [0, 2.25], "plan": {"circle": [0, 0], "d": 8.5}, "at": [[4.25, 7], [50.25, 7]]},
