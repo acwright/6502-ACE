@@ -3,7 +3,7 @@
  "kind": "printed part",
  "name": "VGA Adapter",
  "what": "Holds the pico9918's VGA adapter in the notch in the board's back edge, and bolts to the board.",
- "approved": "",
+ "approved": "2026-12-02",
  "frame": "from its front-left corner; z 0 is the underside of its bosses",
  "sections": {"y": 7, "x": 14.75},
  "steps": [
@@ -13,8 +13,8 @@
   {"do": "add", "what": "a rib up the other side", "z": [4.05, 5.76], "plan": {"poly": [[43, 1.5], [46, 1.5], [46, 19], [45, 20], [43, 20]], "round": [[46, 1.5, 2.5]]}},
   {"do": "add", "what": "the upper plate, open over the adapter", "z": [5.76, 7.76], "plan": {"union": [{"poly": [[7, 0], [47.5, 0], [47.5, 17.5], [45, 20], [9.5, 20], [7, 17.5]], "round": [[7, 0, 4], [47.5, 0, 4]]}, {"rect": [4.25, 2.75, 11, 11.25]}, {"rect": [43.5, 2.75, 50.25, 11.25]}, {"circle": [4.25, 7], "d": 8.5}, {"circle": [50.25, 7], "d": 8.5}], "less": [{"rect": [11.5, 1.5, 43, 20], "r": [3, 3, 0, 0]}, {"rect": [23, 0, 31.5, 1.5]}], "round": [[7.2, 2.75, 1], [47.3, 2.75, 1], [7, 11.25, 1], [47.5, 11.25, 1], [23, 0, 0.5], [23, 1.5, 0.5], [31.5, 0, 0.5], [31.5, 1.5, 0.5]]}},
   {"do": "cut", "what": "each M3 nut's place", "z": [0, 2.25], "plan": {"hex": [0, 0], "flats": 5.5, "point": 0}, "at": [[4.25, 7], [50.25, 7]]},
-  {"do": "cut", "what": "each M3 screw's hole", "z": [2.25, 7.76], "plan": {"circle": [0, 0], "d": 3.4}, "at": [[4.25, 7], [50.25, 7]]},
-  {"do": "cut", "what": "each screw's countersink", "z": [6.31, 7.76], "plan": {"circle": [0, 0], "d": 3.4, "d_top": 6.3}, "at": [[4.25, 7], [50.25, 7]]},
+  {"do": "cut", "what": "each M3 screw's hole", "z": [2.25, 7.76], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[4.25, 7], [50.25, 7]]},
+  {"do": "cut", "what": "each screw's countersink", "z": [6.21, 7.76], "plan": {"circle": [0, 0], "d": 3.2, "d_top": 6.3}, "at": [[4.25, 7], [50.25, 7]]},
   {"do": "cut", "what": "the adapter's own screw holes", "z": [2.25, 4.05], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[14.75, 7.5], [39.75, 7.5]]}
  ]
 }
