@@ -1,8 +1,7 @@
 {
- "_about": "How the ACE is put together: which boards, at which revision, where each sits on the plate and which way round, and where the printed parts go. Tools/cad/ reads it, and each top's data file beside the top (CAD/Tops/, CAD/Enclosures/) is the top itself; plate_drawing.approved is the date the owner approved the plate's dimensioned drawing; with the family's standards in Tools/cad/standards.json. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down.",
- "machine": "ACE",
+ "_about": "The ACE's plate: the ACE Board, with a storage adapter in its cut-out. Where each board sits and which way round, and where the printed parts go, are here; the rest is the family's standards, in Tools/cad/standards.json. Tools/cad/README.md explains the keys. Positions are mm, looking down on the plate as the computer is used: x to the right, y towards the front, from the plate's back-left corner. A board's position is its own back-left corner as it sits on the plate; rot turns it from its PCB file, clockwise looking down. plate_drawing.approved is the date the owner approved the plate's dimensioned drawing.",
+ "kind": "plate",
  "drawing": {
-  "title": "ACE base plate: mounting drawing",
   "subtitle": "Looking down on the plate, as the computer is used. All dimensions in mm.",
   "notes": ["ACE Board Rev 1.0 has the same holes as Rev 1.1."]
  },

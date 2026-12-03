@@ -226,7 +226,7 @@
 <text x="423" y="146.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nylon pan head through the back of the plate, a female-female nylon standoff, the adapter, and an M3 × 6</text>
 <text x="423" y="150.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nylon pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack.</text>
 <text x="423" y="155.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">ACE Board Rev 1.0 has the same holes as Rev 1.1.</text>
-<text x="423" y="161.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from Plate.svg.</text>
+<text x="423" y="161.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from ACE Single-Board Plate.svg.</text>
 <text x="423" y="167.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>
 <text x="423" y="176.9" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Hardware</text>
 <text x="423" y="183.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
@@ -260,8 +260,8 @@
 <text x="423" y="279.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners: an M3 × 16 nylon countersunk screw from the top, through the plate, into a nylon nut in the</text>
 <text x="423" y="283.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">part below.</text>
 <text x="423" y="289" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner.</text>
-<text x="42" y="15" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">ACE base plate: mounting drawing</text>
+<text x="42" y="15" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">ACE Single-Board Plate: mounting drawing</text>
 <text x="42" y="23" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Looking down on the plate, as the computer is used. All dimensions in mm.</text>
 <line x1="34" y1="472.05" x2="619" y2="472.05" stroke="#16202c" stroke-width="0.25"/>
-<text x="34" y="477.05" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-ACE · CAD/Drawings/Plate Mounting Drawing.svg · three layers of 3 mm clear acrylic</text>
+<text x="34" y="477.05" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-ACE · CAD/Drawings/ACE Single-Board Plate Mounting Drawing.svg · three layers of 3 mm clear acrylic</text>
 <text x="619" y="477.05" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>
