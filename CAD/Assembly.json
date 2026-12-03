@@ -20,9 +20,9 @@
     {"board": "ACE SD Adapter Bottom", "rev": "1.1", "at": [295, 30], "rot": 90, "hide_refs": true, "nested": true,
      "_orientation": "Turned 90° clockwise, in the ACE Board's cut-out, plugged into its STORAGE header.",
      "stack": {
-      "text": "An ACE SD Adapter hole, from the bottom up: an M3 × 12 pan head through the back of the plate, a female-male nylon standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 nylon standoff, the ACE SD Adapter Top, and an M3 × 6 pan head. The adapter takes no top panel.",
-      "below": [["M3 × 10 nylon standoff, female-male", 1], ["M3 × 12 pan head", 1]],
-      "above": [["M3 × 11 nylon standoff, female-female", 1], ["M3 × 6 pan head", 1]]
+      "text": "An ACE SD Adapter hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a female-male nylon standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 nylon standoff, the ACE SD Adapter Top, and an M3 × 6 nylon pan head. The adapter takes no top panel.",
+      "below": [["M3 × 10 nylon standoff, female-male", 1], ["M3 × 12 nylon pan head", 1]],
+      "above": [["M3 × 11 nylon standoff, female-female", 1], ["M3 × 6 nylon pan head", 1]]
      },
      "_stack": "The 11 mm between the Bottom and the Top is the Top's pin headers seated in the Bottom's 8.5 mm sockets (J7, J9): to be checked on the first made adapter.",
      "label": [320, 66]}
@@ -31,7 +31,7 @@
  ],
  "alternatives": [
   {"board": "ACE CF Adapter", "rev": "1.1", "in_place_of": "ACE SD Adapter Bottom", "hide_refs": true,
-   "note": "The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12 pan head through the back of the plate, a female-female nylon standoff, the adapter, and an M3 × 6 pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack."}
+   "note": "The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12 nylon pan head through the back of the plate, a female-female nylon standoff, the adapter, and an M3 × 6 nylon pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack."}
  ],
  "positions": {
   "V1": {"at": [125.75, 22], "builds": {"ACE": "holds_part"}, "part": "VGA Adapter"},
