@@ -15,7 +15,7 @@
     {"board": "ACE Board", "rev": "1.1", "at": [10, 10], "rot": 0, "hide_refs": true,
      "_orientation": "The ACE Board is drawn in KiCad as it is used, so it sits as drawn. Its outline has a cut-out where the storage adapter sits and a notch for the VGA Adapter.",
      "label": [150, 78],
-     "features": [{"label": "Keyboard", "fpid_has": "SW_Cherry_MX"}]},
+     "features": [{"label": "Keyboard", "kind": "part", "box": [12.955, 146.475, 322.32, 241.44]}]},
     {"board": "ACE SD Adapter Bottom", "rev": "1.1", "at": [295, 30], "rot": 90, "hide_refs": true, "nested": true,
      "_orientation": "Turned 90° clockwise, in the ACE Board's cut-out, plugged into its STORAGE header.",
      "stack": {
