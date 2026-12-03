@@ -41,6 +41,6 @@
   {"name": "Spare (M2)", "spare": true, "hole": 2.2, "holes": [[49, 203], [302, 203]], "builds": ["ACE"],
    "note": "The board's two spare M2 holes, and the plate's under them, under the keyboard, are there in case the keyboard ever needs support. Nothing goes in them."},
   {"name": "VGA Adapter", "holes": [], "builds": ["ACE"], "outline": {"at": [121.5, 9], "size": [54.5, 20]},
-   "note": "The VGA Adapter fits the notch in the board's back edge and fastens to the board at V1 and V2, not to the plate. The Reset Button sits in its hole in the top and takes no hardware."}
+   "note": "The VGA Adapter fits the notch in the board's back edge and fastens to the board at V1 and V2, not to the plate. For an HDMI or SCART adapter, the HDMI SCART Adapter goes in its place, on the same screws and nuts, and two more M3 × 6 nylon pan heads and two nylon nuts hold the adapter. The Reset Button sits in its hole in the top and takes no hardware."}
  ]
 }

@@ -221,45 +221,47 @@
 <text x="423" y="123.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The board's two spare M2 holes, and the plate's under them, under the keyboard, are there in case the</text>
 <text x="423" y="127" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">keyboard ever needs support. Nothing goes in them.</text>
 <text x="423" y="132.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The VGA Adapter fits the notch in the board's back edge and fastens to the board at V1 and V2, not to the</text>
-<text x="423" y="136.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">plate. The Reset Button sits in its hole in the top and takes no hardware.</text>
-<text x="423" y="142.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12</text>
-<text x="423" y="146.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nylon pan head through the back of the plate, a female-female nylon standoff, the adapter, and an M3 × 6</text>
-<text x="423" y="150.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nylon pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack.</text>
-<text x="423" y="155.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">ACE Board Rev 1.0 has the same holes as Rev 1.1.</text>
-<text x="423" y="161.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from ACE Single-Board Plate.svg.</text>
-<text x="423" y="167.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>
-<text x="423" y="176.9" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Hardware</text>
-<text x="423" y="183.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
-<text x="515" y="183.9" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Used by</text>
-<line x1="423" y1="185.3" x2="619" y2="185.3" stroke="#16202c" stroke-width="0.25"/>
-<text x="423" y="189.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-male</text>
-<text x="515" y="189.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">13</text>
-<text x="423" y="194.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-female</text>
-<text x="515" y="194.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">9</text>
-<text x="423" y="200" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 11 nylon standoff, female-female</text>
-<text x="515" y="200" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
-<text x="423" y="205.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 12 nylon pan head</text>
-<text x="515" y="205.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">13</text>
-<text x="423" y="210.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 6 nylon pan head</text>
-<text x="515" y="210.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">15</text>
-<text x="423" y="215.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 16 nylon countersunk</text>
-<text x="515" y="215.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
-<text x="423" y="220.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 nylon nut</text>
-<text x="515" y="220.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">6</text>
-<text x="423" y="225.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber foot, Ø10</text>
-<text x="515" y="225.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
-<text x="423" y="236.3" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">How a hole goes together</text>
-<text x="423" y="242.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">A normal hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a</text>
-<text x="423" y="246.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-male nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan</text>
-<text x="423" y="250.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">head.</text>
-<text x="423" y="256.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">An ACE SD Adapter hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a</text>
-<text x="423" y="260.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-male nylon standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 nylon standoff, the ACE</text>
-<text x="423" y="264.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">SD Adapter Top, and an M3 × 6 nylon pan head. The adapter takes no top panel.</text>
-<text x="423" y="269.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">V1 and V2 on the ACE: an M3 × 6 nylon pan head down through the board into a nylon nut in the VGA</text>
-<text x="423" y="273.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Adapter. Nothing goes to the plate, and the top has no hole there.</text>
-<text x="423" y="279.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners: an M3 × 16 nylon countersunk screw from the top, through the plate, into a nylon nut in the</text>
-<text x="423" y="283.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">part below.</text>
-<text x="423" y="289" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner.</text>
+<text x="423" y="136.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">plate. For an HDMI or SCART adapter, the HDMI SCART Adapter goes in its place, on the same screws and nuts,</text>
+<text x="423" y="140.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">and two more M3 × 6 nylon pan heads and two nylon nuts hold the adapter. The Reset Button sits in its hole</text>
+<text x="423" y="144.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">in the top and takes no hardware.</text>
+<text x="423" y="150.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12</text>
+<text x="423" y="154" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nylon pan head through the back of the plate, a female-female nylon standoff, the adapter, and an M3 × 6</text>
+<text x="423" y="157.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">nylon pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack.</text>
+<text x="423" y="163.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">ACE Board Rev 1.0 has the same holes as Rev 1.1.</text>
+<text x="423" y="169.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm clear acrylic layers, each cut from ACE Single-Board Plate.svg.</text>
+<text x="423" y="175" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>
+<text x="423" y="184.7" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">Hardware</text>
+<text x="423" y="191.7" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Part</text>
+<text x="515" y="191.7" font-size="3.1" text-anchor="start" fill="#16202c" font-weight="bold">Used by</text>
+<line x1="423" y1="193.1" x2="619" y2="193.1" stroke="#16202c" stroke-width="0.25"/>
+<text x="423" y="197.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-male</text>
+<text x="515" y="197.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">13</text>
+<text x="423" y="202.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 10 nylon standoff, female-female</text>
+<text x="515" y="202.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">9</text>
+<text x="423" y="207.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 11 nylon standoff, female-female</text>
+<text x="515" y="207.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
+<text x="423" y="212.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 12 nylon pan head</text>
+<text x="515" y="212.85" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">13</text>
+<text x="423" y="217.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 6 nylon pan head</text>
+<text x="515" y="217.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">15</text>
+<text x="423" y="222.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 × 16 nylon countersunk</text>
+<text x="515" y="222.95" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
+<text x="423" y="228" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">M3 nylon nut</text>
+<text x="515" y="228" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">6</text>
+<text x="423" y="233.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber foot, Ø10</text>
+<text x="515" y="233.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">4</text>
+<text x="423" y="244.1" font-size="4.2" text-anchor="start" fill="#16202c" font-weight="bold">How a hole goes together</text>
+<text x="423" y="250.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">A normal hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a</text>
+<text x="423" y="254.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-male nylon standoff, the board, a female-female nylon standoff, the top, and an M3 × 6 nylon pan</text>
+<text x="423" y="258.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">head.</text>
+<text x="423" y="264.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">An ACE SD Adapter hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a</text>
+<text x="423" y="268" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">female-male nylon standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 nylon standoff, the ACE</text>
+<text x="423" y="271.9" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">SD Adapter Top, and an M3 × 6 nylon pan head. The adapter takes no top panel.</text>
+<text x="423" y="277.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">V1 and V2 on the ACE: an M3 × 6 nylon pan head down through the board into a nylon nut in the VGA</text>
+<text x="423" y="281.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Adapter. Nothing goes to the plate, and the top has no hole there.</text>
+<text x="423" y="287.2" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Corners: an M3 × 16 nylon countersunk screw from the top, through the plate, into a nylon nut in the</text>
+<text x="423" y="291.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">part below.</text>
+<text x="423" y="296.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Rubber feet: one in the Ø10 recess under each Corner.</text>
 <text x="42" y="15" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">ACE Single-Board Plate: mounting drawing</text>
 <text x="42" y="23" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">Looking down on the plate, as the computer is used. All dimensions in mm.</text>
 <line x1="34" y1="472.05" x2="619" y2="472.05" stroke="#16202c" stroke-width="0.25"/>
