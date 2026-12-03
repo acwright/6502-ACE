@@ -3,7 +3,7 @@ Rev 1.1 makes every Rev 1.0 change on the PCB, so the guide has no hand work: it
 jumpers, the programmed parts, the meter check and the first power-on. Tools/build-notes/guides.py builds it into
 Docs/Build Guide/Rev 1.1/ACE Build Guide.pdf."""
 from guide import *  # noqa: F401,F403
-from _ace_common import boards_page, rtc
+from _ace_common import boards_page, rtc, JOYSTICKS
 
 GUIDE = {
     'computer': 'ACE',
@@ -42,6 +42,7 @@ def pages(G):
 {POWER}
 <h3>Audio</h3>
 <p>J11 (AUDIO L) and J14 (AUDIO R), the two RCA jacks, both carry the SID's one output, so a stereo amplifier's two inputs each get the sound. Either jack alone gives all of it, so one can be left off. J15, the AUDIO header, carries the same signal for a jack on a case: pin 1 the signal, pin 2 ground.</p>
+{JOYSTICKS}
 '''
     p3 = f'''
 {h2(None, "The parts that matter")}

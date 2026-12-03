@@ -84,10 +84,15 @@ joysticks. Unlike COB's Keyboard Encoder Helper and VCS's Input Board, which
 reach a stick through a helper board, the ACE Board carries its own DB-9s —
 `J6` JOYSTICK A and `J8` JOYSTICK B — with the 1kΩ pull-ups fitted on board
 (`R7`–`R14` on PORT A, `R16`–`R23` on PORT B). The same port lines are also
-brought out on the `J9` PORT B / `J10` PORT A 2×6 box headers. Those are Rev 1.0's
-designators, which this section uses throughout; on Rev 1.1 the joysticks are `J5`
-and `J7`, the box headers `J8` PORT B and `J9` PORT A, and the pull-ups `R7`–`R14`
-and `R15`–`R22`.
+brought out on the `J9` PORT B / `J10` PORT A 2×6 box headers. Rev 1.1 keeps these
+designators.
+
+The box headers take the GPIO Helper from
+[6502-COB](https://github.com/acwright/6502-COB) as a joystick: the D-pad and four
+buttons on its `J1` side are to ground behind 1kΩ pull-ups, on the bits below. Use
+a DB-9 stick or a helper on a port, not both. The helper's `J2` side and its eight
+LEDs are for experimenting with the 65C22; the BIOS doesn't use them, and the LEDs
+load the lines the keyboard shares, so leave `J2` empty.
 
 The BIOS reads the two sticks through those same ports:
 
@@ -556,8 +561,7 @@ which minipro
 - Confirm the BIOS is v1.5 or later — older BIOS reads the port before the
   encoder has released it (see [Joystick Interface](#joystick-interface))
 - Verify the on-board 1kΩ pull-ups are fitted (`R7`–`R14` for PORT A / `J6`,
-  `R16`–`R23` for PORT B / `J8` on Rev 1.0; `R7`–`R14` / `J5` and `R15`–`R22` / `J7`
-  on Rev 1.1)
+  `R16`–`R23` for PORT B / `J8`)
 
 **Problem**: Incorrect characters output
 - Check for proper pull-up resistors on PS/2 lines

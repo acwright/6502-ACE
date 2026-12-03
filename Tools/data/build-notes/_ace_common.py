@@ -21,6 +21,10 @@ def rtc(rev):
     return f'''<p><b>The RTC</b>, U18, takes a DS1511Y+, the part every ACE has been tested with, or the RTC Adapter from 6502-COB, a DS1501 and its crystal on a plug{", or, on Rev 1.1 only, a DS1501YN+, which runs on the board's crystal Y2" if rev == "1.1" else ""}. Both alternatives are untested. With either, keep the CR2032 in BT1, its only backup, and use {BIOS}, which clears the DS1501's Crystal Select bit at every boot.</p>'''
 
 
+JOYSTICKS = """<h3>Joysticks</h3>
+<p>A DB-9 stick goes in J6 (JOYSTICK A) or J8 (JOYSTICK B). The <b>GPIO Helper</b> from 6502-COB, with its D-pad and four buttons, goes on the box headers instead, J10 (PORT A) or J9 (PORT B): they carry the same lines, so use one or the other on a port. Join the helper's J1 (PORT A) to the header with a 12-way ribbon cable, and leave its J2 empty: that side and its eight LEDs are for experimenting with the 65C22, the BIOS doesn't use them, and the LEDs load the lines the keyboard shares. <code>JOY(1)</code> reads PORT B and <code>JOY(2)</code> PORT A.</p>"""
+
+
 def boards_page(G):
     rev = G['rev']
     lab = labels(G['boards'])
@@ -38,7 +42,7 @@ def boards_page(G):
 {h2(None, "The boards in this build")}
 {table(["Board", "Rev", "Label", "What it needs"], rows, ["92pt", "26pt", "150pt", None])}
 <p style="margin-top:4pt">{other} The label says how far each board is proven: <b>Tested</b> on a built board, a <b>Proven design</b> copied from tested circuits, or <b>Untested</b>.</p>
-{rtc(rev) if rev == "1.0" else ""}
+{rtc(rev) + JOYSTICKS if rev == "1.0" else ""}
 {h2(None, "Jumpers and switches to set before the first power-on")}
 {jumper_table([(repo, b, r) for repo, b, r in G['boards']])}
 <p style="margin-top:4pt"><b>SW69, IO ENABLE:</b> all eight switches on. Each switch is one I/O window, IO1 to IO8; switching one off hides that card from the BIOS.</p>
