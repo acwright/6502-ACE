@@ -1,0 +1,26 @@
+{
+ "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). approved is the date the owner approved its drawing; the STL is made from then on. It bolts where the VGA Adapter does and has its ears, ribs and upper plate. The adapter boards' sizes are from the pico9918 project's Gerbers (HDMI: Digital A/V v1.1, 22.74 x 31.37; SCART v1.3, 18.67 x 31.37): their screw holes match, 24.71 apart and 3.3 from the socket's edge.",
+ "kind": "printed part",
+ "name": "HDMI SCART Adapter",
+ "what": "Holds the pico9918's HDMI or SCART adapter in the notch in the board's back edge, in the VGA Adapter's place, and bolts to the board.",
+ "approved": "2026-12-03",
+ "frame": "from its front-left corner, as the VGA Adapter is; z 0 is its underside, and the board is between z 4.05 and 5.65",
+ "notes": ["Fits the ACE Board 1.0 and 1.1 and the VCS Board 1.0. The board's back edge is at y 19, and the adapter's socket edge at y 24.5, 5.5 past it: the HDMI adapter is deeper than the notch.", "It bolts to the board with the VGA Adapter's screws and nuts; two M3 × 6 nylon pan heads and two nylon nuts hold the adapter."],
+ "sections": {"y": 21.17, "x": 14.895},
+ "steps": [
+  {"do": "add", "what": "a boss for each nut to the board", "z": [0, 2.25], "plan": {"circle": [0, 0], "d": 8.5}, "at": [[4.25, 7], [50.25, 7]]},
+  {"do": "add", "what": "the lower plate, under the board, round the notch", "z": [2.25, 4.05], "plan": {"union": [{"poly": [[7, 0], [47.5, 0], [47.5, 17.5], [45, 20], [9.5, 20], [7, 17.5]], "round": [[7, 0, 4], [47.5, 0, 4]]}, {"rect": [4.25, 2.75, 11, 11.25]}, {"rect": [43.5, 2.75, 50.25, 11.25]}, {"circle": [4.25, 7], "d": 8.5}, {"circle": [50.25, 7], "d": 8.5}], "less": [{"rect": [11.5, 1.5, 43, 20]}], "round": [[7.2, 2.75, 1], [47.3, 2.75, 1], [7, 11.25, 1], [47.5, 11.25, 1]]}},
+  {"do": "add", "what": "a rib up one side of the notch", "z": [0, 5.76], "plan": {"poly": [[8.5, 1.5], [11.5, 1.5], [11.5, 20], [9.5, 20], [8.5, 19]], "round": [[8.5, 1.5, 2.5]]}},
+  {"do": "add", "what": "a rib up the other side", "z": [0, 5.76], "plan": {"poly": [[43, 1.5], [46, 1.5], [46, 19], [45, 20], [43, 20]], "round": [[46, 1.5, 2.5]]}},
+  {"do": "add", "what": "the floor, under the adapter, open in the middle", "z": [0, 1.8], "plan": {"rect": [10.645, 1.5, 43.855, 25.42], "r": [0, 0, 4.25, 4.25], "less": [{"rect": [18.5, 9, 36, 30]}]}},
+  {"do": "add", "what": "the upper plate, over the board, open over the adapter", "z": [5.76, 7.76], "plan": {"union": [{"poly": [[7, 0], [47.5, 0], [47.5, 17.5], [45, 20], [9.5, 20], [7, 17.5]], "round": [[7, 0, 4], [47.5, 0, 4]]}, {"rect": [4.25, 2.75, 11, 11.25]}, {"rect": [43.5, 2.75, 50.25, 11.25]}, {"circle": [4.25, 7], "d": 8.5}, {"circle": [50.25, 7], "d": 8.5}], "less": [{"rect": [11.5, 1.5, 43, 20], "r": [3, 3, 0, 0]}, {"rect": [23, 0, 31.5, 1.5]}], "round": [[7.2, 2.75, 1], [47.3, 2.75, 1], [7, 11.25, 1], [47.5, 11.25, 1], [23, 0, 0.5], [23, 1.5, 0.5], [31.5, 0, 0.5], [31.5, 1.5, 0.5]]}},
+  {"do": "add", "what": "a boss for each nut under the adapter", "z": [0, 2.6], "plan": {"circle": [0, 0], "d": 8.5}, "at": [[14.895, 21.17], [39.605, 21.17]]},
+  {"do": "add", "what": "a post for each adapter screw: the adapter rests on it", "z": [2.6, 4.05], "plan": {"circle": [0, 0], "d": 5.5}, "at": [[14.895, 21.17], [39.605, 21.17]]},
+  {"do": "add", "what": "a rest under each inner corner of the adapter", "z": [1.8, 4.05], "plan": {"rect": [-1.5, 3.5, 1.5, 10]}, "at": [[15.25, 0], [39.25, 0]]},
+  {"do": "cut", "what": "the SCART socket's legs", "z": [1.8, 2.6], "plan": {"circle": [0, 0], "d": 4.2}, "at": [[19.27, 19], [35.23, 19]]},
+  {"do": "cut", "what": "each M3 nut's place", "z": [0, 2.25], "plan": {"hex": [0, 0], "flats": 5.5, "point": 0}, "at": [[4.25, 7], [50.25, 7], [14.895, 21.17], [39.605, 21.17]]},
+  {"do": "cut", "what": "each M3 screw's hole, to the board", "z": [2.25, 7.76], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[4.25, 7], [50.25, 7]]},
+  {"do": "cut", "what": "each of its countersinks", "z": [6.21, 7.76], "plan": {"circle": [0, 0], "d": 3.2, "d_top": 6.3}, "at": [[4.25, 7], [50.25, 7]]},
+  {"do": "cut", "what": "each M3 screw's hole, for the adapter", "z": [2.25, 4.05], "plan": {"circle": [0, 0], "d": 3.2}, "at": [[14.895, 21.17], [39.605, 21.17]]}
+ ]
+}
