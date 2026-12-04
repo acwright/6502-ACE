@@ -1,0 +1,19 @@
+{
+ "_about": "The pins of a DIP-14 plug, as a 3D model, which forge makes from this file (Tools/cad/plugs.py): Models/DIP-14 Plug Machined Pins.step beside it. plugs.py puts it on each footprint Tools/cad/plugs.json names for it.",
+ "kind": "plug model",
+ "name": "DIP-14 Plug Machined Pins",
+ "what": "Two 7-pin strips of machined round pins under a board, 7.62 mm apart, their plastic under the board and their tails through it, standing 1.40 mm out of the board's top as soldered: a plug for a DIP-14 socket (the ACE RAM Patch Rev 1.0's J1, into the ACE Board's U13 socket).",
+ "source": "The plug's part in every BOM that has one, Mill-Max 800-10-064-10-001000 (Digi-Key ED7264-64-ND), a 64-pin strip of machined round pins cut into strips, one per row: its sizes from Mill-Max's data sheet for the same strip in 10 pins (800-10-010-10-001000, the series drawing every length of it shares), in inches: the head 0.030 round and 0.195 out of the plastic; the plastic 0.100 wide and 0.110 tall, a block a pin at a 0.100 pitch; the pin's shoulder 0.015 out of the plastic's other face (0.125 less 0.110); the tail 0.024 round and 0.118 from the shoulder. Black plastic and gold pins, as Mill-Max's picture shows them. KiCad's library has no machined pin strip. Not dimensioned in the drawing, and so read from it to scale or guessed: the shoulder's wide end, 1.09 (0.043); the collar showing in the plastic's face round each head, 1.50 across (0.059) and 0.40 deep; the rounding of the head's end, 0.30, and the tail's, 0.20. The plastic's break notches between pins aren't drawn.",
+ "frame": "The plug footprint's own, as KiCad's DIP models are: pin 1 at the origin, pins 1 to 7 running towards -y (y up) 2.54 apart, pins 8 to 14 7.62 over at +x running back, 14 opposite 1; z 0 the board's top, the pins hanging below its underside at -board. Millimetres.",
+ "side": "below",
+ "pins": 14,
+ "pitch": 2.54,
+ "rows": 7.62,
+ "board": 1.6,
+ "_board": "The board's thickness the model is made for: the ACE RAM Patch's PCBs say 1.6, and plugs.py checks it.",
+ "shoulder": {"height": 0.381, "diameter": 1.09},
+ "strip": {"width": 2.54, "height": 2.794, "collar": {"diameter": 1.5, "depth": 0.4}, "colour": "plastic"},
+ "head": {"diameter": 0.762, "length": 4.953, "tip": 0.3, "colour": "gold"},
+ "tail": {"diameter": 0.61, "length": 2.997, "tip": 0.2, "colour": "gold"},
+ "colours": {"plastic": [0.08, 0.08, 0.08], "gold": [0.85, 0.68, 0.25]}
+}

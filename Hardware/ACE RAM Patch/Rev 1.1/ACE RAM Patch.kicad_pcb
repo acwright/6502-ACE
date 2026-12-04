@@ -554,7 +554,7 @@
 			(uuid "2295dafb-c902-4868-8a78-c9d8be0c3297")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-14_W7.62mm.step"
+		(model "${KIPRJMOD}/../../../Models/DIP-14 Header Machined Pins.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -988,7 +988,7 @@
 			(uuid "448cfde8-b5fc-4c02-89da-833066119cb9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DIP.3dshapes/DIP-14_W7.62mm.step"
+		(model "${KIPRJMOD}/../../../Models/DIP-14 Header Machined Pins.step"
 			(offset
 				(xyz 0 0 0)
 			)

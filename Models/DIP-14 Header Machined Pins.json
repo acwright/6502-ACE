@@ -1,0 +1,20 @@
+{
+ "_about": "The pins of a DIP-14 header that holds a board under another, as a 3D model, which forge makes from this file (Tools/cad/plugs.py): Models/DIP-14 Header Machined Pins.step beside it. plugs.py puts it on each footprint Tools/cad/plugs.json names for it.",
+ "kind": "plug model",
+ "name": "DIP-14 Header Machined Pins",
+ "what": "Two 7-pin strips of machined round pins on a board's front, 7.62 mm apart, joining it to the board above: their tails down through the board, standing 1.40 mm out of its back as soldered; their plastic on its front; their heads up through the board above, 1.6 mm thick, and clipped 1.0 mm above it, as the build notes say (\"Clip the pins to about 1 mm above the joint\"). The ACE RAM Patch Rev 1.1's J1 and J2, under the ACE Board's U12 and U13.",
+ "source": "The plug's part in every BOM that has one, Mill-Max 800-10-064-10-001000 (Digi-Key ED7264-64-ND), a 64-pin strip of machined round pins cut into strips, one per row: its sizes from Mill-Max's data sheet for the same strip in 10 pins (800-10-010-10-001000, the series drawing every length of it shares), in inches: the head 0.030 round and 0.195 out of the plastic; the plastic 0.100 wide and 0.110 tall, a block a pin at a 0.100 pitch; the pin's shoulder 0.015 out of the plastic's other face (0.125 less 0.110); the tail 0.024 round and 0.118 from the shoulder. Black plastic and gold pins, as Mill-Max's picture shows them. KiCad's library has no machined pin strip. Not dimensioned in the drawing, and so read from it to scale or guessed: the shoulder's wide end, 1.09 (0.043); the collar showing in the plastic's face round each head, 1.50 across (0.059) and 0.40 deep; the rounding of the head's end, 0.30, and the tail's, 0.20. The plastic's break notches between pins aren't drawn.",
+ "frame": "The footprint's own, as KiCad's DIP models are: pin 1 at the origin, pins 1 to 7 running towards -y (y up) 2.54 apart, pins 8 to 14 7.62 over at +x running back, 14 opposite 1; z 0 the board's top, the strips standing on it, the tails through the board below it. Millimetres.",
+ "side": "above",
+ "pins": 14,
+ "pitch": 2.54,
+ "rows": 7.62,
+ "board": 1.6,
+ "_board": "The board's thickness the model is made for: the ACE RAM Patch's PCBs say 1.6, and plugs.py checks it.",
+ "shoulder": {"height": 0.381, "diameter": 1.09},
+ "strip": {"width": 2.54, "height": 2.794, "collar": {"diameter": 1.5, "depth": 0.4}, "colour": "plastic"},
+ "head": {"diameter": 0.762, "length": 2.6, "tip": 0, "colour": "gold"},
+ "_head": "Clipped: 1.6 mm through the ACE Board (its PCBs' thickness) and 1.0 mm above it, for the build notes' \"about 1 mm above the joint\" (a guess at \"about\"); cut flat. The tested patch was built with square header pins (BOM.md); this is the machined strip the BOM orders.",
+ "tail": {"diameter": 0.61, "length": 2.997, "tip": 0.2, "colour": "gold"},
+ "colours": {"plastic": [0.08, 0.08, 0.08], "gold": [0.85, 0.68, 0.25]}
+}
