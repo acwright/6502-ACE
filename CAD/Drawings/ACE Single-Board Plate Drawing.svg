@@ -263,16 +263,17 @@
 <text x="445" y="169.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Outline 357 × 272, corners R5. Every hole goes through.</text>
 <text x="445" y="175.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Hole numbers are the mounting drawing’s, which says what each</text>
 <text x="445" y="179.05" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">hole is for.</text>
-<text x="445" y="184.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Material: 3 mm clear acrylic. Cut three layers from ACE</text>
+<text x="445" y="184.75" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Material: 3 mm opaque acrylic. Cut three layers from ACE</text>
 <text x="445" y="188.65" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Single-Board Plate.svg, the cut file generated with this</text>
-<text x="445" y="192.55" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">drawing, and stack them.</text>
-<text x="445" y="198.25" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">All dimensions in mm.</text>
+<text x="445" y="192.55" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">drawing, and stack them: white, black and white, from the</text>
+<text x="445" y="196.45" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">bottom.</text>
+<text x="445" y="202.15" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">All dimensions in mm.</text>
 <rect x="445" y="322" width="118" height="37" fill="none" stroke="#16202c" stroke-width="0.4"/>
 <text x="447.5" y="327" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Part</text>
 <text x="471" y="327" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="bold">ACE Single-Board Plate</text>
 <line x1="445" y1="329.4" x2="563" y2="329.4" stroke="#16202c" stroke-width="0.2"/>
 <text x="447.5" y="334.4" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Material</text>
-<text x="471" y="334.4" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">3 mm clear acrylic, three layers</text>
+<text x="471" y="334.4" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">3 mm opaque acrylic, three layers: white, black, white</text>
 <line x1="445" y1="336.8" x2="563" y2="336.8" stroke="#16202c" stroke-width="0.2"/>
 <text x="447.5" y="341.8" font-size="2.9" text-anchor="start" fill="#7b8794" font-weight="normal">Cut file</text>
 <text x="471" y="341.8" font-size="3.3" text-anchor="start" fill="#16202c" font-weight="normal">ACE Single-Board Plate.svg, in CAD/Parts</text>
@@ -286,5 +287,5 @@
 <text x="12" y="17" font-size="7.2" text-anchor="start" fill="#16202c" font-weight="bold">ACE Single-Board Plate: dimensioned drawing</text>
 <text x="12" y="25" font-size="3.6" text-anchor="start" fill="#7b8794" font-weight="normal">The plate as it is cut. Where its holes are for, and how it goes together, is the mounting drawing.</text>
 <line x1="12" y1="383" x2="563" y2="383" stroke="#16202c" stroke-width="0.25"/>
-<text x="12" y="388" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-ACE · CAD/Drawings/ACE Single-Board Plate Drawing.svg · three layers of 3 mm clear acrylic</text>
+<text x="12" y="388" font-size="3" text-anchor="start" fill="#7b8794" font-weight="normal">6502-ACE · CAD/Drawings/ACE Single-Board Plate Drawing.svg · three layers of 3 mm opaque acrylic</text>
 <text x="563" y="388" font-size="3" text-anchor="end" fill="#7b8794" font-weight="normal">© 2026 A.C. Wright Design</text></svg>
