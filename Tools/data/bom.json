@@ -49,7 +49,7 @@
  },
  "ACE|ACE RAM Patch|1.0": {
   "notes": {
-   "J1": "Pins, not a chip: the value names the ACE Board socket whose holes they are soldered into. They plug into no socket, so ordinary square header strip does as well: the tested patch was built with it. Try the pins in the holes first, as the build notes say."
+   "J1": "Pins, not a chip: the value names the ACE Board socket the patch plugs into, U13's."
   },
   "board_issue": "Boards were made, and testing showed the decode is wrong. Do not fit one: use Rev 1.1."
  },

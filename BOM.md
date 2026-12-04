@@ -129,7 +129,7 @@ Cart files: [digikey.csv](BOM/ACE%20Alliance%20RAM%20Patch/Rev%201.0/digikey.csv
 Pin headers are cut from strips, and the cart files count whole strips.
 
 - **C1:** Leave it off for the first test of the RAM on the patch, then fit it. See the build notes.
-- **J1:** Machined round pins, which plug into a DIP socket without spreading its contacts. Cut a piece for each row of pins: a DIP-28 plug takes two of 14.
+- **J1:** Machined round pins: cut a piece for each row of pins, two of 14 for a DIP-28 plug and two of 7 for a DIP-14. In a DIP socket they don't spread its contacts.
 
 
 ## ACE Board
@@ -369,7 +369,7 @@ Cart files: [digikey.csv](BOM/ACE%20RAM%20Patch/Rev%201.1/digikey.csv), [mouser.
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
-- **J1, J2:** Machined round pins, which plug into a DIP socket without spreading its contacts. Cut a piece for each row of pins: a DIP-28 plug takes two of 14.
+- **J1, J2:** Machined round pins: cut a piece for each row of pins, two of 14 for a DIP-28 plug and two of 7 for a DIP-14. In a DIP socket they don't spread its contacts.
 - **J1, J2:** Pins, not a chip: the value names the ACE Board socket whose holes they are soldered into. They plug into no socket, so ordinary square header strip does as well: the tested patch was built with it. Try the pins in the holes first, as the build notes say.
 
 ### ACE RAM Patch Rev 1.0
@@ -386,8 +386,8 @@ Cart files: [digikey.csv](BOM/ACE%20RAM%20Patch/Rev%201.0/digikey.csv), [mouser.
 
 Pin headers are cut from strips, and the cart files count whole strips.
 
-- **J1:** Machined round pins, which plug into a DIP socket without spreading its contacts. Cut a piece for each row of pins: a DIP-28 plug takes two of 14.
-- **J1:** Pins, not a chip: the value names the ACE Board socket whose holes they are soldered into. They plug into no socket, so ordinary square header strip does as well: the tested patch was built with it. Try the pins in the holes first, as the build notes say.
+- **J1:** Machined round pins: cut a piece for each row of pins, two of 14 for a DIP-28 plug and two of 7 for a DIP-14. In a DIP socket they don't spread its contacts.
+- **J1:** Pins, not a chip: the value names the ACE Board socket the patch plugs into, U13's.
 
 
 ## ACE SD Adapter Bottom
