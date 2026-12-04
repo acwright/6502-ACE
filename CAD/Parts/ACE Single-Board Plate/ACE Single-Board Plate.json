@@ -5,18 +5,20 @@
   "subtitle": "Looking down on the plate, as the computer is used. All dimensions in mm.",
   "notes": ["ACE Board Rev 1.0 has the same holes as Rev 1.1."]
  },
- "plate_drawing": {"approved": "2026-11-29"},
+ "plate": {"margin": 11},
+ "_plate": "An 11 mm margin, not the family's 10 (owner, 2026-12-03): the ACE Board's corner holes are 5 mm in from its corners, where every other board's are 6, so at 11 they land 16 mm from the plate's corners, on the Corner's foot, and one Corner fits every plate. The owner's made ACE keeps its 355 × 270 plate.",
+ "plate_drawing": {"approved": "2026-12-03"},
  "builds": [
   {
    "name": "ACE",
    "phrase": "the ACE",
    "short": "Used by",
    "boards": [
-    {"board": "ACE Board", "rev": "1.1", "at": [10, 10], "rot": 0, "hide_refs": true,
+    {"board": "ACE Board", "rev": "1.1", "at": [11, 11], "rot": 0, "hide_refs": true,
      "_orientation": "The ACE Board is drawn in KiCad as it is used, so it sits as drawn. Its outline has a cut-out where the storage adapter sits and a notch for the VGA Adapter.",
-     "label": [150, 78],
+     "label": [151, 79],
      "features": [{"label": "Keyboard", "kind": "part", "box": [12.955, 146.475, 322.32, 241.44]}]},
-    {"board": "ACE SD Adapter Bottom", "rev": "1.1", "at": [295, 30], "rot": 90, "hide_refs": true, "nested": true,
+    {"board": "ACE SD Adapter Bottom", "rev": "1.1", "at": [296, 31], "rot": 90, "hide_refs": true, "nested": true,
      "_orientation": "Turned 90° clockwise, in the ACE Board's cut-out, plugged into its STORAGE header.",
      "stack": {
       "text": "An ACE SD Adapter hole, from the bottom up: an M3 × 12 nylon pan head through the back of the plate, a female-male nylon standoff, the ACE SD Adapter Bottom, a female-female M3 × 11 nylon standoff, the ACE SD Adapter Top, and an M3 × 6 nylon pan head. The adapter takes no top panel.",
@@ -24,7 +26,7 @@
       "above": [["M3 × 11 nylon standoff, female-female", 1], ["M3 × 6 nylon pan head", 1]]
      },
      "_stack": "The 11 mm between the Bottom and the Top is the Top's pin headers seated in the Bottom's 8.5 mm sockets (J7, J9): to be checked on the first made adapter.",
-     "label": [320, 66]}
+     "label": [321, 67]}
    ]
   }
  ],
@@ -33,14 +35,14 @@
    "note": "The ACE CF Adapter, Rev 1.0 or 1.1, fits in the ACE SD Adapter's place, on the same four holes: an M3 × 12 nylon pan head through the back of the plate, a female-female nylon standoff, the adapter, and an M3 × 6 nylon pan head. Its top, ACE CF Adapter Top, is optional: with it, each hole takes the normal stack."}
  ],
  "positions": {
-  "V1": {"at": [125.75, 22], "builds": {"ACE": "holds_part"}, "part": "VGA Adapter"},
-  "V2": {"at": [171.75, 22], "builds": {"ACE": "holds_part"}, "part": "VGA Adapter"}
+  "V1": {"at": [126.75, 23], "builds": {"ACE": "holds_part"}, "part": "VGA Adapter"},
+  "V2": {"at": [172.75, 23], "builds": {"ACE": "holds_part"}, "part": "VGA Adapter"}
  },
  "printed_parts": [
   {"name": "Corner", "holes": "corners", "builds": ["ACE"], "note": "Corners go on all four corners of the plate."},
-  {"name": "Spare (M2)", "spare": true, "hole": 2.2, "holes": [[49, 203], [302, 203]], "builds": ["ACE"],
+  {"name": "Spare (M2)", "spare": true, "hole": 2.2, "holes": [[50, 204], [303, 204]], "builds": ["ACE"],
    "note": "The board's two spare M2 holes, and the plate's under them, under the keyboard, are there in case the keyboard ever needs support. Nothing goes in them."},
-  {"name": "VGA Adapter", "holes": [], "builds": ["ACE"], "outline": {"at": [121.5, 9], "size": [54.5, 20]},
+  {"name": "VGA Adapter", "holes": [], "builds": ["ACE"], "outline": {"at": [122.5, 10], "size": [54.5, 20]},
    "stack": {"text": "{name} on {build}: an M3 × 8 nylon countersunk screw from the top of the {part}, down through the board, into a nylon nut in the {part}'s boss below. Nothing goes to the plate, and the top has no hole there.",
              "below": [["M3 nylon nut", 1]], "above": [["M3 × 8 nylon countersunk", 1]]},
    "note": "The VGA Adapter fits the notch in the board's back edge and fastens to the board at V1 and V2, not to the plate. For an HDMI or SCART adapter, the HDMI SCART Adapter goes in its place, on the same screws and nuts, and two more M3 × 6 nylon pan heads and two nylon nuts hold the adapter. The Reset Button sits in its hole in the top and takes no hardware."}
