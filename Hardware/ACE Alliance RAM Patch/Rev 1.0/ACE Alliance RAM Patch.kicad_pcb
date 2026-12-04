@@ -2236,6 +2236,17 @@
 			(uuid "b7a80819-c887-4626-af99-b1b4b5dfb6d1")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../../Models/DIP-28 Plug Machined Pins Trimmed.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "6502 Logos:6502 ACE Alliance RAM Patch Logo 2mm"
 		(layer "F.Cu")
