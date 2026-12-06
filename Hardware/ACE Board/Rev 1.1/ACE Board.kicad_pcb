@@ -4170,11 +4170,11 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Button_Switch_THT:SW_PUSH_6mm"
+	(footprint "Button_Switch_THT:SW_PUSH_6mm_H5mm"
 		(layer "F.Cu")
 		(uuid "12b86fd3-c11f-442b-ba64-fd1e0f7a2e2e")
 		(at 412 210.75)
-		(descr "Generic 6mm SW tactile push button")
+		(descr "tactile push button, 6x6mm e.g. PHAP33xx series, height=5mm")
 		(tags "tact sw push 6mm")
 		(property "Reference" "SW70"
 			(at 3.25 -2 0)
@@ -4577,7 +4577,7 @@
 			(uuid "1a5fdafc-50ad-4ded-921c-2a84670969ac")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_PUSH_6mm_H5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
