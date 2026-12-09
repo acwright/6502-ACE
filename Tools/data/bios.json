@@ -67,7 +67,7 @@
    "1.1"
   ],
   "category": "compatible",
-  "reason": "Designed for it: the board answers in IO 4 (`$8C00`) as the ACE CF Adapter's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. On an ACE with BIOS 2.2.0 at 1 MHz the BIOS finds it at boot, and `LOAD`, `SAVE`, `DIR` and `FORMAT` work on both; not yet run at 2 MHz.",
+  "reason": "Designed for it: the board answers in IO 4 (`$8C00`) as the ACE CF Adapter's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. On an ACE with BIOS 2.2.0, at 1 and 2 MHz, the BIOS finds it at boot, and `LOAD`, `SAVE`, `DIR` and `FORMAT` work on both.",
   "source": "Its design (owner, 2026-11-15); bench, 2026-12-08"
  },
  {

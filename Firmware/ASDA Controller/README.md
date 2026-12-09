@@ -7,10 +7,10 @@ adapter's built-in flash drive when not.
 
 Version 1.0.0. `ASDA Controller.uf2`, in this folder, is the build to flash.
 
-> **Tested on an adapter at 1 MHz.** On 2026-12-08 the first ACE SD Adapter ran on an ACE with the stock BIOS 2.2.0
-> at 1 MHz: the BIOS found it at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an
+> **Tested on an adapter.** On 2026-12-08 and 9 the first ACE SD Adapter ran on an ACE with the stock BIOS 2.2.0,
+> at 1 and 2 MHz: the BIOS found it at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an
 > SD card, every file reading back byte for byte, and [cffs](https://github.com/acwright/cffs) read and wrote the
-> same card on a computer (6502-ACE [`Bench/LOG.md`](../../Bench/LOG.md)). It hasn't yet run at 2 MHz.
+> same card on a computer (6502-ACE [`Bench/LOG.md`](../../Bench/LOG.md)).
 > The controller's logic is also tested on the Mac, against the stock BIOS 1.8 and 2.2.0 in an emulator. On Pico 2 test
 > rigs its bus is timed, its SD card and flash drivers run on real media, and the stock BIOS runs against it, both
 > on real media and through its bus (`tests/bench/`, where the measured times are).

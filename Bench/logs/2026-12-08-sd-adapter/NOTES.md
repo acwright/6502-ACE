@@ -54,5 +54,12 @@ IDENTIFY's sector count is the medium's whole 1 MB disks × 2,048: the card itse
 | the built-in drive's tests | 2,785 µs | 0 | 2,785 µs |
 | the SanDisk's tests | 6,503 µs | 5,601 µs | 2,785 µs |
 | the card-to-built-in save and set B | 6,503 µs | 5,601 µs | 2,791 µs |
+| 2 MHz, from power-on: sets C and B read, `FORMAT` DISK 2, set D, a program | 13,429 µs | 13,429 µs | 0 |
+| 2 MHz: card pulled, `FROM2M` and set E on the built-in drive, set A read | 13,429 µs | 13,429 µs | 2,790 µs |
+| 2 MHz: card back, `FROMBI2` saved to it | 13,429 µs | 13,429 µs | 2,790 µs |
+
+At 2 MHz the files are sets D (the card's `DISK 2`) and E (the built-in drive's `DISK 1`); `FROM2M` is D4 saved to the
+built-in drive's `DISK 1` after the card was pulled, and `FROMBI2` is `PROG` from the built-in drive saved to the card's
+`DISK 2`.
 
 The BIOS waits about 850 ms at 1 MHz and 430 ms at 2 MHz.

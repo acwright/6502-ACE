@@ -30,8 +30,8 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 | [ACE CF Adapter](#ace-cf-adapter) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the same circuit as the tested Rev 1.0, renumbered and in surface-mount parts for JLCPCB assembly. The new LCSC socket fits the same footprint, but no board has been built with it yet |
 | [ACE RAM Patch](#ace-ram-patch) | 1.0 | Rev 1.0 | Made. Failed: Rev 1.1 replaces it | **Tested**: built and tested: its decode is wrong, and Rev 1.1 replaces it |
 | [ACE RAM Patch](#ace-ram-patch) | 1.1 | Rev 1.1 | Made. Yes, 2026-11-03 | **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03 |
-| [ACE SD Adapter Bottom](#ace-sd-adapter-bottom) | 1.1 | Rev 1.1 | Made | **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 MHz it passes its bench test on its built-in drive and an SD card; not yet run at 2 MHz |
-| [ACE SD Adapter Top](#ace-sd-adapter-top) | 1.1 | Rev 1.1 | Made | **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 MHz; not yet run at 2 MHz |
+| [ACE SD Adapter Bottom](#ace-sd-adapter-bottom) | 1.1 | Rev 1.1 | Made | **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 and 2 MHz it passes its bench test on its built-in drive and an SD card; the scope check of its read hold is still to do |
+| [ACE SD Adapter Top](#ace-sd-adapter-top) | 1.1 | Rev 1.1 | Made | **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 and 2 MHz, with the Bottom |
 
 ## Known issues
 
@@ -396,7 +396,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 ### ACE SD Adapter Bottom Rev 1.1
 
-Made. **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 MHz it passes its bench test on its built-in drive and an SD card; not yet run at 2 MHz.
+Made. **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 and 2 MHz it passes its bench test on its built-in drive and an SD card; the scope check of its read hold is still to do.
 
 Cart files: [digikey.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/digikey.csv), [mouser.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/mouser.csv), [digikey-through-hole.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/digikey-through-hole.csv), [mouser-through-hole.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/mouser-through-hole.csv)
 
@@ -426,7 +426,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 ### ACE SD Adapter Top Rev 1.1
 
-Made. **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 MHz; not yet run at 2 MHz.
+Made. **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 and 2 MHz, with the Bottom.
 
 Cart files: [digikey.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/digikey.csv), [mouser.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/mouser.csv), [digikey-through-hole.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/digikey-through-hole.csv), [mouser-through-hole.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/mouser-through-hole.csv)
 

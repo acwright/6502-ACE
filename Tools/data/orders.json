@@ -70,11 +70,11 @@
   ],
   "ACE|ACE SD Adapter Bottom|1.1": [
    "Untested",
-   "A new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 MHz it passes its bench test on its built-in drive and an SD card; not yet run at 2 MHz"
+   "A new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 and 2 MHz it passes its bench test on its built-in drive and an SD card; the scope check of its read hold is still to do"
   ],
   "ACE|ACE SD Adapter Top|1.1": [
    "Untested",
-   "The ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 MHz; not yet run at 2 MHz"
+   "The ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 and 2 MHz, with the Bottom"
   ],
   "ACE|ACE Alliance RAM Patch|1.0": [
    "Untested",

@@ -72,7 +72,8 @@ The tools that write new entries are in `Tools/bench/`.
   the ACE. Its banner then read 1.0.0.
 - **Supply:** the ACE's own brick; not measured.
 - **Jumpers and switches:** every position of SW69 closed.
-- **Clock:** 1 MHz.
+- **Clock:** 1 MHz; then 2 MHz, the can changed by the owner, from 2026-12-09 (the same sitting, after the GPIO Card
+  entry above).
 - **ROM:** BIOS 2.2.0 (reset vector 46645).
 - **Program:** BASIC typed over the serial mirror (`POKE 774,2`): the stock BIOS's `FORMAT`, `SAVE`, `LOAD`, `DIR`,
   `DISK`, `BLOAD` and `BSAVE`, and the adapter's registers by `POKE` and `PEEK`. `k33.mjs` sends each file's bytes over
@@ -101,9 +102,17 @@ The tools that write new entries are in `Tools/bench/`.
   - **cffs, both ways:** the card's first 256 MB read on the Mac (two reads agree): cffs lists the ACE's files and its
     five are byte for byte what went in; the two programs detokenize to the listings. Then cffs added five files to
     `DISK 1` of that image, written back to the card (read back identical), and the ACE read all five byte for byte.
+  - **At 2 MHz (2026-12-09), the SanDisk in:** powered on with the card in, `HW=$FF` and the probe ready at its first
+    poll. The files written at 1 MHz read back byte for byte, both media's (the card's sets from the ACE and from
+    cffs, the built-in drive's first set). New writes at 2 MHz: `FORMAT`, five files each on the card and the built-in
+    drive, byte for byte; a program saved, loaded and run; a file loaded from the card saved to the built-in drive
+    after the card was pulled (0 bytes wrong), and a program loaded from the built-in drive saved to the card after it
+    went back in; D2 off and on with the card; `DISK 17` lists `DISK 1` on the built-in drive. Longest SD write
+    13.4 ms, longest built-in write 2.8 ms (the BIOS waits about 430 ms at 2 MHz); 0 errors.
 - **Log:** [`logs/2026-12-08-sd-adapter/`](logs/2026-12-08-sd-adapter/)
-- **Conclusion:** after the reflow of D7's joint, the adapter's bench test passes at 1 MHz on the built-in drive and an SD
-  card. Left: 2 MHz with the scope check of read hold, reads with the Pico 2 held in reset, and the SD clock at 25 MHz.
+- **Conclusion:** after the reflow of D7's joint, the adapter's bench test passes at 1 MHz and 2 MHz on the built-in
+  drive and an SD card. Left: the scope check of read hold at 2 MHz, reads with the Pico 2 held in reset, and the SD
+  clock at 25 MHz.
 
 ## 2026-11-28 · The RAM rig, run BRK: the 2625 alone, on the ACE's own supply
 
