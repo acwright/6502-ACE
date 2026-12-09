@@ -30,6 +30,81 @@ The tools that write new entries are in `Tools/bench/`.
 
 ---
 
+## 2026-12-09 · The GPIO Card on the ACE's slot and on the Backplane: the timer counts right
+<!-- bench session: logs/2026-12-09-gpio-card/ -->
+
+- **Machine:** the ACE, with the ACE SD Adapter on J21 as in the 2026-12-08 entry below. Three setups: (a) a GPIO
+  Card Rev 1.0 from 6502-COB, its J2 shunt at `$9400` (IO 6), nothing on its ports, in J17, the ACE's card slot; (b)
+  the same card on a Backplane Rev 1.0 from 6502-COB, on a ribbon from J18 (`BUS`); (c) no card, the ACE's own VIA
+  (U2). J17 and J18 carry the same 40 nets.
+- **Parts:** U7 the Hitachi.
+- **Supply:** the ACE's own brick; not measured.
+- **Jumpers and switches:** for (a) and (b) IO6 open on SW69, so U2 leaves `$9400` to the card; for (c) every
+  position closed.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.2.0 (the reset vector the ACE reports, 46645, is 2.2.0's). `HW=$FF` in both setups: the BIOS found
+  the card's 65C22 at IO 6.
+- **Program:** 6502-DEV's `dev-via` test, the same `.prg` the DEV ran (`Firmware/DB Controller/bench/build/dev-via.prg`,
+  SHA-256 `c49c9ef1…`), loaded over XMODEM and started with `SYS 2060` twelve times in each setup by `via.mjs`. Each
+  run writes and reads back DDRB, DDRA, T1LL, T1LH and SR with every value, 80 passes (102,400 writes), then reads
+  timer 1 twice, 8 cycles apart, 256 times, then lets timer 1 run out and reads its flag. For (c), `ace-via.asm`
+  here: the same program without the DDRA and DDRB writes, because U2's ports carry the keyboard encoders and the
+  joystick ports (61,440 writes a run; the timer loop instruction for instruction). Before each setup's runs, T1LL
+  written and read back showed a 65C22 at IO 6.
+- **Result:** (a) 12 runs of 12 pass: 80 passes, 0 read back wrong, every timer pair 8 apart (3,072 of 3,072), IFR
+  `$40`. (b) the same, 12 of 12. (c) the same, 12 of 12. On the DEV on 2026-12-08 the same card on this Backplane
+  read 9 for 256 of 256 pairs, and 8 in the DEV Board's own slot (6502-DEV `Bench/logs/2026-12-08-dbc-sitting1/`).
+- **Log:** [`logs/2026-12-09-gpio-card/`](logs/2026-12-09-gpio-card/)
+- **Conclusion:** with a 65C02 driving the bus, the GPIO Card, the Backplane, the ribbon and the ACE's own VIA count
+  right; the DEV's extra count is the DB Controller's (6502-DEV's next work, owner, 2026-12-09).
+
+## 2026-12-08 · The ACE SD Adapter 1.1: bring-up and its bench test
+<!-- bench session: logs/2026-12-08-sd-adapter/ -->
+
+- **Machine:** the ACE with the ACE SD Adapter Bottom 1.1 and Top 1.1 (JLCPCB Y105 and Y106, surface-mount parts
+  assembled; the Pico 2 on header pins and the stacking headers fitted by the owner) on J21 (`STORAGE`), in place of
+  the ACE CF Adapter. VGA, and the serial port to the Mac. The two boards stand 11 mm apart, measured by the owner,
+  as the CAD data and the M3 × 11 standoffs have it.
+- **Parts:** U7 the Hitachi. The Pico 2, serial `21DC2B091916CBF9`. SD cards: a SanDisk 16 GB microSDHC (the card
+  the firmware was tested with on a Pico 2 rig) and an old SanDisk 4 GB SDHC.
+- **Firmware:** the Pico 2 held an old media-rig build ("SCP Controller 0.1.0") and was flashed over its USB with
+  `picotool load -x -f` to ASDA Controller 1.0.0 (`ASDA Controller.uf2`, SHA-256 `ddfd0be6…`), with the adapter off
+  the ACE. Its banner then read 1.0.0.
+- **Supply:** the ACE's own brick; not measured.
+- **Jumpers and switches:** every position of SW69 closed.
+- **Clock:** 1 MHz.
+- **ROM:** BIOS 2.2.0 (reset vector 46645).
+- **Program:** BASIC typed over the serial mirror (`POKE 774,2`): the stock BIOS's `FORMAT`, `SAVE`, `LOAD`, `DIR`,
+  `DISK`, `BLOAD` and `BSAVE`, and the adapter's registers by `POKE` and `PEEK`. `k33.mjs` sends each file's bytes over
+  XMODEM (`BLOAD addr`), saves them (`BSAVE addr,len,"name"`), loads them back and sends them out over XMODEM
+  (`BSAVE addr,len`) to be compared; five files a set, 128, 700 and 512 bytes (a pattern that takes each data line low
+  and high alone), 4 KB and 16 KB. `prog.mjs` types a program, `SAVE`s, `NEW`s, `LOAD`s and compares the `LIST`s.
+  `rawread.mjs` reads sectors through the registers. On the Mac, cffs and `dd` (with `sudo`). Also 6502-PICOVDP's
+  `acectl info` through the mirror, its first run on a real ACE: STAT4–STAT6 172 16 191, reset vector 46645.
+- **Result:**
+  - **First power-on:** both LEDs lit together for the lamp test, but the BIOS didn't find storage: `HW=$F7`, the
+    probe gave up after 30,000 polls, its first status `$D0`. Every register read had D7 set (1→129 … 64→192, 0→128),
+    and command `$6C` was taken as `$EC`: D7 was open in both directions between the bus and the Pico. The owner found
+    the open joint between U1 pin 14 (B8) and the Pico 2's pin 10 (GP7) and reflowed both ends. Then `HW=$FF`, the
+    probe ready at its first poll (0 polls, status `$50`), every bit round-trips, and `$6C` is refused (`$51`, error
+    `$04`). IDENTIFY: model "AC6502 ACE SD Adapter", firmware 1.0.0.
+  - **The built-in drive, no card:** `FORMAT`; the five files written and read back byte for byte; a program through
+    `SAVE`, `NEW`, `LOAD` and `RUN`; `DISK 16` lists `DISK 0`'s files and a file saved on `DISK 16` shows on `DISK 0`.
+    Longest busy 2.8 ms; 0 errors.
+  - **The 4 GB card:** it started (D2 on), failed its first sector access every try and the restart after it, and on
+    a second insertion didn't start at all. The SanDisk 16 GB passed in the same slot between the two. The 4 GB card
+    had also given an I/O error on the Mac. It is set aside; the adapter is not at fault.
+  - **The SanDisk 16 GB:** IDENTIFY 15,193 disks; `FORMAT`; the five files byte for byte; the program; a program
+    loaded from the built-in drive saved to the card, and a file loaded from the card saved to the built-in drive after
+    the card was pulled (0 bytes wrong); D2 on with the card in and off when pulled, and the next command used the
+    other medium. Longest SD write 5.6 ms, longest busy 6.5 ms; no new error.
+  - **cffs, both ways:** the card's first 256 MB read on the Mac (two reads agree): cffs lists the ACE's files and its
+    five are byte for byte what went in; the two programs detokenize to the listings. Then cffs added five files to
+    `DISK 1` of that image, written back to the card (read back identical), and the ACE read all five byte for byte.
+- **Log:** [`logs/2026-12-08-sd-adapter/`](logs/2026-12-08-sd-adapter/)
+- **Conclusion:** after the reflow of D7's joint, the adapter's bench test passes at 1 MHz on the built-in drive and an SD
+  card. Left: 2 MHz with the scope check of read hold, reads with the Pico 2 held in reset, and the SD clock at 25 MHz.
+
 ## 2026-11-28 · The RAM rig, run BRK: the 2625 alone, on the ACE's own supply
 
 - **Machine:** no 6502 machine. The RAM rig is an Arduino Mega 2560 and the RAM on a breadboard, with one 74HC00. The
