@@ -50,7 +50,8 @@
   "ACE|ACE Board|1.0": "Yes",
   "ACE|ACE CF Adapter|1.0": "Yes",
   "ACE|ACE SD Adapter Bottom|1.1": "Yes, 2026-12-09",
-  "ACE|ACE SD Adapter Top|1.1": "Yes, 2026-12-09"
+  "ACE|ACE SD Adapter Top|1.1": "Yes, 2026-12-09",
+  "ACE|ACE Alliance RAM Patch|1.0": "Yes, 2026-12-09"
  },
  "_labels": "Tested, Proven design or Untested, with a one-line reason. A revision whose 'tested' entry starts with Yes is Tested unless it is listed here; every other revision must be listed. Tools/revision-audit/labels.py reads this for REVISIONS.md, BOM.md and the README.",
  "labels": {
@@ -69,10 +70,6 @@
   "ACE|ACE RAM Patch|1.1": [
    "Tested",
    "Built and tested on an ACE Board Rev 1.0, 2026-11-03"
-  ],
-  "ACE|ACE Alliance RAM Patch|1.0": [
-   "Untested",
-   "A new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Made and built, not yet tested"
   ]
  },
  "_replaced": "A made revision whose number a newer design took, by the owner's ruling. Each entry keeps the made boards' JLCPCB order, its date, the commit they were made from, and the last commit that holds the made files; the revision itself is drawn, in 'drawn'. The tools treat it as drawn; register.py names the made boards in its notes.",

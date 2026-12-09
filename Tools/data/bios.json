@@ -37,8 +37,8 @@
    "1.0"
   ],
   "category": "nothing to support",
-  "reason": "No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. Made, not yet tested: its label is in [Which revision to make](#which-revision-to-make).",
-  "source": "Its design (owner, 2026-11-28)"
+  "reason": "No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. On an ACE with BIOS 2.2.0 at 2 MHz the BIOS and BASIC run with an Alliance on it.",
+  "source": "Its design (owner, 2026-11-28); bench, 2026-12-09"
  },
  {
   "repo": "ACE",

@@ -23,7 +23,7 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 
 | Board | Revision | What the silk says | Status | Label |
 |---|---|---|---|---|
-| [ACE Alliance RAM Patch](#ace-alliance-ram-patch) | 1.0 | Rev 1.0 | Made | **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Made and built, not yet tested |
+| [ACE Alliance RAM Patch](#ace-alliance-ram-patch) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [ACE Board](#ace-board) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [ACE Board](#ace-board) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: each change is a circuit already tested on a Rev 1.0: the ACE RAM Patch 1.1's bank-latch decode and the video card's `/INT` diode, both run on the bench, the ACIA's crystal jumpers, which ship open, and the GPIO Card's interrupt diode and jumper at the VIA, shipped bridged. The audio jack's pins are put right, `SOB` is tied high, the pull-ups are 10k, and the tracks are rerouted, with the decode check passing. The DS1501 option at U18, with its crystal `Y2`, is untested, and so are the 10k pull-ups on the PS/2 lines, a textbook circuit |
 | [ACE CF Adapter](#ace-cf-adapter) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
@@ -111,7 +111,7 @@ Rev 1.1's other changes need nothing on a built board, or can't be made on one:
 
 ### ACE Alliance RAM Patch Rev 1.0
 
-Made. **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Made and built, not yet tested.
+Made, tested. **Tested**.
 
 Cart files: [digikey.csv](BOM/ACE%20Alliance%20RAM%20Patch/Rev%201.0/digikey.csv), [mouser.csv](BOM/ACE%20Alliance%20RAM%20Patch/Rev%201.0/mouser.csv)
 
