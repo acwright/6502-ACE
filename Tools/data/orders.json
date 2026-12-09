@@ -20,6 +20,16 @@
    "Y99",
    "2026-09-24",
    "a216b17"
+  ],
+  "ACE|ACE SD Adapter Bottom|1.1": [
+   "Y105",
+   "2026-11-28",
+   "2cded2b"
+  ],
+  "ACE|ACE SD Adapter Top|1.1": [
+   "Y106",
+   "2026-11-28",
+   "2cded2b"
   ]
  },
  "drawn": [
@@ -27,13 +37,13 @@
   "ACE|ACE CF Adapter|1.1"
  ],
  "never": [],
- "ordered": {
-  "ACE|ACE Alliance RAM Patch|1.0": "JLCPCB order Y104, 2026-11-28 (PCBs only); not yet arrived",
-  "ACE|ACE SD Adapter Bottom|1.1": "JLCPCB order Y105, 2026-11-28, assembled (surface-mount parts); not yet arrived",
-  "ACE|ACE SD Adapter Top|1.1": "JLCPCB order Y106, 2026-11-28, assembled (surface-mount parts; U5 turned to 270° in JLCPCB's placement review); not yet arrived"
+ "ordered": {},
+ "made_unchecked": {
+  "ACE|ACE Alliance RAM Patch|1.0": "JLCPCB order Y104, 2026-11-28 (PCBs only), made and built (owner, 2026-12-08); JLCPCB's copy of its files can't be downloaded, so it isn't compared"
  },
- "made_unchecked": {},
- "notes": {},
+ "notes": {
+  "ACE|ACE SD Adapter Top|1.1": "U5 was turned to 270° in JLCPCB's placement review of order Y106"
+ },
  "tested": {
   "ACE|ACE RAM Patch|1.1": "Yes, 2026-11-03",
   "ACE|ACE RAM Patch|1.0": "Failed: Rev 1.1 replaces it",
@@ -60,15 +70,15 @@
   ],
   "ACE|ACE SD Adapter Bottom|1.1": [
    "Untested",
-   "A new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Not yet made"
+   "A new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 MHz it passes its bench test on its built-in drive and an SD card; not yet run at 2 MHz"
   ],
   "ACE|ACE SD Adapter Top|1.1": [
    "Untested",
-   "The ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Not yet made"
+   "The ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 MHz; not yet run at 2 MHz"
   ],
   "ACE|ACE Alliance RAM Patch|1.0": [
    "Untested",
-   "A new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Not yet made"
+   "A new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Made and built, not yet tested"
   ]
  },
  "_replaced": "A made revision whose number a newer design took, by the owner's ruling. Each entry keeps the made boards' JLCPCB order, its date, the commit they were made from, and the last commit that holds the made files; the revision itself is drawn, in 'drawn'. The tools treat it as drawn; register.py names the made boards in its notes.",

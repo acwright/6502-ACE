@@ -23,15 +23,15 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 
 | Board | Revision | What the silk says | Status | Label |
 |---|---|---|---|---|
-| [ACE Alliance RAM Patch](#ace-alliance-ram-patch) | 1.0 | Rev 1.0 | Ordered, not tested yet | **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Not yet made |
+| [ACE Alliance RAM Patch](#ace-alliance-ram-patch) | 1.0 | Rev 1.0 | Made | **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Made and built, not yet tested |
 | [ACE Board](#ace-board) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [ACE Board](#ace-board) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: each change is a circuit already tested on a Rev 1.0: the ACE RAM Patch 1.1's bank-latch decode and the video card's `/INT` diode, both run on the bench, the ACIA's crystal jumpers, which ship open, and the GPIO Card's interrupt diode and jumper at the VIA, shipped bridged. The audio jack's pins are put right, `SOB` is tied high, the pull-ups are 10k, and the tracks are rerouted, with the decode check passing. The DS1501 option at U18, with its crystal `Y2`, is untested, and so are the 10k pull-ups on the PS/2 lines, a textbook circuit |
 | [ACE CF Adapter](#ace-cf-adapter) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [ACE CF Adapter](#ace-cf-adapter) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the same circuit as the tested Rev 1.0, renumbered and in surface-mount parts for JLCPCB assembly. The new LCSC socket fits the same footprint, but no board has been built with it yet |
 | [ACE RAM Patch](#ace-ram-patch) | 1.0 | Rev 1.0 | Made. Failed: Rev 1.1 replaces it | **Tested**: built and tested: its decode is wrong, and Rev 1.1 replaces it |
 | [ACE RAM Patch](#ace-ram-patch) | 1.1 | Rev 1.1 | Made. Yes, 2026-11-03 | **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03 |
-| [ACE SD Adapter Bottom](#ace-sd-adapter-bottom) | 1.1 | Rev 1.1 | Ordered, not tested yet | **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Not yet made |
-| [ACE SD Adapter Top](#ace-sd-adapter-top) | 1.1 | Rev 1.1 | Ordered, not tested yet | **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Not yet made |
+| [ACE SD Adapter Bottom](#ace-sd-adapter-bottom) | 1.1 | Rev 1.1 | Made | **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 MHz it passes its bench test on its built-in drive and an SD card; not yet run at 2 MHz |
+| [ACE SD Adapter Top](#ace-sd-adapter-top) | 1.1 | Rev 1.1 | Made | **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 MHz; not yet run at 2 MHz |
 
 ## Known issues
 
@@ -111,7 +111,7 @@ Rev 1.1's other changes need nothing on a built board, or can't be made on one:
 
 ### ACE Alliance RAM Patch Rev 1.0
 
-Ordered, not tested yet. **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Not yet made.
+Made. **Untested**: a new board: the ACE Board's 32 KB RAM, an Alliance AS6C62256, on a plug in U7's socket, its data pins behind a 74HCT245. Made and built, not yet tested.
 
 Cart files: [digikey.csv](BOM/ACE%20Alliance%20RAM%20Patch/Rev%201.0/digikey.csv), [mouser.csv](BOM/ACE%20Alliance%20RAM%20Patch/Rev%201.0/mouser.csv)
 
@@ -396,7 +396,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 ### ACE SD Adapter Bottom Rev 1.1
 
-Ordered, not tested yet. **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Not yet made.
+Made. **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 MHz it passes its bench test on its built-in drive and an SD card; not yet run at 2 MHz.
 
 Cart files: [digikey.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/digikey.csv), [mouser.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/mouser.csv), [digikey-through-hole.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/digikey-through-hole.csv), [mouser-through-hole.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/mouser-through-hole.csv)
 
@@ -426,7 +426,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 ### ACE SD Adapter Top Rev 1.1
 
-Ordered, not tested yet. **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Not yet made.
+Made. **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 MHz; not yet run at 2 MHz.
 
 Cart files: [digikey.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/digikey.csv), [mouser.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/mouser.csv), [digikey-through-hole.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/digikey-through-hole.csv), [mouser-through-hole.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/mouser-through-hole.csv)
 

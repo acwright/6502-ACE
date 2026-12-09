@@ -37,7 +37,7 @@
    "1.0"
   ],
   "category": "nothing to support",
-  "reason": "No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. Not yet built: its label is in [Which revision to make](#which-revision-to-make).",
+  "reason": "No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. Made, not yet tested: its label is in [Which revision to make](#which-revision-to-make).",
   "source": "Its design (owner, 2026-11-28)"
  },
  {
@@ -67,8 +67,8 @@
    "1.1"
   ],
   "category": "compatible",
-  "reason": "Designed for it: the board answers in IO 4 (`$8C00`) as the ACE CF Adapter's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. Not yet built: its label is in [Which revision to make](#which-revision-to-make).",
-  "source": "Its design (owner, 2026-11-15)"
+  "reason": "Designed for it: the board answers in IO 4 (`$8C00`) as the ACE CF Adapter's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. On an ACE with BIOS 2.2.0 at 1 MHz the BIOS finds it at boot, and `LOAD`, `SAVE`, `DIR` and `FORMAT` work on both; not yet run at 2 MHz.",
+  "source": "Its design (owner, 2026-11-15); bench, 2026-12-08"
  },
  {
   "repo": "ACE",
