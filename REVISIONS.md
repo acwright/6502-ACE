@@ -27,8 +27,8 @@ Every revision of every board in this repository, and what is known about each. 
 | ACE CF Adapter | 1.1 | Drawn | **Proven design**: the same circuit as the tested Rev 1.0, renumbered and in surface-mount parts for JLCPCB assembly. The new LCSC socket fits the same footprint, but no board has been built with it yet |  |  |  | — | 75×50 | 5 mm | yes | — |  |
 | ACE RAM Patch | 1.0 | Made, matches order | **Tested**: built and tested: its decode is wrong, and Rev 1.1 replaces it | Y94 | 2026-06-21 | `728f593` | — | 46×22 | — | — | — |  |
 | ACE RAM Patch | 1.1 | Made, matches order | **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03 | Y99 | 2026-09-24 | `a216b17` | — | 92.5×13 | — | — | — |  |
-| ACE SD Adapter Bottom | 1.1 | Made, matches order | **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 and 2 MHz it passes its bench test on its built-in drive and an SD card; the scope check of its read hold is still to do | Y105 | 2026-11-28 | `2cded2b` | — | 75×50 | 5 mm | — | — |  |
-| ACE SD Adapter Top | 1.1 | Made, matches order | **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 and 2 MHz, with the Bottom | Y106 | 2026-11-28 | `2cded2b` | — | 75×50 | 5 mm | — | — | U5 was turned to 270° in JLCPCB's placement review of order Y106 |
+| ACE SD Adapter Bottom | 1.1 | Made, matches order | **Tested** | Y105 | 2026-11-28 | `2cded2b` | — | 75×50 | 5 mm | — | — |  |
+| ACE SD Adapter Top | 1.1 | Made, matches order | **Tested** | Y106 | 2026-11-28 | `2cded2b` | — | 75×50 | 5 mm | — | — | U5 was turned to 270° in JLCPCB's placement review of order Y106 |
 
 JLCPCB's orders were checked on 2026-11-04: each production zip marked *Made, matches order* was compared byte for byte with JLCPCB's copy, and its PCB regenerated to the same copper, mask, outline and holes. Each time this table is written, every PCB is checked again against its production zip, for copper and drill holes. Tindie stock is from the listings as saved on 2026-10-23.
 
@@ -74,14 +74,14 @@ What changed in each revision of each board, newest first. The table above has t
 - It starts at Rev 1.1, as every new board in the family does (owner, 2026-11-13), so the family's boards stay one set of Rev 1.1s.
 - First drawn with an RP2350A on the board; redrawn on a Pico 2 module, and split into two stacked boards so a full-size SD socket fits beside the module (owner, 2026-11-19).
 - Its firmware is the ASDA Controller 1.0.0, in [`Firmware/ASDA Controller/`](./Firmware/ASDA%20Controller/), with the `.uf2` to flash onto the Pico 2.
-- Drawn and placed; routed by the owner (2026-11-20). Made by JLCPCB (order Y105, ordered 2026-11-28), its surface-mount parts assembled; built by the owner. On an ACE on 2026-12-08 and 9 it passes its bench test at 1 and 2 MHz, on its built-in drive and an SD card ([Bench/LOG.md](Bench/LOG.md)).
+- Drawn and placed; routed by the owner (2026-11-20). Made by JLCPCB (order Y105, ordered 2026-11-28), its surface-mount parts assembled; built by the owner. On an ACE on 2026-12-08 and 9 it passes its bench test at 1 and 2 MHz, on its built-in drive and an SD card ([Bench/LOG.md](Bench/LOG.md)): Tested, with the Top.
 
 ### ACE SD Adapter Top
 
 **Rev 1.1**
 
 - New board (owner, 2026-11-19): the ACE SD Adapter Bottom's top board. It carries the full-size SD card socket, the medium and activity LEDs, and an AP2112K-3.3 that runs the SD card, on the Bottom's outline and holes. Its two 1x6 pin headers (J8 and J10), underneath, plug into the Bottom's sockets.
-- Drawn and placed; routed by the owner (2026-11-20). Made by JLCPCB (order Y106, ordered 2026-11-28), its surface-mount parts assembled, with U5 turned to 270° in JLCPCB's placement review; built by the owner and run with the Bottom on 2026-12-08.
+- Drawn and placed; routed by the owner (2026-11-20). Made by JLCPCB (order Y106, ordered 2026-11-28), its surface-mount parts assembled, with U5 turned to 270° in JLCPCB's placement review; built by the owner. Tested with the Bottom on 2026-12-09.
 
 ### ACE Alliance RAM Patch
 

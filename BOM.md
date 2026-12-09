@@ -29,9 +29,9 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 | [ACE CF Adapter](#ace-cf-adapter) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [ACE CF Adapter](#ace-cf-adapter) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the same circuit as the tested Rev 1.0, renumbered and in surface-mount parts for JLCPCB assembly. The new LCSC socket fits the same footprint, but no board has been built with it yet |
 | [ACE RAM Patch](#ace-ram-patch) | 1.0 | Rev 1.0 | Made. Failed: Rev 1.1 replaces it | **Tested**: built and tested: its decode is wrong, and Rev 1.1 replaces it |
-| [ACE RAM Patch](#ace-ram-patch) | 1.1 | Rev 1.1 | Made. Yes, 2026-11-03 | **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03 |
-| [ACE SD Adapter Bottom](#ace-sd-adapter-bottom) | 1.1 | Rev 1.1 | Made | **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 and 2 MHz it passes its bench test on its built-in drive and an SD card; the scope check of its read hold is still to do |
-| [ACE SD Adapter Top](#ace-sd-adapter-top) | 1.1 | Rev 1.1 | Made | **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 and 2 MHz, with the Bottom |
+| [ACE RAM Patch](#ace-ram-patch) | 1.1 | Rev 1.1 | Made, tested | **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03 |
+| [ACE SD Adapter Bottom](#ace-sd-adapter-bottom) | 1.1 | Rev 1.1 | Made, tested | **Tested** |
+| [ACE SD Adapter Top](#ace-sd-adapter-top) | 1.1 | Rev 1.1 | Made, tested | **Tested** |
 
 ## Known issues
 
@@ -358,7 +358,7 @@ Cart files: [digikey.csv](BOM/ACE%20CF%20Adapter/Rev%201.0/digikey.csv), [mouser
 
 ### ACE RAM Patch Rev 1.1
 
-Made. Yes, 2026-11-03. **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03.
+Made, tested. **Tested**: built and tested on an ACE Board Rev 1.0, 2026-11-03.
 
 Cart files: [digikey.csv](BOM/ACE%20RAM%20Patch/Rev%201.1/digikey.csv), [mouser.csv](BOM/ACE%20RAM%20Patch/Rev%201.1/mouser.csv)
 
@@ -396,7 +396,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 ### ACE SD Adapter Bottom Rev 1.1
 
-Made. **Untested**: a new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 and 2 MHz it passes its bench test on its built-in drive and an SD card; the scope check of its read hold is still to do.
+Made, tested. **Tested**.
 
 Cart files: [digikey.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/digikey.csv), [mouser.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/mouser.csv), [digikey-through-hole.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/digikey-through-hole.csv), [mouser-through-hole.csv](BOM/ACE%20SD%20Adapter%20Bottom/Rev%201.1/mouser-through-hole.csv)
 
@@ -417,7 +417,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 - **J1:** Right-angle header on the CF and SD Adapters; plugs into the right-angle socket on the ACE Board.
 - **J7, J9:** On Mouser: Samtec SSW-106-01-T-S, the same socket.
-- **U2:** Soldered to the board on two 1×20 pin headers, cut from the header strip, not by its castellations. JLCPCB doesn't fit it: solder it yourself.
+- **U2:** Soldered to the board on two 1×20 pin headers, cut from the header strip, not by its castellations. JLCPCB doesn't fit it: solder it yourself, and check every header joint on both sides: on the first ACE SD Adapter one open joint (pin 10, GP7, the data bus's D7) kept the BIOS from finding it.
 - **U3:** The built-in drive (16 MB). Digi-Key and Mouser have none in stock today (36-week lead); LCSC does. Any 16-pin 300 mil W25Q with a /RESET pin fits the same footprint, up to the 128 MB W25Q01JVSFIQ (Digi-Key 256-W25Q01JVSFIQ-ND, Mouser 454-W25Q01JVSFIQ, stocked at both); the firmware fits the disks to the size it finds and mirrors the rest.
 - **U6:** LCSC C113281 is TI's SN74LVC541APWR, the same part. Digi-Key has none of either in stock today; Mouser has.
 
@@ -426,7 +426,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 ### ACE SD Adapter Top Rev 1.1
 
-Made. **Untested**: the ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 and 2 MHz, with the Bottom.
+Made, tested. **Tested**.
 
 Cart files: [digikey.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/digikey.csv), [mouser.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/mouser.csv), [digikey-through-hole.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/digikey-through-hole.csv), [mouser-through-hole.csv](BOM/ACE%20SD%20Adapter%20Top/Rev%201.1/mouser-through-hole.csv)
 

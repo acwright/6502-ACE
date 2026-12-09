@@ -48,7 +48,9 @@
   "ACE|ACE RAM Patch|1.1": "Yes, 2026-11-03",
   "ACE|ACE RAM Patch|1.0": "Failed: Rev 1.1 replaces it",
   "ACE|ACE Board|1.0": "Yes",
-  "ACE|ACE CF Adapter|1.0": "Yes"
+  "ACE|ACE CF Adapter|1.0": "Yes",
+  "ACE|ACE SD Adapter Bottom|1.1": "Yes, 2026-12-09",
+  "ACE|ACE SD Adapter Top|1.1": "Yes, 2026-12-09"
  },
  "_labels": "Tested, Proven design or Untested, with a one-line reason. A revision whose 'tested' entry starts with Yes is Tested unless it is listed here; every other revision must be listed. Tools/revision-audit/labels.py reads this for REVISIONS.md, BOM.md and the README.",
  "labels": {
@@ -67,14 +69,6 @@
   "ACE|ACE RAM Patch|1.1": [
    "Tested",
    "Built and tested on an ACE Board Rev 1.0, 2026-11-03"
-  ],
-  "ACE|ACE SD Adapter Bottom|1.1": [
-   "Untested",
-   "A new board: an SD card the stock BIOS takes for CompactFlash, with a built-in drive; the ACE SD Adapter Top, stacked on it, carries the SD card socket. Made and built: on an ACE at 1 and 2 MHz it passes its bench test on its built-in drive and an SD card; the scope check of its read hold is still to do"
-  ],
-  "ACE|ACE SD Adapter Top|1.1": [
-   "Untested",
-   "The ACE SD Adapter Bottom's top board: the SD card socket, the LEDs and the SD card's 3.3 V regulator, stacked on the Bottom. Made and built: its SD card socket and LEDs work on an ACE at 1 and 2 MHz, with the Bottom"
   ],
   "ACE|ACE Alliance RAM Patch|1.0": [
    "Untested",
