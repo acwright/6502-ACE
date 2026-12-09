@@ -1,0 +1,98 @@
+{
+  "step": 1,
+  "passes": 2048,
+  "total": 25,
+  "pages": {
+    "DF": 25
+  },
+  "progress": [
+    [
+      128,
+      1
+    ],
+    [
+      256,
+      2
+    ],
+    [
+      384,
+      4
+    ],
+    [
+      512,
+      5
+    ],
+    [
+      640,
+      6
+    ],
+    [
+      768,
+      8
+    ],
+    [
+      896,
+      10
+    ],
+    [
+      1024,
+      10
+    ],
+    [
+      1152,
+      12
+    ],
+    [
+      1280,
+      13
+    ],
+    [
+      1408,
+      15
+    ],
+    [
+      1536,
+      16
+    ],
+    [
+      1664,
+      20
+    ],
+    [
+      1792,
+      22
+    ],
+    [
+      1920,
+      23
+    ],
+    [
+      2048,
+      25
+    ]
+  ],
+  "records": 25,
+  "kinds": {
+    "ldaReadFlipped": 0,
+    "ldaReadFF": 0,
+    "ldaReadOther": 11,
+    "cmpWasWrong": 14
+  },
+  "others": [
+    "DF08: read 1B, true CF, A13-flipped F0",
+    "DF93: read CD, true FF, A13-flipped 02",
+    "DF1C: read 4E, true 20, A13-flipped A0",
+    "DF43: read 0E, true CF, A13-flipped EE",
+    "DFA7: read 00, true 12, A13-flipped ED",
+    "DFEF: read 00, true 3B, A13-flipped A0",
+    "DFB1: read 00, true CF, A13-flipped DA",
+    "DF46: read A5, true 11, A13-flipped F0",
+    "DF21: read 85, true 4C, A13-flipped 20",
+    "DFD7: read 00, true A5, A13-flipped 07",
+    "DFE7: read 00, true A0, A13-flipped C9"
+  ],
+  "recordsDisagreeingWithBiosBin": 0,
+  "label": "A6",
+  "started": "2026-12-09T08:23:05.532Z",
+  "finished": "2026-12-09T08:27:58.629Z"
+}

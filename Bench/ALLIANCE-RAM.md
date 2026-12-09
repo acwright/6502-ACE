@@ -232,7 +232,7 @@ After T1, a review of the whole record ranked five hypotheses. None is a finding
 The rig was taken down on 2026-11-28, and U14's `54AG5VM G4`, borrowed for it, went back into the ACE
 ([BRK](logs/2026-11-28-ramrig/BRK/bench.md)). The ACE runs the Hitachi on a 74HC00 from now on, and every board takes
 the Hitachi in place of the Alliance (owner, 2026-11-28). That is a design choice, not a finding about the fault. The
-investigation is ended for now, except for NT-A.
+investigation is ended for now, except for NT-A, which ran on 2026-12-09 (below).
 
 ## The next test: NT-A
 
@@ -258,6 +258,33 @@ changes only that load.
   supports hypotheses 1 and 2 and leaves 3, 4 and 5 unneeded. B failing means the load on the RAM's pins isn't needed,
   and hypotheses 1 and 2 drop. As a check on the patch, CH3's 1 V-to-3 V rise in B should come out near the rig's
   4.7 ns.
+
+## NT-A, as run (2026-12-09)
+
+The owner ran NT-A without the scope: `romreads` under BIOS 2.2.0 at 2 MHz, two runs of 2,048 passes a leg, about 5
+minutes each, with U14's `54AG5VM G4` ([LOG.md](LOG.md#2026-12-09--romreads-at-2-mhz-alliances-on-the-ace-alliance-ram-patch-10-and-directly-in-u7)).
+The board on J21 changed during the session, and that turned out to matter:
+
+| Runs | J21 | U7 | `romreads` misses |
+|---|---|---|---|
+| B1, B2 | the ACE SD Adapter | a new Alliance, date code 2309, on the patch | 0, 0 |
+| A1, A2 | the ACE SD Adapter | the 2309 directly | 0, 0 |
+| A3, A4 | the ACE SD Adapter | the 2625 directly | 0, 0 |
+| A5, A6 | the ACE CF Adapter 1.0 and its card | the 2625 directly | 32, 25 |
+| B3, B4 | the ACE CF Adapter 1.0 and its card | the 2625 on the patch | 0, 0 |
+| A7, A8 | the ACE CF Adapter 1.0 and its card | the 2625 directly | 19, 8 |
+| A9 | the ACE SD Adapter | the 2625 directly | 0 |
+
+- **NT-A's reading (owner: it counts):** with the CF Adapter fitted, the 2625 missed directly in U7 before and after,
+  and not on the patch. By the reading above, the RAM's own drive into the ACE's bus is needed. Every miss was on page
+  `$DF`.
+- **Also seen, not explained:** with the SD Adapter on J21, neither Alliance missed directly in U7, and the 2625's
+  misses came and went with the CF Adapter (A3–A4, A5–A8, A9). The build-up of 2026-11-26 had found the CF card not
+  needed; the two haven't been reconciled.
+- **The ruling (owner, 2026-12-09):** the patch stays for now, as a way to run an Alliance in the ACE: it runs the ACE at
+  2 MHz and seems to do no harm, but the fault has no explanation yet. The investigation is on hold until the results
+  so far are re-analysed and a hypothesis explains them on paper, with tests that reproduce each suspect in isolation,
+  away from the AC6502, and tests that show the test programs and tools themselves can't be the cause.
 
 ## Kept for later
 

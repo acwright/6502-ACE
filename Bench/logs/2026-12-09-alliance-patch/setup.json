@@ -1,0 +1,36 @@
+{
+ "title": "romreads at 2 MHz: Alliances on the ACE Alliance RAM Patch 1.0 and directly in U7",
+ "machine": "ACE",
+ "boards": [
+  {
+   "board": "ACE Board",
+   "rev": "1.0",
+   "repo": "ACE",
+   "note": "with the ACE RAM Patch Rev 1.1"
+  },
+  {
+   "board": "ACE Alliance RAM Patch",
+   "rev": "1.0",
+   "repo": "ACE",
+   "note": "in U7's socket, C1 fitted, for the runs labelled B; out for the runs labelled A"
+  },
+  {
+   "board": "ACE SD Adapter Bottom",
+   "rev": "1.1",
+   "repo": "ACE",
+   "note": "with the Top 1.1 and the SanDisk 16 GB card, on J21 for B1-A4"
+  },
+  {
+   "board": "ACE CF Adapter",
+   "rev": "1.0",
+   "repo": "ACE",
+   "note": "with its CompactFlash card, on J21 in the SD Adapter's place for A5 on"
+  }
+ ],
+ "parts": "U7 in turn (each moved 2026-12-09): the ACE Alliance RAM Patch 1.0 carrying an Alliance AS6C62256 date code 2309, never used on the bench before (owner's pick), for B1-B2; the 2309 directly in U7 for A1-A2; the 2625 (AS6C62256-55PCN, lot CU38037B05W1G) directly in U7 for A3-A6, then on the patch for B3-B4, then directly in U7 again for A7 on; U14 TI SN74HC00N 54AG5VM G4; U1 W65C02S6TPG-14 A6F180.2 (the first CPU); J21 in turn: the ACE SD Adapter for B1-A4, the ACE CF Adapter 1.0 with its card for A5-A8, the ACE SD Adapter again for A9 on (each moved 2026-12-09)",
+ "supply": "the ACE's own brick; not measured (no meter at the bench; owner: 5.1x V as always)",
+ "jumpers": "J1 at 2 MHz; every SW69 position closed; VGA connected",
+ "clock": "2 MHz",
+ "rom": "BIOS 2.2.0",
+ "conclusion": "NT-A, run with romreads in place of the scope ROM, counts (owner): with the CF Adapter on J21 the 2625 missed directly in U7 before and after, and not on the patch, so the patch stays for now. With the SD Adapter on J21 neither Alliance missed directly; not explained. On hold until explained on paper (owner, 2026-12-09)."
+}

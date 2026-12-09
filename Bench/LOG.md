@@ -30,6 +30,30 @@ The tools that write new entries are in `Tools/bench/`.
 
 ---
 
+## 2026-12-09 · romreads at 2 MHz: Alliances on the ACE Alliance RAM Patch 1.0 and directly in U7
+<!-- bench session: logs/2026-12-09-alliance-patch/ -->
+
+- **Machine:** ACE: the ACE Board Rev 1.0, with the ACE RAM Patch Rev 1.1; the ACE Alliance RAM Patch Rev 1.0, in U7's socket, C1 fitted, for the runs labelled B; out for the runs labelled A; the ACE SD Adapter Bottom Rev 1.1, with the Top 1.1 and the SanDisk 16 GB card, on J21 for B1-A4; the ACE CF Adapter Rev 1.0, with its CompactFlash card, on J21 in the SD Adapter's place for A5 on
+- **Parts:** U7 in turn (each moved 2026-12-09): the ACE Alliance RAM Patch 1.0 carrying an Alliance AS6C62256 date code 2309, never used on the bench before (owner's pick), for B1-B2; the 2309 directly in U7 for A1-A2; the 2625 (AS6C62256-55PCN, lot CU38037B05W1G) directly in U7 for A3-A6, then on the patch for B3-B4, then directly in U7 again for A7 on; U14 TI SN74HC00N 54AG5VM G4; U1 W65C02S6TPG-14 A6F180.2 (the first CPU); J21 in turn: the ACE SD Adapter for B1-A4, the ACE CF Adapter 1.0 with its card for A5-A8, the ACE SD Adapter again for A9 on (each moved 2026-12-09)
+- **Supply:** the ACE's own brick; not measured (no meter at the bench; owner: 5.1x V as always)
+- **Jumpers and switches:** J1 at 2 MHz; every SW69 position closed; VGA connected
+- **Clock:** 2 MHz
+- **ROM:** BIOS 2.2.0
+- **Program:** `romreads`
+- **Result**, run by run in order:
+  - `romreads` ×13: 0 failures (B1), 0 failures (B2), 0 failures (A1), 0 failures (A2), 0 failures (A3), 0 failures (A4), 32 failures (A5), 25 failures (A6), 0 failures (B3), 0 failures (B4), 19 failures (A7), 8 failures (A8), 0 failures (A9)
+  - By setup: the 2309 on the patch, the SD Adapter on J21: B1, B2. The 2309 directly in U7: A1, A2. The 2625
+    directly, the SD Adapter: A3, A4, and A9 at the end. The 2625 directly, the CF Adapter 1.0 and its card on J21: A5,
+    A6, then A7, A8. The 2625 on the patch, the CF Adapter: B3, B4. Every miss was on page `$DF`. Two runs were stopped
+    before they finished and started again (A7, A9); neither left a record.
+- **Log:** [`logs/2026-12-09-alliance-patch/`](logs/2026-12-09-alliance-patch/)
+- **Conclusion:** NT-A, run with `romreads` in place of the scope ROM, counts (owner): with the CF Adapter on J21 the
+  2625 missed directly in U7 before and after, and not on the patch, so the patch stays for now as a way to run an
+  Alliance in the ACE; it runs the ACE at 2 MHz with no harm seen. Also seen and not explained: with the SD Adapter on
+  J21 neither Alliance missed directly. The investigation is on hold until it's explained on paper (owner,
+  2026-12-09; [ALLIANCE-RAM.md](ALLIANCE-RAM.md#nt-a-as-run-2026-12-09)). Afterwards the owner put the Hitachi back
+  in U7, the ACE's standard configuration.
+
 ## 2026-12-09 · The GPIO Card on the ACE's slot and on the Backplane: the timer counts right
 <!-- bench session: logs/2026-12-09-gpio-card/ -->
 
