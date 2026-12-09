@@ -3,6 +3,8 @@
 
 ![6502-ACE.png](./Images/6502-ACE.png)
 
+*A render of the ACE Board Rev 1.1 with the ACE SD Adapter. Photos of real builds are under [Photos](#photos).*
+
 An **AC6502** retro-style 8-bit computer based on the **65C02** microprocessor.
 
 > 📖 **Guide:** [AC6502 Documentation](https://acwright.github.io/6502-DOCS/) — the user's and programmer's guide for the whole family.
@@ -31,6 +33,7 @@ An **AC6502** retro-style 8-bit computer based on the **65C02** microprocessor.
   - [Video card](#video-card)
   - [AB Controller](#ab-controller)
   - [ASDA Controller](#asda-controller)
+- [Photos](#photos)
 - [CAD](#cad)
 - [Production](#production)
 - [Schematics](#schematics)
@@ -277,6 +280,12 @@ Firmware for the Raspberry Pi Pico 2 on the ACE SD Adapter 1.1, on its Bottom bo
 **Tested on an adapter.** On an ACE with the stock BIOS 2.2.0, on 2026-12-08 and 9, at 1 and 2 MHz, the first ACE SD Adapter was found at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an SD card, every file reading back byte for byte ([Bench/LOG.md](Bench/LOG.md)). The Storage Card Pro 1.1 in [6502-COB](https://github.com/acwright/6502-COB) has the same circuit, and its SCP Controller is a copy of this firmware.
 
 See [Firmware/ASDA Controller/README.md](./Firmware/ASDA%20Controller/README.md) for what it does, flashing it safely, its USB diagnostic port and building it.
+
+## Photos
+
+Photos of the ACE as it was built. They're in `Images/Photos/`, a folder for each revision, and each is named for the build it shows, since some are of builds that have changed since. The picture at the top of this README is a render.
+
+- **[ACE](Images/Photos/Rev%201.0/ACE.png)** (Rev 1.0): An ACE Board Rev 1.0, built: the board with its keyboard and the CompactFlash adapter.
 
 ## CAD
 `CAD/`
