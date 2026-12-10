@@ -78,9 +78,9 @@ the EEPROM.
 1. `SEI`, `CLD`, stack at `$01FF`. Interrupts stay off for good.
 2. Wait about half a second in a loop that touches no RAM. U3's `/RESET` is on `RESB` (U3 pin 34), so the card resets
    with the CPU. *Inference:* its time to come out of reset isn't documented.
-3. **The VDP:** registers 0–6 as BIOS 1.6 wrote them (`$00 $D0 $00 $00 $01 $00 $00`, 6502-PICOVDP `SPEC.md` §15),
+3. **The VDP:** registers 0–6 as BIOS 1.6 wrote them (`$00 $D0 $00 $00 $01 $00 $00`, AC6502-PICOVDP `SPEC.md` §15),
    register 7 for white on black: 40 × 24 text, IRQ off, names at `$0000`, patterns at `$0800`. BIOS 1.6 runs on the
-   card unchanged (6502-PICOVDP `README.md`, *Status*). No font upload: the card writes its 6 × 8 font to `$0800` at
+   card unchanged (AC6502-PICOVDP `README.md`, *Status*). No font upload: the card writes its 6 × 8 font to `$0800` at
    power-on and every reset (`SPEC.md` §7, §15); checked in AC6502-EMULATOR 3.7.1 with a bare ROM making these writes.
    The name table is cleared, since the rest of VRAM is undefined after reset (§15).
 4. Sum `$A000`–`$FFFF` twice through a zero-page pointer and show both. Sums that differ are a miss (RS).
@@ -133,7 +133,7 @@ used rates:
   (`$3B`/`$3C`, `$F8`/`$F9`), the cells under test, `CurPage`, the sums, a few variables in `$F0`–`$FF`. A misread of
   any of them shows as a miss, a wrong sum or a crash.
 - **VDP traffic:** about 30 port accesses a pass for the counters, between tests, never inside a test loop; about 45
-  writes after a miss. The card needs no gap between accesses at 2 MHz (6502-PICOVDP `README.md`).
+  writes after a miss. The card needs no gap between accesses at 2 MHz (AC6502-PICOVDP `README.md`).
 
 ### The screen
 

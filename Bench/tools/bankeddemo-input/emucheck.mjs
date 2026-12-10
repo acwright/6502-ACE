@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// BankedDemo (2026-11-21): check a BankedDemo DIAG image's input handling in 6502-EMULATOR.
+// BankedDemo (2026-11-21): check a BankedDemo DIAG image's input handling in AC6502-EMULATOR.
 //
 //   node emucheck.mjs IMAGE.crt [--vdp picovdp|tms9918a]
 //

@@ -275,13 +275,13 @@ adds the step's row to `buildup/STEPS.md`.
   - `checker.asm`, `pads.py` and `bu.mjs`;
   - the oracle files, the proof and the sweep;
   - the BIOS and cart images;
-  - the serial library `run` drives the ACE with (`6502-PICOVDP/tools/lib/ace.mjs`).
+  - the serial library `run` drives the ACE with (`AC6502-PICOVDP/tools/lib/ace.mjs`).
 - **The lock:**
   - `run`, `check --save` and `close` refuse to work if any frozen file has changed. Put the copy back, or write an
     amendment.
   - `build`, `oracle`, `prove` and `sweep` refuse to run at all.
   - `close` counts only runs made after the freeze, by these programs and this `bu.mjs`.
-  - Leave `6502-PICOVDP/tools/lib/ace.mjs` as it is until the build-up is done.
+  - Leave `AC6502-PICOVDP/tools/lib/ace.mjs` as it is until the build-up is done.
 - **The decisions:**
   - the owner's (*Decisions for the owner*, and the step order, FLOW-ROM and pair-plus-sum in
     `checker/DESIGN.md`);

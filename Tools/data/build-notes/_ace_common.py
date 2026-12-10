@@ -50,6 +50,6 @@ def boards_page(G):
 {table(["Part", "Program it with", "How"], [
     ["U8, AT28C256", f"{bios}, from AC6502-BIOS", "An EEPROM programmer, such as a TL866, before the chip goes in its socket"],
     ["U6, ATmega1284", "The AB Controller firmware in this repository", "Out of its socket, in a TL866-class programmer, with PlatformIO: <code>pio run -e atmega1284 -t upload</code> in <code>Firmware/AB Controller/</code>. It writes the fuses too" + (". Change 5 has the details" if rev == "1.0" else "")],
-    ["U3, the video card", "A PICO9918 PRO v2.0 running 6502-PICOVDP v1.0.0", "Solder a header pin into its <code>MDE1</code> pad, then load the release's <code>.uf2</code> with <code>picotool</code>: the README's <i>Video card</i> section has each step"],
+    ["U3, the video card", "A PICO9918 PRO v2.0 running AC6502-PICOVDP v1.0.0", "Solder a header pin into its <code>MDE1</code> pad, then load the release's <code>.uf2</code> with <code>picotool</code>: the README's <i>Video card</i> section has each step"],
 ] + ([["The ACE SD Adapter's Pico 2", "The ASDA Controller firmware in this repository", "Lift the Top off, hold BOOTSEL and copy <code>ASDA Controller.uf2</code> to the drive that appears"]] if rev == "1.1" else []), ["98pt", "150pt", None])}
 '''

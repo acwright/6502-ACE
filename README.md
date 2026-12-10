@@ -81,7 +81,7 @@ All AC6502 computers share:
 | Project | Description |
 |---------|-------------|
 | [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) | The shared BIOS (kernel, monitor, BASIC) for all AC6502 computers |
-| [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) | Firmware for the ACE's video card, on a PICO9918 PRO v2.0 |
+| [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) | Firmware for the ACE's video card, on a PICO9918 PRO v2.0 |
 | [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR) | Emulator for the whole family — desktop app, browser build, and a command line for scripted runs |
 | [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) | Template project for writing assembly language programs |
 | [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) | Template project for writing assembly language cartridges |
@@ -106,7 +106,7 @@ The single integrated board hosting the W65C02S CPU and all peripherals. Provide
 - **CPU**: W65C02S running at 1 MHz
 - **RAM**: 32KB SRAM (62256) + Optional 512K banked SRAM (AS6C4008)
 - **ROM**: 32KB EEPROM (28C256)
-- **Video**: PICO9918 PRO v2.0 running [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) (VGA 640×480); see [Video card](#video-card). The silkscreen and the BOM's value field say `Pico9918A`
+- **Video**: PICO9918 PRO v2.0 running [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) (VGA 640×480); see [Video card](#video-card). The silkscreen and the BOM's value field say `Pico9918A`
 - **Audio**: ARMSID SID chip emulator (3-voice synthesis, RCA output)
 - **Storage**: Storage adapter socket
 - **Serial**: R6551AP ACIA with MAX238 level shifter (RS-232 via DB9, 50–19200 baud). Male DB-9 wired
@@ -230,7 +230,7 @@ Whether each board works with the stock BIOS, and what it takes if not. The stoc
 |---|---|---|---|---|
 | ACE Alliance RAM Patch | 1.0 | **Nothing to support** | No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. On an ACE with BIOS 2.2.0 at 2 MHz the BIOS and BASIC run with an Alliance on it. | Its design (owner, 2026-11-28); bench, 2026-12-09 |
 | ACE Board | 1.0 | **After a step** | Fit the ACE RAM Patch Rev 1.1 in place of U12 and U13, or the BIOS doesn't find the `$8400` RAM window; and fit the video card's `/INT` diode, or a PICO9918 PRO holds `IRQB` high and the keyboard and serial input are dead. The build notes in [BOM.md](BOM.md#build-notes) have both. The RTC Adapter at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | Bench, 2026-11-03: `HW_PRESENT` reads `$FD` without the patch and `$FF` with it (see [ACE RAM Patch](#ace-ram-patch)); BOM.md build notes |
-| ACE Board | 1.1 | **Compatible** | The BIOS finds everything on the board: the banked RAM in both windows, the RTC, the CompactFlash slot, the serial port, the VIA, the SID and a PICO9918 PRO running 6502-PICOVDP. Rev 1.1 has the RAM Patch's decode and the `/INT` diode on the board. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The RTC Adapter or a DS1501 at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | BIOS 2.x `Kernal.asm` probes; the decode by `Tests/check-schematics.mjs` |
+| ACE Board | 1.1 | **Compatible** | The BIOS finds everything on the board: the banked RAM in both windows, the RTC, the CompactFlash slot, the serial port, the VIA, the SID and a PICO9918 PRO running AC6502-PICOVDP. Rev 1.1 has the RAM Patch's decode and the `/INT` diode on the board. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The RTC Adapter or a DS1501 at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | BIOS 2.x `Kernal.asm` probes; the decode by `Tests/check-schematics.mjs` |
 | ACE CF Adapter | 1.0, 1.1 | **Compatible** | Its CompactFlash card answers in IO 4 (`$8C00`), where the BIOS's storage probe looks, and `LOAD`, `SAVE` and `DIR` use it. | BIOS 2.x `Kernal.asm` `StInit`; bench, 2026-11-12: `CF` on the boot line |
 | ACE RAM Patch | 1.0 | **Nothing to support** | No registers of its own: it replaces the ACE Board 1.0's bank decode. Its decode is wrong, so don't fit one. The BIOS's probe still passes with it, because the probe tests only banks 0 and 1. | [Checking the banked RAM](#checking-the-banked-ram); BOM.md build notes |
 | ACE RAM Patch | 1.1 | **Nothing to support** | No registers of its own: it is the ACE Board 1.0's corrected bank decode. With it fitted, the BIOS finds both RAM windows. | Bench, 2026-11-03: `HW_PRESENT` `$FF` on 10 boots of 10 |
@@ -241,17 +241,17 @@ Whether each board works with the stock BIOS, and what it takes if not. The stoc
 
 ## Firmware
 
-This repository contains firmware for the ACE: [PlatformIO](https://platformio.org/)-based for the ACE board's keyboard controller, and built with the [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) for the ACE SD Adapter's Raspberry Pi Pico 2. The video card's firmware is [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP), and the ROM is [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS).
+This repository contains firmware for the ACE: [PlatformIO](https://platformio.org/)-based for the ACE board's keyboard controller, and built with the [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) for the ACE SD Adapter's Raspberry Pi Pico 2. The video card's firmware is [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP), and the ROM is [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS).
 
 ### Video card
 
-The ACE runs a PICO9918 PRO v2.0 (RP2354A) with 6502-PICOVDP, and BIOS 2.x. RP2040 PICO9918 boards (v1.x) can't run 6502-PICOVDP.
+The ACE runs a PICO9918 PRO v2.0 (RP2354A) with AC6502-PICOVDP, and BIOS 2.x. RP2040 PICO9918 boards (v1.x) can't run AC6502-PICOVDP.
 
 1. **Fit the `MDE1` pin:** solder one 0.1″ header pin into the PRO's `MDE1` pad.
 2. **Optionally, back up the stock firmware** from BOOTSEL: `picotool save -a stock.bin`. To restore it later, `picotool load -v -x stock.bin`. The backup has been made on a PRO; the restore is picotool's ordinary load and hasn't been tried.
-3. **Flash 6502-PICOVDP:** download `picovdp-v1.0.0.uf2` from the [v1.0.0 release](https://github.com/AC6502/AC6502-PICOVDP/releases/tag/v1.0.0) (SHA-256 `0b74cd9875cbffc46de7ec48a9bb6e0d4a76a3e796d2563615e17e6bed94afd5`). Hold BOOT, connect USB-C, and run `picotool load -v -x -f picovdp-v1.0.0.uf2`. The release build has no USB of its own, so every update needs BOOT again. The card can be flashed in the ACE's socket with the ACE switched off.
+3. **Flash AC6502-PICOVDP:** download `picovdp-v1.0.0.uf2` from the [v1.0.0 release](https://github.com/AC6502/AC6502-PICOVDP/releases/tag/v1.0.0) (SHA-256 `0b74cd9875cbffc46de7ec48a9bb6e0d4a76a3e796d2563615e17e6bed94afd5`). Hold BOOT, connect USB-C, and run `picotool load -v -x -f picovdp-v1.0.0.uf2`. The release build has no USB of its own, so every update needs BOOT again. The card can be flashed in the ACE's socket with the ACE switched off.
 4. **Burn BIOS 2.x to U8.** The ACE was tested with `v2.0.2`.
-5. **Check the first boot:** the AC6502 logo, then `AC6502 BIOS v2.2`, `BASIC v2.0 30718 BYTES FREE` and `RAM RTC CF SER VIA SID VDP`, at power-on and after the reset button (SW70). If `VDP` is missing from that line, the card isn't running 6502-PICOVDP.
+5. **Check the first boot:** the AC6502 logo, then `AC6502 BIOS v2.2`, `BASIC v2.0 30718 BYTES FREE` and `RAM RTC CF SER VIA SID VDP`, at power-on and after the reset button (SW70). If `VDP` is missing from that line, the card isn't running AC6502-PICOVDP.
 6. **Check the `MDE1` pin** from BASIC: `POKE 39939,4:POKE 39939,142:PRINT PEEK(39939):POKE 39939,0:POKE 39939,142` prints 172.
 
 On Rev 1.0, fit the `/INT` diode first (see [Building a Rev 1.0](BOM.md#build-notes)).

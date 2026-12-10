@@ -19,7 +19,7 @@ PARTS = [
     ['U4, the ACIA', 'Rockwell R6551AP, from Jameco', 'Out of production. Leave JP1 and JP2 open for it. The stock BIOS works with it. A W65C51 needs JP1 and JP2 closed and is at the builder\'s risk: the stock BIOS doesn\'t work with it.'],
     ['U2, the VIA', 'W65C22N', 'Leave JP3 bridged for it. A W65C22S drives its interrupt high as well as low: cut JP3 to fit one.'],
     ['U9, the SID', 'ARMSID', 'Every tested build uses one. Rev 1.1 has no <code>VDD</code> header: the ARMSID needs nothing at pin 28.'],
-    ['U3, the video card', 'PICO9918 PRO v2.0', 'Running 6502-PICOVDP. RP2040 PICO9918 boards (v1.x) can\'t run it. Rev 1.1 has the <code>/INT</code> diode on the board, so the card goes straight in its socket.'],
+    ['U3, the video card', 'PICO9918 PRO v2.0', 'Running AC6502-PICOVDP. RP2040 PICO9918 boards (v1.x) can\'t run it. Rev 1.1 has the <code>/INT</code> diode on the board, so the card goes straight in its socket.'],
     ['U18, the RTC', 'DS1511Y+, or a DS1501YN+, or the RTC Adapter', 'See <i>The RTC</i> below. Y2, the DS1501\'s 6 pF crystal, is fitted with any of them: lay its can flat on its pad and solder it there.'],
     ['U6', 'ATmega1284', 'The keyboard controller, programmed with the AB Controller firmware.'],
     ['BT1', 'CR2032 holder', 'The tested boards\' BAT-HLD-001-THM is obsolete; the parts list orders its listed continuation.'],
@@ -64,7 +64,7 @@ def pages(G):
     p4 = f'''
 {h2(None, "First power-on")}
 {boxes("SW69, IO ENABLE: all eight switches on.", "J1 on pins 1 and 2, J2 and J4 on pins 1 and 2, JP1 and JP2 open, JP3 bridged (page 2).", "A centre-positive 5 V supply. Switch on.")}
-<p>With the video card running 6502-PICOVDP and BIOS 2.2.0, the screen shows the AC6502 logo, then <code>AC6502 BIOS v2.2</code>, <code>BASIC v2.0 30718 BYTES FREE</code> and the cards the BIOS found: <code>RAM RTC CF SER VIA SID VDP</code>. If <code>VDP</code> is missing, the card isn't running 6502-PICOVDP.</p>
+<p>With the video card running AC6502-PICOVDP and BIOS 2.2.0, the screen shows the AC6502 logo, then <code>AC6502 BIOS v2.2</code>, <code>BASIC v2.0 30718 BYTES FREE</code> and the cards the BIOS found: <code>RAM RTC CF SER VIA SID VDP</code>. If <code>VDP</code> is missing, the card isn't running AC6502-PICOVDP.</p>
 <h3>Which cards did the BIOS find?</h3>
 <p>Type this at BASIC:</p>
 <pre>PRINT PEEK(781)</pre>

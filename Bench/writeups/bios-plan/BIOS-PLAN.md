@@ -12,7 +12,7 @@ from both AC6502-BIOS lines. Handed on:
 - **The KIM Board's ROMs:** the KIM's own chips already hold 1.7 and v1.1, and move to the board at `PLAN.md` P4.1.
 
 The session's bench scripts and per-boot logs are in this folder: `boot.mjs`, `rt.mjs`, `joy.mjs`, `raw.mjs`,
-`listen.mjs` (all on `6502-PICOVDP/tools/lib/ace.mjs`), and `boots.jsonl`, `rt.jsonl`, `joy.jsonl`.
+`listen.mjs` (all on `AC6502-PICOVDP/tools/lib/ace.mjs`), and `boots.jsonl`, `rt.jsonl`, `joy.jsonl`.
 
 **Written 2026-11-03; started 2026-11-11 with B1.** The owner agreed items B1–B3 on 2026-11-03. It replaces AC6502-BIOS
 `TODO.md`, whose three items were B1, B4 and B5; that file was deleted in the first BIOS commit (`857c95f`).
@@ -400,7 +400,7 @@ test card.
   properly; the paste transcripts are re-pinned (banner, and which echo a flooded ring drops).
 - **AC6502-EMULATOR 3.6.0** released (signed, notarized; 4 builds): open bus, `--cf-busy`, BIOS 1.7 and 2.1.0
   (`ce07871`), goldens re-captured on their own (`f4d7a5f`: 7 of 19 moved, the header and 2.1.0's ~8,000 extra
-  boot cycles behind the SID probe). **6502-PICOVDP** re-synced its oracle (`6c87261`, 28/28).
+  boot cycles behind the SID probe). **AC6502-PICOVDP** re-synced its oracle (`6c87261`, 28/28).
 - **Includes:** AC6502-ASM `6502.inc` (1.7) and `6502-VDP.inc` (2.1.0) with `CF_PROBE_POLLS`/`CF_PROBE_STAT`, both
   passing `check-include.py` against their tag; copied to AC6502-CRT, PRG, BIN and C. `6502-KIM.inc` no longer says a
   KIM can't take the family's other cards.
@@ -455,7 +455,7 @@ both; kept as `kim-baseline-2026-11-11-kimulator-1.4.0.json`), and the empty win
 the direct `GOTO`/`GOSUB` bug found that day (under B4's ACE results), then P4.1 in `PLAN.md`, and archive this file.
 
 The owner's rule (`CLAUDE.md`): the same fault elsewhere is the same issue. Before closing this plan, look at:
-- **Other copies of the BIOS:** `6502-PICOCALC/src/rom/bios_rom.h`, and whatever the DEV's DB Emulator loads.
+- **Other copies of the BIOS:** `AC6502-PICOCALC/src/rom/bios_rom.h`, and whatever the DEV's DB Emulator loads.
 - **Other models of the bus:** the PicoCalc and the DB Emulator's empty slots read something too. The PicoCalc is a
   gadget that never drives the spec, so it may reasonably stay as it is, but say so rather than leaving it unexamined.
 - **Other probes:** `ProbeSerial`, `ProbeGPIO` and `ProbeRTC` compare a written value with what reads back, so a floating
@@ -474,7 +474,7 @@ The owner's rule (`CLAUDE.md`): the same fault elsewhere is the same issue. Befo
 - **Never clear `HW_SC` (bit 4 of `HW_PRESENT`) on a running machine:** the IRQ handler then skips the serial card,
   its interrupt is never cleared and the machine goes deaf until reset (ACE, 2026-11-12, arming `$030D` with `$00`).
   To prove a boot rewrote `HW_PRESENT`, flip only the bit under test.
-- **ACE:** `6502-PICOVDP/tools/acectl.mjs`, BIOS 2.0 over serial. `HW_PRESENT` is `$030D`, 781 in BASIC.
+- **ACE:** `AC6502-PICOVDP/tools/acectl.mjs`, BIOS 2.0 over serial. `HW_PRESENT` is `$030D`, 781 in BASIC.
 - **After a build for release:** `npm run dist` removes `node_modules/@serialport/bindings-cpp/build`, and an app started
   from VS Code's terminal needs `ELECTRON_RUN_AS_NODE` unset.
 

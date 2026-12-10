@@ -12,7 +12,7 @@
 // DIAG build prints on every step. So `serve` runs from the start of the session to the end, and everything else
 // talks to it through files in queue/, as Tools/bench/daemon.mjs does.
 //
-// The port is opened as 6502-PICOVDP's tools/lib/ace.mjs opens it: non-blocking, set raw with stty, and read
+// The port is opened as AC6502-PICOVDP's tools/lib/ace.mjs opens it: non-blocking, set raw with stty, and read
 // through Node's tty stream, with no serialport package (which reads nothing on this Mac).
 //
 // Files: logs/session-STAMP.raw (the bytes as received), logs/session-STAMP.log (one line per event: time, RX line,
