@@ -1,0 +1,217 @@
+# The ACE's boards
+
+The KiCad designs for the ACE, one folder for each board, with a folder for each revision inside it. This page has
+each board in detail, and what applies to them all. Which revision to make is in the [front README](../README.md#which-revision-to-make),
+and every revision's history is in [REVISIONS.md](../REVISIONS.md). The designs open in KiCad 7.0 or later.
+
+## ACE Board
+`Hardware/ACE Board/`
+
+The single integrated board hosting the W65C02S CPU and all peripherals. Provides:
+
+- **CPU**: W65C02S running at 1 MHz
+- **RAM**: 32KB SRAM (62256) + Optional 512K banked SRAM (AS6C4008)
+- **ROM**: 32KB EEPROM (28C256)
+- **Video**: PICO9918 PRO v2.0 running [AC6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) (VGA 640×480); see [Video card](../Firmware/README.md#video-card). The silkscreen and the BOM's value field say `Pico9918A`
+- **Audio**: ARMSID SID chip emulator (3-voice synthesis, RCA output)
+- **Storage**: Storage adapter socket
+- **Serial**: R6551AP ACIA with MAX238 level shifter (RS-232 via DB9, 50–19200 baud). Male DB-9 wired
+  as **DTE**, like a PC, so reaching a laptop needs a **null-modem** cable. `RTS`, `DTR` and `DSR`
+  always reach the cable; the `CTS EN` and `DCD EN` jumpers (J2 and J4) pick ground or the cable for
+  those two inputs — **both default to ground**
+- **GPIO**: 65C22 VIA (20 GPIO pins, 2× 16-bit timers, shift register)
+- **RTC**: DS1511Y real-time clock with battery-backed NVRAM. Any revision also takes the RTC Adapter, and Rev 1.1 a DS1501; see [The RTC](#the-rtc)
+- **Keyboard Controller**: ATmega1284 running AB Controller firmware
+- **Input**: PS/2 keyboard connector and 8×8 keyboard matrix header
+- **Joystick**: Two Atari 2600-compatible joystick ports (JOYSTICK A on VIA PORT A and JOYSTICK B on VIA PORT B, `J6` and `J8`), read as `JOY(2)` and `JOY(1)` respectively. The same lines are on the box headers `J10` (PORT A) and `J9` (PORT B), which take a [GPIO Helper](https://github.com/AC6502/AC6502-COB) as a joystick instead, joined by its J1 (PORT A)
+- **Clock**: 16 MHz DIP-14 full can oscillator (X1); drives the ATmega1284 at 16 MHz and, through the 74HC163 divider (U5), the 65C02, VIA, ACIA and SID at 1 MHz, the speed every AC6502 is tested at. The PHI2 SELECT jumper (J1) offers 2 MHz on pins 2 and 3.
+  - **Rev 1.0: keep J1 on 1 MHz** (pins 1 and 2). Its SID is clocked from the 1 MHz output whatever J1 says, so at 2 MHz it answers only every other CPU cycle.
+  - **Rev 1.1: 2 MHz is an option at the builder's risk.** The CPU, VIA, ACIA and SID all follow J1. The limit the 2 MHz tests found, on 2026-11-11, is the RAM at U7: an Alliance AS6C62256 there misread at 2 MHz with one lot of 74HC00 at U14, the gate that makes `RB` and `WB`, and the Hitachi HM62256LP-70 read clean with the same 74HC00. The parts list orders the Hitachi for both revisions (2026-11-28), with a 74HC00 at U14. The cause of the Alliance's misreads isn't known. A made Rev 1.0 with an Alliance can misread at 1 MHz too: see the RAM row in [BOM.md's Known issues](../BOM.md#known-issues). The R6551AP is rated for 2 MHz, with no margin, and read back clean at that speed. BIOS 2.1.0 finds the CompactFlash card at boot at 2 MHz, and reads and writes it clean there (tested on Rev 1.0 with the 74HCT00 at U14, 2026-11-12); BIOS 2.0.x misses the card at boot at 2 MHz.
+
+**The serial handshake jumpers.** `CTS EN` and `DCD EN` (J2 and J4) both default to **ground**, and
+that is how the boards were built. Ground means the line is permanently asserted, so the ACIA can
+always send and always receive. Moved to the cable, they do real work — measured on a real R6551 in
+2026: `CTS` high stops the transmitter dead and `DCD` high stops the receiver, losing the byte that
+arrives. A board jumpered to the cable and plugged into something that does not assert those lines
+shows no banner and no echo at all, and looks broken when it is not.
+- **Reset**: Manual reset button (SW70, just above <kbd>Esc</kbd>) connected to the ATmega1284, which also provides power-on reset to the 65C02
+- **Power**: 5V DC via barrel jack, center-positive only. The jack goes straight to the power switch, so `VCC` gets the full 5 V, and nothing protects the board from a reversed supply
+
+**Cards on `CART` and `BUS`.** `IRQB`, `NMIB` and `RESB` are shared by several devices on the board and by
+anything plugged into `CART` and `BUS` (J17 and J18). A card may only pull
+those lines low, open-drain, and must never drive them high: a device that drives a shared line high holds it
+there against every other device that pulls it low. A video card built around a pico9918 has the same `/INT`
+problem as U3, and needs the same diode on the card.
+
+### The RTC
+
+U18 is the real-time clock, with 256 bytes of battery-backed NVRAM. The DS1511Y is a DS1501 with its 32.768 kHz
+crystal and a lithium cell built into one module: the same registers and pinout, so the BIOS runs either. The
+[RTC Adapter](https://github.com/AC6502/AC6502-COB#adapters), in AC6502-COB, is a DS1501 and its crystal on a plug that fits any revision's socket, for less. Rev 1.1
+also puts the crystal on the board (`Y2`), so its socket takes the bare chip too:
+
+| Rev | DS1511Y | RTC Adapter | DS1501 (DIP) |
+|---|---|---|---|
+| 1.0 | Yes, the part it was made and tested with | Yes, untested | No: it has no crystal |
+| 1.1 | Yes | Yes, untested | Yes, untested |
+
+With the RTC Adapter or a DS1501:
+- **Keep the CR2032 fitted** (`BT1`). It is the DS1501's only backup, so taking it out loses the time and the NVRAM.
+  A DS1511Y has its own cell as well.
+- **Use BIOS 1.8 or 2.2.0 or later.** A new DS1501 may start with its Crystal Select bit set, and then it runs slow
+  on the 6 pF crystal; the BIOS clears the bit at every boot from those releases on
+  ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)).
+- **The DS1501YN+, the DIP chip, is not for new designs** (NRND). Digi-Key lists it (2026-11-20); Mouser doesn't. The
+  RTC Adapter's DS1501YZN+, in SOIC, is active.
+
+### Known limits
+
+- **The SID probe:** BIOS 2.0.x missed the SID (an ARMSID) at 1 MHz about once in a dozen boots, because it read voice 3 only once. BIOS 2.1.0 reads it several times: on 2026-11-12 it found the ARMSID on 10 boots of 10, and with IO7 switched off on IO ENABLE (SW69) found no SID on 10 of 10. Use 2.1.0 or later.
+- **The CompactFlash probe:** BIOS 2.0.x waited for the card with a loop counted in CPU cycles, about 851 ms at 1 MHz and half that at 2 MHz, so a slow card could be missed. BIOS 2.1.0 passes over an empty slot at once and otherwise waits up to 3.0 s at 1 MHz (1.5 s at 2 MHz). A Promaster 128 MB card is ready in about 434 ms.
+
+## ACE CF Adapter
+`Hardware/ACE CF Adapter/`
+
+A CompactFlash adapter board that connects to the Storage header on the ACE Board. Provides:
+
+- **Interface**: 8-bit IDE (True IDE) mode
+- **Storage**: CompactFlash socket. The BIOS filesystem divides the card into 256 disk banks of 1 MB each, so 256 MB is the usable capacity regardless of the card fitted
+- **Revisions**: Rev 1.0 is the board on sale, and its silkscreen says `J21` for STORAGE and `J3` for the CF socket. See the [revision history](../REVISIONS.md#ace-cf-adapter)
+
+## ACE RAM Patch
+`Hardware/ACE RAM Patch/`
+
+A patch board for Rev 1.0 of the ACE Board that corrects the extended RAM (banked SRAM) decoding, with the same logic as Rev 1.1. U12 and U13 come off the ACE, chips and sockets, and the patch is soldered underneath in their place. Provides:
+
+- **Fix**: `LOADL` and `LOADH` go high only on a write to the bank register, `$83FF` or `$87FF`, while PHI2 is high. Rev 1.0 pulsed both latches whenever the bus was idle, and the first patch (Rev 1.0) fixed that but still loaded a latch on any write to `$8300`–`$83FE` and `$80FF`–`$82FF` (and the same in the `$8400` window)
+- **Interface**: two DIP-14 footprints of pin headers, J1 into U12's holes and J2 into U13's, soldered on both boards. The patch mounts front side up under the ACE, so its layout is not mirrored; U13's pin 1 is 23.00 mm from U12's pin 1 along the row
+- **Layout**: U1, J1, J2 and U2 in one row, 92.6 × 13.1 mm. J1 and J2 are on the front, facing the ACE; U1 (74HC00) and U2 (74HC02) are on the back, hanging below, so trim their leads flush on the front. The patch hangs about 8.5 mm below the ACE: the header, the board, and the chips
+- **Rev 1.1**: replaces the Rev 1.0 patch, which plugged into U13 alone
+- **Status**: Rev 1.1 is verified on hardware. Its decode passes `Tests/check-schematics.mjs`, and on 2026-11-03 an ACE Board Rev 1.0 with the patch fitted passed `node Tests/check-ram.mjs --expect FF` with every card in place: `HW_PRESENT` read `$FF` after each of 10 restarts, each latch loaded only on its own address, and every bank of both windows held its own patterns, with 0 failures in 3 runs. The same board had 0 failures in 3 runs without the video card and the CF Adapter, reading `$77`. Without the patch, a Rev 1.0 reads `$FD`, because the BIOS doesn't find the `$8400` window. See [Checking the banked RAM](../Tests/README.md#checking-the-banked-ram)
+
+## ACE Alliance RAM Patch
+`Hardware/ACE Alliance RAM Patch/`
+
+A patch board that runs an Alliance AS6C62256 as the ACE Board's 32 KB RAM, with the RAM's data pins behind a buffer. It plugs into U7's socket in place of the RAM, which moves to the patch's own socket. U7 is in the same place on Rev 1.0 and Rev 1.1, so it fits either. Provides:
+
+- **Buffer**: the RAM's D0–D7 reach the bus through a 74HCT245 (U2), and every other pin of U7's socket passes straight through to the RAM. A 74HC00 (U3) makes the buffer's controls from U7's own signals: the buffer is on only while the RAM is selected and `RB` or `WB` is low, and it drives the bus only during a read. The 74HCT245's TTL inputs take the Alliance's high outputs, which the Alliance guarantees only to 2.4 V
+- **Interface**: J1, a DIP-28 plug of 2.54 mm machined round pins, into U7's socket, with J1's pin 1 in U7's pin 1 (`PIN 1 = U7 PIN 1` on the silkscreen). The RAM's socket, U1, sits 5.08 mm to the right of J1, so its pins fall between J1's: solder J1 first and trim it flush, as the [build notes](../BOM.md#build-notes) say
+- **Layout**: 48.5 × 37.6 mm, over U7 and reaching right across U20
+- **Status**: Rev 1.0 is tested: on 2026-12-09 it ran the ACE at 2 MHz with an Alliance in its socket, and an Alliance that misread under the bench test programs directly in U7 read clean on it ([Bench/LOG.md](../Bench/LOG.md)). Why the Alliance misreads there isn't known. The ACE Board's parts list orders the Hitachi HM62256LP-70 for U7, which goes in U7's socket with no patch
+
+<!-- Stock BIOS: generated by Tools/bios/gen.py from Tools/data/bios.json. Edit that file, not this section. -->
+## Works with the stock BIOS
+
+Whether each board works with the stock BIOS, and what it takes if not. The stock BIOS for the ACE is **BIOS 2.x**, from the `main` branch of [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS). The other machines run BIOS 1.x, for a TMS9918A. The BIOS looks for each card in its own 1 KB window at boot, and uses only what it finds.
+
+- **Compatible:** the BIOS finds the board and uses it, built from its parts list with the jumpers the [Jumpers](#jumpers) table gives. A card counts only on the window the BIOS expects; on another window it's the builder's experiment.
+- **After a step:** it works once the builder does what the entry names, beyond the parts list and the jumpers.
+- **Not used by the BIOS:** safe beside it, but your own software drives it.
+- **Nothing to support:** the board has no registers for the BIOS to find, such as a backplane, a helper behind a card, or a cartridge's programmer.
+
+| Board | Rev | Stock BIOS | Why | Source |
+|---|---|---|---|---|
+| ACE Alliance RAM Patch | 1.0 | **Nothing to support** | No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. On an ACE with BIOS 2.2.0 at 2 MHz the BIOS and BASIC run with an Alliance on it. | Its design (owner, 2026-11-28); bench, 2026-12-09 |
+| ACE Board | 1.0 | **After a step** | Fit the ACE RAM Patch Rev 1.1 in place of U12 and U13, or the BIOS doesn't find the `$8400` RAM window; and fit the video card's `/INT` diode, or a PICO9918 PRO holds `IRQB` high and the keyboard and serial input are dead. The build notes in [BOM.md](../BOM.md#build-notes) have both. The RTC Adapter at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | Bench, 2026-11-03: `HW_PRESENT` reads `$FD` without the patch and `$FF` with it (see [ACE RAM Patch](#ace-ram-patch)); BOM.md build notes |
+| ACE Board | 1.1 | **Compatible** | The BIOS finds everything on the board: the banked RAM in both windows, the RTC, the CompactFlash slot, the serial port, the VIA, the SID and a PICO9918 PRO running AC6502-PICOVDP. Rev 1.1 has the RAM Patch's decode and the `/INT` diode on the board. Not yet built: its label is in [Which revision to make](../README.md#which-revision-to-make). The RTC Adapter or a DS1501 at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | BIOS 2.x `Kernal.asm` probes; the decode by `Tests/check-schematics.mjs` |
+| ACE CF Adapter | 1.0, 1.1 | **Compatible** | Its CompactFlash card answers in IO 4 (`$8C00`), where the BIOS's storage probe looks, and `LOAD`, `SAVE` and `DIR` use it. | BIOS 2.x `Kernal.asm` `StInit`; bench, 2026-11-12: `CF` on the boot line |
+| ACE RAM Patch | 1.0 | **Nothing to support** | No registers of its own: it replaces the ACE Board 1.0's bank decode. Its decode is wrong, so don't fit one. The BIOS's probe still passes with it, because the probe tests only banks 0 and 1. | [Checking the banked RAM](../Tests/README.md#checking-the-banked-ram); BOM.md build notes |
+| ACE RAM Patch | 1.1 | **Nothing to support** | No registers of its own: it is the ACE Board 1.0's corrected bank decode. With it fitted, the BIOS finds both RAM windows. | Bench, 2026-11-03: `HW_PRESENT` `$FF` on 10 boots of 10 |
+| ACE SD Adapter Bottom | 1.1 | **Compatible** | Designed for it: the board answers in IO 4 (`$8C00`) as the ACE CF Adapter's CompactFlash card does, so the BIOS uses its SD card, or its built-in drive, with no change. On an ACE with BIOS 2.2.0, at 1 and 2 MHz, the BIOS finds it at boot, and `LOAD`, `SAVE`, `DIR` and `FORMAT` work on both. | Its design (owner, 2026-11-15); bench, 2026-12-08 and 9 |
+| ACE SD Adapter Top | 1.1 | **Nothing to support** | No registers of its own: it carries the ACE SD Adapter Bottom's SD card socket and LEDs, stacked on it. | Its design (owner, 2026-11-19) |
+
+<!-- End of stock BIOS -->
+
+## Shared lines
+
+Five lines of the 6502 bus are shared by every board on it: `RESB`, `IRQB`, `NMIB`, `RDY` and `BE`. A board may pull one of these lines low, and nothing drives one high. Each line is held high by one 10kΩ pull-up resistor to VCC, on the board with the CPU: the ACE Board, the KIM Board, the VCS Board, the VCS Main Board, the COB CPU Card or CPU Card Pro, or the DEV Board. No other board has one. Two pull-ups on the same line would sit in parallel and lower its resistance, so a card that adds its own pull-up changes the machine for every other board. The VIAs and PIAs in the BOMs, the W65C22N and W65C21N, have open-drain interrupt outputs for this reason.
+
+**Interrupt outputs.** Whatever drives `IRQB` or `NMIB` may only pull it low. Every board is drawn for the parts in its BOM and works as shipped, with no jumper to cut or bridge:
+
+- **A part whose interrupt output is open-drain** (the W65C22N, W65C21N, W65C21S, R6551AP, DS1511Y, DS1501 and TMS9918A) drives the line directly, or through a diode with a solder jumper across it that ships bridged. The diode is fitted either way. To use a part that drives its interrupt high as well as low instead, such as a W65C22S or a replacement of your own, cut the jumper: the diode then lets the part only pull the line low. A board with no diode in the line can't take such a part. Of the two WDC port chips, only the VIA changes with its suffix: the W65C22S drives its interrupt both ways, but the W65C21S's two interrupt outputs are open-drain, as the W65C21N's are, so a PIA needs no diode.
+- **A part that drives its interrupt high as well as low** (the pico9918, the VERA module, and a microcontroller such as the ATmega1284 or a Raspberry Pi Pico) reaches the line through a diode, a BAT85 or a 1N914, with its cathode toward the part. Where a solder jumper sits across that diode, it ships open. The diode is then the only path to the line, so fit it, and never bridge the jumper, because the part would then hold the line high against every other interrupt source.
+- **A microcontroller wired to the line directly,** as on the ACE Board, the Mega Helper and the Flash Helper, drives it open-drain in its firmware: it sets the pin low or leaves it as an input, and never drives it high.
+
+The *Jumpers* section below gives each board's interrupt jumper.
+
+The same holds where a board has its own reset circuit. A reset switch, its timer and the transistor that pulls `RESB` low can be on any board, such as the COB Backplane Pro or the Clock Card, but the `RESB` pull-up is only ever on the board with the CPU. Each of those boards draws its pull-ups together, in one group on its schematic.
+
+The DEV Board is the exception on `RESB`. It stands in for a Main Board, so it owns reset: its Reset button goes to the Teensy, and the Teensy drives `RESB` onto the bus through U3, a level shifter that only sends signals out, as it drives `PHI2`. U3 holds `RESB` high or low, so the DEV Board has no `RESB` pull-up, and nothing else on its bus may pull `RESB` low. Connect a DEV only to a passive backplane, never to the COB Backplane Pro, whose reset circuit would pull against U3.
+
+**Not compatible with the DEV Board** (all COB boards, every revision):
+
+- **RTC Card:** its clock chip can pull `RESB` low against U3. The DEV's clock is the Teensy's own.
+- **Clock Card:** it drives `PHI2` and pulls `RESB` low, and U3 drives both.
+- **Clock Helper:** it halts and steps a real CPU through `RDY`. The DEV Board has its own Run/Stop and Step buttons.
+- **Blinkenlights Card:** the DEV's CPU and memory are inside the Teensy and their traffic stays there, so the LEDs wouldn't show the program running.
+- **Mega Helper:** its Arduino Mega is wired to drive the bus, and the DEV Board can't let go of it.
+
+The DEV Board can't release the bus, so `BE` is unsupported.
+
+`SOB` is a CPU pin that isn't on the bus. It is tied to VCC, directly or through a 10kΩ resistor.
+
+A few chips have a pull-up of their own inside the chip, such as an ATmega's reset pin. Where such a pin is wired to `RESB`, its pull-up of 30–60kΩ sits in parallel with the 10kΩ one. That's harmless, because whatever pulls `RESB` low can sink the extra current many times over.
+
+A revision that doesn't follow this yet says so in its known issues in [BOM.md](../BOM.md), with what to fit or remove.
+
+## Extra pins: `EXP0`–`EXP3` and `HRDB`
+
+`EXP` stands for "extra pin". Four pins of the 6502 bus are left for a builder's own use: pin 4 is `EXP1`, pin 6 is `EXP0`, pin 19 is `EXP3` and pin 21 is `EXP2`.
+
+Pins 4 and 6 have a second job. A cartridge ties both of them to GND. That pulls `HRDB` ("High ROM disable bar", active low) low on the board with the ROM, which takes `$C000–$FFFF` away from the ROM so that the cartridge answers there instead. So in a build that uses cartridges, pins 4 and 6 are reserved for `HRDB`, and nothing else may drive them. They are free as `EXP1` and `EXP0` only in a build that never uses cartridges. `EXP2` and `EXP3` are always free.
+
+How the boards treat pins 4 and 6:
+
+- **The ACE Board, the KIM Board and the VCS Board** join them to their ROM's `HRDB` input, and their silk says `HRDB`. The VCS Main Board joins them the same way from Rev 1.1.
+- **The COB Memory Card** joins them to its `HRDB` only through jumpers: fit two shunts on J2, or bridge JP1 and JP2, in a COB that takes cartridges. It is the only board with these jumpers, because the COB is the experimenter's build. The VCS Main Board Rev 1.0 had them too (J5, or JP3 and JP4); fit them, because the VCS always takes cartridges.
+- **A cartridge** (the ROM Cart, the Flash Cart, the KIM Keypad Card) ties them to GND.
+- **A board that only carries the bus through**, such as a backplane or a helper, calls them `EXP1` and `EXP0`, as its silk does, and a note on its schematic says what they carry.
+
+<!-- Jumpers: generated by Tools/jumpers/gen.py from Tools/data/jumpers.json. Edit that file, not this section. -->
+## Jumpers
+
+Some boards have solder jumpers, and pin headers that take a shunt. The tables below give every one: what it's for, how the board is shipped, and what to do with it. The **Needed** column marks the ones that matter:
+
+- **To run**: the board doesn't work until this is set. Set it before the first power-up.
+- **For serial**, **For interrupts**, **For cartridges**: the board runs without it, but that feature doesn't.
+- Blank: leave it as shipped unless you want what it offers.
+
+Where a header needs a shunt, the board's BOM lists it.
+
+**ACE Board**
+
+| Rev | Jumper | What it's for | As shipped | What to do | Needed |
+|---|---|---|---|---|---|
+| 1.0 | J1 | `PHI2 SELECT`: the CPU clock, 1 MHz (pins 1 and 2) or 2 MHz (pins 2 and 3). | No shunt. | Fit the shunt on pins 1 and 2, 1 MHz: at 2 MHz the sound chip, whose clock is always 1 MHz, answers only every other cycle. With no shunt the CPU has no clock. | To run |
+| 1.0, 1.1 | J2 | `CTS`: where the ACIA's `CTS` comes from. | No shunt. | Fit the shunt on pins 1 and 2, ground, as the boards are built. On pins 2 and 3 it takes `CTS` from the cable, and a cable that doesn't assert it stops the transmitter. With no shunt the input floats, and serial may not work. | For serial |
+| 1.0, 1.1 | J4 | `DCD`: where the ACIA's `DCD` comes from. | No shunt. | Fit the shunt on pins 1 and 2, ground, as the boards are built. On pins 2 and 3 it takes `DCD` from the cable, and a cable that doesn't assert it stops the receiver. With no shunt the input floats, and serial may not work. | For serial |
+| 1.1 | J1 | `PHI2 SELECT`: the CPU clock, 1 MHz (pins 1 and 2) or 2 MHz (pins 2 and 3). | No shunt. | Fit the shunt on pins 1 and 2, 1 MHz, the speed every AC6502 is tested at. Pins 2 and 3 run the CPU, VIA, ACIA and sound chip at 2 MHz together, at the builder's risk: see *Clock*. With no shunt the CPU has no clock. | To run |
+| 1.1 | JP1, JP2 | Options for the ACIA's crystal: JP1 puts R38 (1M) across it, and JP2 adds C32 (22pF) to ground. | Both open. | Leave them open for the R6551AP, the part the board is tested with. Close both for a Rockwell R65C51P1 or R65C51P2, whose oscillator won't start on the bare crystal (an R65C51P2 ran clean this way on a Serial Card on 2026-11-11). A WDC W65C51 needs them closed too, but it's at the builder's risk: the stock BIOS doesn't work with it. |  |
+| 1.1 | JP3 | Across D6, the diode in the W65C22N's interrupt line. | Bridged. | Leave it. The W65C22N's interrupt output is open-drain: it only pulls the line low, so the board works as shipped and D6 isn't needed. To fit a part that drives its interrupt high as well as low, such as a W65C22S, cut JP3 so the interrupt goes through D6. |  |
+
+<!-- End of jumpers -->
+
+<!-- Off-board headers: generated by Tools/offboard/gen.py from Tools/offboard/offboard.json, Tools/data/offboard.json and the PCB files. Edit those, not this section. -->
+## Off-board headers
+
+Some boards have small headers, such as `RESET SW`, `CLOCK ENBL SW`, `POWER LED` and `VCC`, that a standard build leaves empty. They are for a machine built into a full enclosure, which AC6502 doesn't offer today. In such a build, the parts a person handles are mounted on the case and wired to the board through these headers: the power jack, the switches, the LEDs and the keyboard. The matching parts on the board are then left off. For example, an ACE Board can sit inside a case with its power jack, power switch and key switches left off, and a Keyboard Helper as its keyboard.
+
+To build a board for a case:
+
+1. Fit the header, and wire the part on the case to it. The table says what goes on each pin.
+2. Leave off the parts on the board that the table names. A button on the case can work beside the board's own button, but some parts, such as an LED that shares the board's resistor, can't share.
+3. Set any jumper the table mentions. The [Jumpers](#jumpers) section has the rest.
+
+The connector follows the kind of build. A single-board machine, the ACE Board, the KIM Board or the VCS Board, uses plain 2.54 mm pin headers, which are simpler and cheaper. A board in a multi-board machine, every COB board and the separate boards of the VCS, the DEV and the KIM, uses JST XH, the family's standard for these headers.
+
+The table lists every off-board header on each board's newest revision, read from the board's PCB file.
+
+| Board | Rev | Header | Label | Connector | What it's for | Leave off |
+|---|---|---|---|---|---|---|
+| ACE Board | 1.1 | J3 | `RESET SW` | Pin header, 1×2, 2.54 mm | A reset button on the case. The header is wired across SW70, the board's own reset button. | SW70, if the case covers it. Both buttons reset the machine if it stays. |
+| ACE Board | 1.1 | J15 | `AUDIO` | Pin header, 1×2, 2.54 mm | Audio to a jack or an amplifier on the case: the same signal as J11 and J14, on pin 1, with ground on pin 2. | J11 and J14, if the case has its own jack. They can stay fitted beside it. |
+| ACE Board | 1.1 | J19 | `VCC` | Pin header, 1×2, 2.54 mm | Power from a jack and a switch on the case: 5 V on pin 1, ground on pin 2. The header is on `VCC` itself, past SW68, the power switch. | J16, the barrel jack, and SW68, the power switch. Nothing on the board protects this header, so the case's supply must be a regulated 5 V, wired the right way around. |
+| ACE Board | 1.1 | J20 | `POWER LED` | Pin header, 1×2, 2.54 mm | A power LED on the case: anode to pin 1 (`VCC`), cathode to pin 2, which runs through R26 to ground. | D1, the board's own power LED. It shares R26, so with both fitted each gets half the current. |
+| ACE Board | 1.1 | J22 | `KEYBOARD` | Pin header, 1×16, 2.00 mm | The keyboard matrix: `PA0`–`PA7` on pins 1–8 and `PB0`–`PB7` on pins 9–16. A keyboard on the case, such as a Keyboard Helper, connects here. | The key switches, SW1–SW67. |
+
+<!-- End of off-board headers -->
