@@ -1,4 +1,4 @@
-> **Moved 2026-11-28.** P11's record is now in 6502-ACE `Bench/`: its sessions in `LOG.md` (2026-11-09 to 2026-11-12), their logs in `logs/2026-11-09-cart-reads/` to `logs/2026-11-11-1mhz/`, and what they found in `2MHZ.md`; the KIM's 2 MHz session is in 6502-KIM `Bench/`. The programs and runners are `Tools/bench/` in every repository.
+> **Moved 2026-11-28.** P11's record is now in AC6502-ACE `Bench/`: its sessions in `LOG.md` (2026-11-09 to 2026-11-12), their logs in `logs/2026-11-09-cart-reads/` to `logs/2026-11-11-1mhz/`, and what they found in `2MHZ.md`; the KIM's 2 MHz session is in AC6502-KIM `Bench/`. The programs and runners are `Tools/bench/` in every repository.
 
 # P11 results: can the machines run at 2 MHz? (closed 2026-11-11)
 
@@ -61,7 +61,7 @@ Each fix is labelled with how far it has been proven:
   keep doing it when J1 returns. Not tested on the bench: on a real 6581 the pitch follows `PHI2`, so music would
   play an octave high at 2 MHz; how the ARMSID behaves there is unchecked. **Checked 2026-11-21 (owner):** on the
   owner's Rev 1.0 with change 8 at 2 MHz, the BIOS finds the ARMSID and `SOUND` plays an octave up
-  (`archive/plan/R1-P12-P16-2026-11-23.md`; 6502-ACE `BOM.md` build notes).
+  (`archive/plan/R1-P12-P16-2026-11-23.md`; AC6502-ACE `BOM.md` build notes).
 - **CompactFlash, explained: BIOS work.** The BIOS probe's timeout is counted in cycles, so it halves at 2 MHz and
   the card is missed at boot (`archive/bios-plan/BIOS-PLAN.md` B4); `cfinit` brings it up afterwards. The bit errors seen on 2026-11-10
   came from the USB card reader (pin 50 bent into pin 49's hole), not the ACE. **Bench check after the B4 release:** a
@@ -113,7 +113,7 @@ each takes it in place:
 
 **The rest of the ACE's `WB` loads, tested 2026-11-11 at 1 MHz** with the 74HCT00 in U14 and every I/O select
 connected (SW69-6 closed). The hour's soak had covered the main RAM only, and a later-ending `WB` leaves each part
-less data hold after its write. All clean: the banked RAM (6502-ACE `Tests/check-ram.mjs`, 3 runs over every byte of
+less data hold after its write. All clean: the banked RAM (AC6502-ACE `Tests/check-ram.mjs`, 3 runs over every byte of
 all 256 banks of both windows, 0 failures), the RTC's NVRAM (49,152 writes, 0 wrong) and the CompactFlash card (512 KB
 written and read back through the BIOS, 0 wrong). Not repeated at 2 MHz: the hold is measured in nanoseconds after
 `PHI2` falls, the same at either clock.
@@ -135,7 +135,7 @@ The **ACE Board 1.1** also takes:
 optional crystal parts beside Y1: a 1 MΩ resistor across XTLI–XTLO through a solder jumper, and 22 pF from XTLI to
 ground through another, both open by default (the R6551AP needs neither), closed for a WDC W65C51 or a Rockwell
 R65C51P1/P2. The COB Serial Card and Serial Card Pro already have them; on both revisions their note now reads "Close JP2 & JP3
-for WDC W65C51 or Rockwell R65C51P1/P2", and the README's jumper advice says the same (6502-COB `01c4a009`, done
+for WDC W65C51 or Rockwell R65C51P1/P2", and the README's jumper advice says the same (AC6502-COB `01c4a009`, done
 2026-11-11).
 
 The KIM Board stays 1 MHz only: a 2 MHz can there is the builder's risk. The common parts table in `PLAN.md` notes the

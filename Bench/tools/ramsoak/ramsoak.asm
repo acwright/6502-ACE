@@ -26,7 +26,7 @@
 PAGES = 0
 .endif
 
-; ---- The machine: 6502-BIOS BIOS.inc, and the ACE Rev 1.0 netlist (U19 and U20 decode, U3 MODE0/1 on A0/A1) --------
+; ---- The machine: AC6502-BIOS BIOS.inc, and the ACE Rev 1.0 netlist (U19 and U20 decode, U3 MODE0/1 on A0/A1) --------
 VC_DATA         := $9C00                ; port A: the foreground's
 VC_REG          := $9C01
 VC_DATA2        := $9C02                ; port B: the NMI and crash handlers' own. Each pair has its own pointer and

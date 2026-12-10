@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** RAMRIG's record is now in 6502-ACE `Bench/`: the bench check, T1 and BRK in `LOG.md`, their logs in `logs/2026-11-28-ramrig/`, the firmware generator and proof in `tools/ramrig/`, and what it found, with the runs kept for later, in `ALLIANCE-RAM.md`.
+> **Archived 2026-11-28.** RAMRIG's record is now in AC6502-ACE `Bench/`: the bench check, T1 and BRK in `LOG.md`, their logs in `logs/2026-11-28-ramrig/`, the firmware generator and proof in `tools/ramrig/`, and what it found, with the runs kept for later, in `ALLIANCE-RAM.md`.
 # RAMRIG: the Alliance RAM alone, on an Arduino Mega
 
 **Status: ruled by the owner, 2026-11-28; all seven decisions closed (see *Rulings*). The firmware and its proof are
@@ -485,7 +485,7 @@ goes back in the ACE when the rig is taken down.
   - U7.27 = `WB` = U14.11;
   - U14.6 = `/RWB` → U14.13;
   - U14.9 = `RWB`, U14.10 and U14.12 = `PHI2`.
-- **6502-ACE `REVISIONS.md`:** U14's role, and the one-wire fix.
+- **AC6502-ACE `REVISIONS.md`:** U14's role, and the one-wire fix.
 - **The Arduino Mega's pin map:** `framework-arduino-avr/variants/mega/pins_arduino.h`.
 - **The ATmega2560 datasheet:** I/O port timing (a pin is latched half a clock before the `in` that reads it), and
   instruction clocks.

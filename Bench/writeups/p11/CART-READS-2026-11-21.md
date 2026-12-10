@@ -1,4 +1,4 @@
-> **Moved 2026-11-28.** This session's record is now in 6502-ACE `Bench/`: `LOG.md` (2026-11-21), its logs in `logs/2026-11-21-cart-reads/`, and what it found in `ALLIANCE-RAM.md` and 6502-VCS `Bench/FLASH-CART-READS.md`.
+> **Moved 2026-11-28.** This session's record is now in AC6502-ACE `Bench/`: `LOG.md` (2026-11-21), its logs in `logs/2026-11-21-cart-reads/`, and what it found in `ALLIANCE-RAM.md` and AC6502-VCS `Bench/FLASH-CART-READS.md`.
 
 # CART-READS, 2026-11-21: the 1 MB cart is cleared; the ACE's RAM is the weak point
 
@@ -13,7 +13,7 @@ Earlier work: [`CART-READS.md`](CART-READS.md), [`CART-CLEAN.md`](CART-CLEAN.md)
 ## The setup
 
 The ACE Board Rev 1.0 with the RAM Patch 1.1, the `/INT` diode, the 74HCT00 in U14, and since 2026-11-21 the build
-notes' change 8 (the SID on J1's clock) and the P15 controller firmware (6502-ACE `30dd4b9`). J1 at **1 MHz**, BIOS 2.x,
+notes' change 8 (the SID on J1's clock) and the P15 controller firmware (AC6502-ACE `30dd4b9`). J1 at **1 MHz**, BIOS 2.x,
 the PICOVDP, SW69-6 open (the VIA off), VGA unplugged, as P11 ran it. The hand-built 1 MB cart in J17 with the loader
 image `CartReads-1M.crt` (crc32 `c39505a9`, verified on the Flash Helper first). Each run is `step4d` through
 `cart-reads/daemon.mjs`: 16 passes, about 75 s, the same program and counts as P11's. A run is **failing** at 50 or

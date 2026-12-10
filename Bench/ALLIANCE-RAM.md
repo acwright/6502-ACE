@@ -148,7 +148,7 @@ these records follow they rank below the scope's and the strip-down's evidence.
 - **The banked RAM didn't show it.** `bankreads` ran `step4d`'s loop from main RAM (146 misreads as built) and from
   each banked window (0 in both), so the AS6C4008 stays on `RB` (2026-11-23).
 - **The COB showed it too, as built, at 1 MHz.** With an Alliance on its Memory Card 1.0 and the 1 MB cart, the COB
-  read 0 at about 4.6 V (USB through the Backplane Pro 1.0's diode) and 21–25 a run at about 5 V (6502-COB's
+  read 0 at about 4.6 V (USB through the Backplane Pro 1.0's diode) and 21–25 a run at about 5 V (AC6502-COB's
   `Bench/LOG.md`, 2026-11-23).
 
 ## What the datasheets say

@@ -1,4 +1,4 @@
-> **Moved 2026-11-28.** The clean's runs are in 6502-ACE `Bench/LOG.md` (2026-11-11) and `logs/2026-11-11-1mhz/`, and what they showed in 6502-VCS `Bench/FLASH-CART-READS.md`.
+> **Moved 2026-11-28.** The clean's runs are in AC6502-ACE `Bench/LOG.md` (2026-11-11) and `logs/2026-11-11-1mhz/`, and what they showed in AC6502-VCS `Bench/FLASH-CART-READS.md`.
 
 # CART-CLEAN: an ultrasonic clean of the hand-built 1 MB Flash Cart (2026-11-11)
 
@@ -21,7 +21,7 @@ same ACE straight after gave 0 in all eight runs. Logs: `cart-reads/logs/step4d-
 
 ## The cart is safe in an ultrasonic bath
 
-Its parts are surface-mounted ICs and ceramic capacitors only (6502-VCS `Production/Flash Cart/Rev 1.1/bom.csv`).
+Its parts are surface-mounted ICs and ceramic capacitors only (AC6502-VCS `Production/Flash Cart/Rev 1.1/bom.csv`).
 There's no crystal, oscillator, switch or socket, which are the parts ultrasound can damage.
 
 ## Never put IPA straight into the tank

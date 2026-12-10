@@ -1,4 +1,4 @@
-# Bill of materials: 6502-ACE
+# Bill of materials: AC6502-ACE
 
 Every part for every board in this repository, by revision, with supplier numbers.
 
@@ -62,7 +62,7 @@ How to build each board, where it needs more than its parts list.
 
 **RTC:** U18 takes a DS1511Y+, the part every ACE has been tested with. Any revision also takes the [RTC Adapter](https://github.com/AC6502/AC6502-COB#adapters) in its place, a DS1501 and its crystal on a plug, for less; its build notes are in 6502-COB. Rev 1.1 also takes a DS1501YN+ there: the DS1511Y is a DS1501 with its crystal and a lithium cell built in, and Rev 1.1 has the crystal on the board (`Y2`). A Rev 1.0 has no crystal, so it takes the DS1511Y or the adapter. The DS1501 option and the adapter are untested. With the adapter or a DS1501:
 - **Keep the CR2032 fitted** (`BT1`). It is the DS1501's only backup, so taking it out loses the time and the NVRAM. A DS1511Y has its own cell as well.
-- **Use BIOS 1.8 or 2.2.0 or later.** A new DS1501 may start with its Crystal Select bit set, and then it runs slow on the 6 pF crystal; the BIOS clears the bit at every boot from those releases on ([6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)).
+- **Use BIOS 1.8 or 2.2.0 or later.** A new DS1501 may start with its Crystal Select bit set, and then it runs slow on the 6 pF crystal; the BIOS clears the bit at every boot from those releases on ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)).
 - **The DS1501YN+ is not for new designs** (NRND). Digi-Key lists it (2026-11-20); Mouser doesn't.
 
 **Power:** use a centre-positive 5 V supply only, on either revision. Nothing on the board protects it from a reversed supply: the barrel jack goes straight to the power switch, so `VCC` gets the supply's full 5 V.
@@ -221,7 +221,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 - **U4:** Rockwell R6551AP, out of production: fit this one, because the stock BIOS works with it. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial. A WDC W65C51 fits the same boards with the jumpers closed, at the builder's risk: its transmit-empty status bit doesn't work, so the stock BIOS doesn't work with it.
 - **U7:** Hitachi HM62256LP-70, out of production: buy it from Jameco. The parts lists order it from 2026-11-28, in place of the Alliance AS6C62256 they ordered before. The Alliance has misread on the family's machines, now and then returning a byte with one bit wrong, so that programs crash or misbehave; the Hitachi hasn't, in testing on the ACE and the KIM.
 - **U9:** A modern replacement for the MOS 6581 SID, which is out of production. Every tested build uses one. A real 6581 also needs 12 V at pin 28, which the standard build does not provide.
-- **U18:** Or the RTC Adapter (6502-COB), a DS1501 on a plug, for less, on any revision. See the build notes.
+- **U18:** Or the RTC Adapter (AC6502-COB), a DS1501 on a plug, for less, on any revision. See the build notes.
 - **U18:** Or a DS1501YN+, which runs on Y2. See the build notes.
 - **Y2:** The DS1501's crystal. It must be 6 pF: a 12.5 pF crystal needs a BIOS change. Lay the can flat on its pad and solder it there.
 - **Y2:** Fit it with a DS1511Y too, which has no pins to meet it.
@@ -313,7 +313,7 @@ U12 and U13 are not listed: fit the ACE RAM Patch Rev 1.1 in their sockets. See 
 - **U4:** Rockwell R6551AP, out of production: fit this one, because the stock BIOS works with it. A Rockwell R65C51P1 or R65C51P2 also works, but only where the board has the ACIA's crystal jumpers and they are closed: the Serial Card and Serial Card Pro (JP2, JP3), the ACE Board 1.1 (JP1, JP2) and the KIM Board 1.1 (JP2, JP3). On a bare crystal it gives no serial. A WDC W65C51 fits the same boards with the jumpers closed, at the builder's risk: its transmit-empty status bit doesn't work, so the stock BIOS doesn't work with it.
 - **U7:** Hitachi HM62256LP-70, out of production: buy it from Jameco. The parts lists order it from 2026-11-28, in place of the Alliance AS6C62256 they ordered before. The Alliance has misread on the family's machines, now and then returning a byte with one bit wrong, so that programs crash or misbehave; the Hitachi hasn't, in testing on the ACE and the KIM.
 - **U9:** A modern replacement for the MOS 6581 SID, which is out of production. Every tested build uses one. A real 6581 also needs 12 V at pin 28, which the standard build does not provide.
-- **U18:** Or the RTC Adapter (6502-COB), a DS1501 on a plug, for less, on any revision. See the build notes.
+- **U18:** Or the RTC Adapter (AC6502-COB), a DS1501 on a plug, for less, on any revision. See the build notes.
 
 
 ## ACE CF Adapter

@@ -19,7 +19,7 @@
 .setcpu "65C02"
 .import __LOOP_LOAD__, __LOOP_RUN__, __LOOP_SIZE__
 
-; ---- The machine: 6502-BIOS BIOS.inc (IO 6, the VIA, $9400-$940F) -------------------------------------------------
+; ---- The machine: AC6502-BIOS BIOS.inc (IO 6, the VIA, $9400-$940F) -------------------------------------------------
 VIA_ORB         := $9400                ; port B, J9: the record
 VIA_ORA         := $9401                ; port A, J10: PA0 is the scope pin
 VIA_DDRB        := $9402

@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** SCOPE's record is now in 6502-ACE `Bench/`: the two sessions in `LOG.md` (2026-11-23 and 2026-11-24), their data and run logs in `logs/2026-11-23-scope/` and `logs/2026-11-24-scope-rb/`, the scripts in `tools/scope/`, and what they found in `ALLIANCE-RAM.md`.
+> **Archived 2026-11-28.** SCOPE's record is now in AC6502-ACE `Bench/`: the two sessions in `LOG.md` (2026-11-23 and 2026-11-24), their data and run logs in `logs/2026-11-23-scope/` and `logs/2026-11-24-scope-rb/`, the scripts in `tools/scope/`, and what they found in `ALLIANCE-RAM.md`.
 # SCOPE: the RAM read hold, measured (2026-11-23)
 
 The first scope work on the read-hold fault (P11, P18; the doc "RAM Read Hold: 2 MHz and the One-Wire Fix"). P11 dropped
@@ -354,7 +354,7 @@ audited the test programs, the runners and the scope tools.
   registers. Only the VIA-window conditions (3 and 6, with the VIA off) read an empty bus. The soak also labels the
   VIAON build's conditions 3 and 6 with the default build's names, and takes the re-read as the true value without
   checking it against the image.
-- `summarise.mjs` decodes against whatever `BIOS.bin` is in the 6502-BIOS working tree, so re-summarising an older
+- `summarise.mjs` decodes against whatever `BIOS.bin` is in the AC6502-BIOS working tree, so re-summarising an older
   log uses the wrong ROM. For pages `$E0`–`$FF`, its "A13-flipped" class describes a 1-to-0 flip, the opposite of
   this fault.
 - `delay.py` saves no capture settings, and `oe.py` and `pulse.py` leave the scope's timebase changed.

@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** Copied as it stood to 6502-ACE `Bench/logs/2026-11-24-buildup/STEPS.md`, beside the runs it closes; the sittings are in `Bench/LOG.md`.
+> **Archived 2026-11-28.** Copied as it stood to AC6502-ACE `Bench/logs/2026-11-24-buildup/STEPS.md`, beside the runs it closes; the sittings are in `Bench/LOG.md`.
 # STEPS: one row per step closed (bu.mjs close)
 
 ## Before step −1 (2026-11-24, the owner)
@@ -57,7 +57,7 @@
   identical to the pinned image (SHA-256 `cb4adfbf…`, `logs/cart-verify/s2-try1,2,5.crt`). Reads 3 and 4 stopped
   on the Helper's known `READ_PAGE` timeout and aren't counted. `id` answered between them (U1 and U2 `$BF $B7`).
 - **The 512 KB cart, for A8** (Flash Helper, during −1L run B): `id` U1 `$BF $B7`, U2 not fitted. As found it held
-  `BankedDemo-VDP-512K.crt` from 6502-ASM (three identical reads, crc32 `5b5213cc`, `logs/cart512-verify/try1-3.crt`).
+  `BankedDemo-VDP-512K.crt` from AC6502-ASM (three identical reads, crc32 `5b5213cc`, `logs/cart512-verify/try1-3.crt`).
   Programmed with `CartReads-512K.crt` (owner's go-ahead; `program --verify`: every byte matches), then three complete
   reads, all identical to it (SHA-256 `69eebfed…`, `logs/cart512-verify/after-try1-3.crt`).
 - **The 512 KB cart after −1L512** (Flash Helper, during A8 step 4's run A): three complete reads, all identical to

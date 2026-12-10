@@ -1,4 +1,4 @@
-> **Moved 2026-11-28.** CART-READS' record is now in the repositories: the sessions in 6502-ACE `Bench/LOG.md` (2026-11-09 and 2026-11-10) with their logs in `logs/2026-11-09-cart-reads/` and `logs/2026-11-10-cart-bisection/`, the KIM's run of the cart in 6502-KIM `Bench/`, and what they found in 6502-VCS `Bench/FLASH-CART-READS.md`. The programs and runners are `Tools/bench/` in every repository.
+> **Moved 2026-11-28.** CART-READS' record is now in the repositories: the sessions in AC6502-ACE `Bench/LOG.md` (2026-11-09 and 2026-11-10) with their logs in `logs/2026-11-09-cart-reads/` and `logs/2026-11-10-cart-bisection/`, the KIM's run of the cart in AC6502-KIM `Bench/`, and what they found in AC6502-VCS `Bench/FLASH-CART-READS.md`. The programs and runners are `Tools/bench/` in every repository.
 
 # CART-READS: the `$FF` cart reads on the ACE (`PLAN.md` P11)
 

@@ -10,12 +10,12 @@ Version 1.0.0. `ASDA Controller.uf2`, in this folder, is the build to flash.
 > **Tested on an adapter.** On 2026-12-08 and 9 the first ACE SD Adapter ran on an ACE with the stock BIOS 2.2.0,
 > at 1 and 2 MHz: the BIOS found it at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an
 > SD card, every file reading back byte for byte, and [cffs](https://github.com/AC6502/AC6502-CFFS) read and wrote the
-> same card on a computer (6502-ACE [`Bench/LOG.md`](../../Bench/LOG.md)).
+> same card on a computer (AC6502-ACE [`Bench/LOG.md`](../../Bench/LOG.md)).
 > The controller's logic is also tested on the Mac, against the stock BIOS 1.8 and 2.2.0 in an emulator. On Pico 2 test
 > rigs its bus is timed, its SD card and flash drivers run on real media, and the stock BIOS runs against it, both
 > on real media and through its bus (`tests/bench/`, where the measured times are).
 
-The Storage Card Pro 1.1 in [6502-COB](https://github.com/AC6502/AC6502-COB) has the same circuit. Its firmware, the
+The Storage Card Pro 1.1 in [AC6502-COB](https://github.com/AC6502/AC6502-COB) has the same circuit. Its firmware, the
 **SCP Controller**, is a copy of this one: the two are the same, file for file, except `product.h` (the board's name)
 and this README. `Tools/firmware/twins.py --check --all` checks that.
 
@@ -181,5 +181,5 @@ The build stamps the version and a hash of the sources into the `.uf2`. After ch
 
 MIT; see [LICENSE](LICENSE). The board headers in `rp2350/boards/` include the Pico SDK's `pico2.h`,
 which is under the SDK's BSD-3-Clause licence. The tests carry two things from elsewhere, both MIT:
-Troy Schrapel's vrEmu6502 in `tests/bios/vrEmu6502/`, with its licence, and the BIOS ROMs from 6502-BIOS in
+Troy Schrapel's vrEmu6502 in `tests/bios/vrEmu6502/`, with its licence, and the BIOS ROMs from AC6502-BIOS in
 `tests/bios/roms/`.

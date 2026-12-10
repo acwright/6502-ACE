@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** Its findings are now in 6502-ACE `Bench/ALLIANCE-RAM.md` (*What the datasheets say*, and H1–H8 under *Kept for later*), cited to the legs' logs in `Bench/logs/2026-11-27-scoperom/`.
+> **Archived 2026-11-28.** Its findings are now in AC6502-ACE `Bench/ALLIANCE-RAM.md` (*What the datasheets say*, and H1–H8 under *Kept for later*), cited to the legs' logs in `Bench/logs/2026-11-27-scoperom/`.
 # RAM-DATASHEETS: the RAM datasheets against the read fault
 
 **Status: an analysis for the owner, 2026-11-27.** It reads three datasheets against SCOPEROM's 2 MHz record and its raw
@@ -470,7 +470,7 @@ compared across a change (A21).
   - the bench notes of L1, L2, L4, L4b, L6 and L8.
 - **The netlist and PCB:**
   - D5's loads from `gatesim/nets-ace-rev1.0.txt`;
-  - U7's nearest capacitor from the Rev 1.0 PCB (`6502-ACE/Hardware/ACE Board/Rev 1.0/ACE Board.kicad_pcb`): C16,
+  - U7's nearest capacitor from the Rev 1.0 PCB (`AC6502-ACE/Hardware/ACE Board/Rev 1.0/ACE Board.kicad_pcb`): C16,
     100 nF, VCC to GND.
 - **The measured timing:**
   - Recomputed from every capture's JSON in `logs/scoperom-2026-11-27/L1`, `L2`, `L4`, `L4b`, `L6` and `L8`. The

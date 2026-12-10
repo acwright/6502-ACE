@@ -1,4 +1,4 @@
-6502-ACE
+AC6502-ACE
 ========
 
 ![6502-ACE.png](./Images/6502-ACE.png)
@@ -70,25 +70,25 @@ All AC6502 computers share:
 
 | Project | Description |
 |---------|-------------|
-| [6502-ACE](https://github.com/AC6502/AC6502-ACE) | All-in-one Computer Experience — A single board computer (YOU ARE HERE) |
-| [6502-COB](https://github.com/AC6502/AC6502-COB) | Computer On a Backplane — Modular desktop computer with expandable card slots |
-| [6502-DEV](https://github.com/AC6502/AC6502-DEV) | Development Environment Vehicle — Emulation-based dev system |
-| [6502-KIM](https://github.com/AC6502/AC6502-KIM) | Keypad Input Monitor - KIM-1 inspired minimal computer |
-| [6502-VCS](https://github.com/AC6502/AC6502-VCS) | Video Computer System — Cartridge-based retro gaming console |
+| [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) | All-in-one Computer Experience — A single board computer (YOU ARE HERE) |
+| [AC6502-COB](https://github.com/AC6502/AC6502-COB) | Computer On a Backplane — Modular desktop computer with expandable card slots |
+| [AC6502-DEV](https://github.com/AC6502/AC6502-DEV) | Development Environment Vehicle — Emulation-based dev system |
+| [AC6502-KIM](https://github.com/AC6502/AC6502-KIM) | Keypad Input Monitor - KIM-1 inspired minimal computer |
+| [AC6502-VCS](https://github.com/AC6502/AC6502-VCS) | Video Computer System — Cartridge-based retro gaming console |
 
 ## Software
 
 | Project | Description |
 |---------|-------------|
-| [6502-BIOS](https://github.com/AC6502/AC6502-BIOS) | The shared BIOS (kernel, monitor, BASIC) for all AC6502 computers |
+| [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS) | The shared BIOS (kernel, monitor, BASIC) for all AC6502 computers |
 | [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP) | Firmware for the ACE's video card, on a PICO9918 PRO v2.0 |
 | [6502-EMULATOR](https://github.com/acwright/6502-EMULATOR) | Emulator for the whole family — desktop app, browser build, and a command line for scripted runs |
-| [6502-PRG](https://github.com/AC6502/AC6502-PRG) | Template project for writing assembly language programs |
-| [6502-CRT](https://github.com/AC6502/AC6502-CRT) | Template project for writing assembly language cartridges |
-| [6502-ASM](https://github.com/AC6502/AC6502-ASM) | Assembly language example programs and demos |
-| [6502-BAS](https://github.com/AC6502/AC6502-BAS) | BASIC program listings |
-| [6502-WOZMON](https://github.com/AC6502/AC6502-WOZMON) | Wozmon as a standalone ROM |
-| [6502-NOP](https://github.com/AC6502/AC6502-NOP) | An all-NOP ROM, for probing a board during bring-up |
+| [AC6502-PRG](https://github.com/AC6502/AC6502-PRG) | Template project for writing assembly language programs |
+| [AC6502-CRT](https://github.com/AC6502/AC6502-CRT) | Template project for writing assembly language cartridges |
+| [AC6502-ASM](https://github.com/AC6502/AC6502-ASM) | Assembly language example programs and demos |
+| [AC6502-BAS](https://github.com/AC6502/AC6502-BAS) | BASIC program listings |
+| [AC6502-WOZMON](https://github.com/AC6502/AC6502-WOZMON) | Wozmon as a standalone ROM |
+| [AC6502-NOP](https://github.com/AC6502/AC6502-NOP) | An all-NOP ROM, for probing a board during bring-up |
 | [6502-DOCS](https://github.com/acwright/6502-DOCS) | The documentation site — the guide, the printable reference cards, branding and label artwork |
 | [cffs](https://github.com/AC6502/AC6502-CFFS) | Builds CompactFlash disk images for the BIOS filesystem |
 | [bastok](https://github.com/AC6502/AC6502-BASTOK) | Tokenizes BASIC listings into `.prg` images, and back |
@@ -141,7 +141,7 @@ problem as U3, and needs the same diode on the card.
 
 U18 is the real-time clock, with 256 bytes of battery-backed NVRAM. The DS1511Y is a DS1501 with its 32.768 kHz
 crystal and a lithium cell built into one module: the same registers and pinout, so the BIOS runs either. The
-[RTC Adapter](https://github.com/AC6502/AC6502-COB#adapters), in 6502-COB, is a DS1501 and its crystal on a plug that fits any revision's socket, for less. Rev 1.1
+[RTC Adapter](https://github.com/AC6502/AC6502-COB#adapters), in AC6502-COB, is a DS1501 and its crystal on a plug that fits any revision's socket, for less. Rev 1.1
 also puts the crystal on the board (`Y2`), so its socket takes the bare chip too:
 
 | Rev | DS1511Y | RTC Adapter | DS1501 (DIP) |
@@ -154,7 +154,7 @@ With the RTC Adapter or a DS1501:
   A DS1511Y has its own cell as well.
 - **Use BIOS 1.8 or 2.2.0 or later.** A new DS1501 may start with its Crystal Select bit set, and then it runs slow
   on the 6 pF crystal; the BIOS clears the bit at every boot from those releases on
-  ([6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)).
+  ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)).
 - **The DS1501YN+, the DIP chip, is not for new designs** (NRND). Digi-Key lists it (2026-11-20); Mouser doesn't. The
   RTC Adapter's DS1501YZN+, in SOIC, is active.
 
@@ -219,7 +219,7 @@ Each revision carries one of three labels:
 <!-- Stock BIOS: generated by Tools/bios/gen.py from Tools/data/bios.json. Edit that file, not this section. -->
 ## Works with the stock BIOS
 
-Whether each board works with the stock BIOS, and what it takes if not. The stock BIOS for the ACE is **BIOS 2.x**, from the `main` branch of [6502-BIOS](https://github.com/AC6502/AC6502-BIOS). The other machines run BIOS 1.x, for a TMS9918A. The BIOS looks for each card in its own 1 KB window at boot, and uses only what it finds.
+Whether each board works with the stock BIOS, and what it takes if not. The stock BIOS for the ACE is **BIOS 2.x**, from the `main` branch of [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS). The other machines run BIOS 1.x, for a TMS9918A. The BIOS looks for each card in its own 1 KB window at boot, and uses only what it finds.
 
 - **Compatible:** the BIOS finds the board and uses it, built from its parts list with the jumpers the [Jumpers](#jumpers) table gives. A card counts only on the window the BIOS expects; on another window it's the builder's experiment.
 - **After a step:** it works once the builder does what the entry names, beyond the parts list and the jumpers.
@@ -229,8 +229,8 @@ Whether each board works with the stock BIOS, and what it takes if not. The stoc
 | Board | Rev | Stock BIOS | Why | Source |
 |---|---|---|---|---|
 | ACE Alliance RAM Patch | 1.0 | **Nothing to support** | No registers of its own: it carries the 32 KB RAM at `$0000`–`$7FFF` in U7's socket, which the BIOS uses as it uses a RAM fitted there directly. On an ACE with BIOS 2.2.0 at 2 MHz the BIOS and BASIC run with an Alliance on it. | Its design (owner, 2026-11-28); bench, 2026-12-09 |
-| ACE Board | 1.0 | **After a step** | Fit the ACE RAM Patch Rev 1.1 in place of U12 and U13, or the BIOS doesn't find the `$8400` RAM window; and fit the video card's `/INT` diode, or a PICO9918 PRO holds `IRQB` high and the keyboard and serial input are dead. The build notes in [BOM.md](BOM.md#build-notes) have both. The RTC Adapter at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | Bench, 2026-11-03: `HW_PRESENT` reads `$FD` without the patch and `$FF` with it (see [ACE RAM Patch](#ace-ram-patch)); BOM.md build notes |
-| ACE Board | 1.1 | **Compatible** | The BIOS finds everything on the board: the banked RAM in both windows, the RTC, the CompactFlash slot, the serial port, the VIA, the SID and a PICO9918 PRO running 6502-PICOVDP. Rev 1.1 has the RAM Patch's decode and the `/INT` diode on the board. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The RTC Adapter or a DS1501 at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | BIOS 2.x `Kernal.asm` probes; the decode by `Tests/check-schematics.mjs` |
+| ACE Board | 1.0 | **After a step** | Fit the ACE RAM Patch Rev 1.1 in place of U12 and U13, or the BIOS doesn't find the `$8400` RAM window; and fit the video card's `/INT` diode, or a PICO9918 PRO holds `IRQB` high and the keyboard and serial input are dead. The build notes in [BOM.md](BOM.md#build-notes) have both. The RTC Adapter at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | Bench, 2026-11-03: `HW_PRESENT` reads `$FD` without the patch and `$FF` with it (see [ACE RAM Patch](#ace-ram-patch)); BOM.md build notes |
+| ACE Board | 1.1 | **Compatible** | The BIOS finds everything on the board: the banked RAM in both windows, the RTC, the CompactFlash slot, the serial port, the VIA, the SID and a PICO9918 PRO running 6502-PICOVDP. Rev 1.1 has the RAM Patch's decode and the `/INT` diode on the board. Not yet built: its label is in [Which revision to make](#which-revision-to-make). The RTC Adapter or a DS1501 at U18 in place of the DS1511Y needs BIOS 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see [The RTC](#the-rtc). | BIOS 2.x `Kernal.asm` probes; the decode by `Tests/check-schematics.mjs` |
 | ACE CF Adapter | 1.0, 1.1 | **Compatible** | Its CompactFlash card answers in IO 4 (`$8C00`), where the BIOS's storage probe looks, and `LOAD`, `SAVE` and `DIR` use it. | BIOS 2.x `Kernal.asm` `StInit`; bench, 2026-11-12: `CF` on the boot line |
 | ACE RAM Patch | 1.0 | **Nothing to support** | No registers of its own: it replaces the ACE Board 1.0's bank decode. Its decode is wrong, so don't fit one. The BIOS's probe still passes with it, because the probe tests only banks 0 and 1. | [Checking the banked RAM](#checking-the-banked-ram); BOM.md build notes |
 | ACE RAM Patch | 1.1 | **Nothing to support** | No registers of its own: it is the ACE Board 1.0's corrected bank decode. With it fitted, the BIOS finds both RAM windows. | Bench, 2026-11-03: `HW_PRESENT` `$FF` on 10 boots of 10 |
@@ -241,7 +241,7 @@ Whether each board works with the stock BIOS, and what it takes if not. The stoc
 
 ## Firmware
 
-This repository contains firmware for the ACE: [PlatformIO](https://platformio.org/)-based for the ACE board's keyboard controller, and built with the [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) for the ACE SD Adapter's Raspberry Pi Pico 2. The video card's firmware is [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP), and the ROM is [6502-BIOS](https://github.com/AC6502/AC6502-BIOS).
+This repository contains firmware for the ACE: [PlatformIO](https://platformio.org/)-based for the ACE board's keyboard controller, and built with the [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) for the ACE SD Adapter's Raspberry Pi Pico 2. The video card's firmware is [6502-PICOVDP](https://github.com/AC6502/AC6502-PICOVDP), and the ROM is [AC6502-BIOS](https://github.com/AC6502/AC6502-BIOS).
 
 ### Video card
 
@@ -277,7 +277,7 @@ See [Firmware/AB Controller/README.md](./Firmware/AB%20Controller/README.md) for
 
 Firmware for the Raspberry Pi Pico 2 on the ACE SD Adapter 1.1, on its Bottom board, version 1.0.0. The adapter answers on the `STORAGE` header as the ACE CF Adapter's CompactFlash card does, so the stock BIOS can use an SD card, or the adapter's built-in flash drive when no SD card is in. `ASDA Controller.uf2` in the folder is the build to flash: lift the Top off, hold the Pico 2's BOOTSEL button, plug it into a computer, and copy the file onto the drive that appears.
 
-**Tested on an adapter.** On an ACE with the stock BIOS 2.2.0, on 2026-12-08 and 9, at 1 and 2 MHz, the first ACE SD Adapter was found at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an SD card, every file reading back byte for byte ([Bench/LOG.md](Bench/LOG.md)). The Storage Card Pro 1.1 in [6502-COB](https://github.com/AC6502/AC6502-COB) has the same circuit, and its SCP Controller is a copy of this firmware.
+**Tested on an adapter.** On an ACE with the stock BIOS 2.2.0, on 2026-12-08 and 9, at 1 and 2 MHz, the first ACE SD Adapter was found at boot, and `FORMAT`, `SAVE`, `LOAD` and `DIR` worked on its built-in drive and on an SD card, every file reading back byte for byte ([Bench/LOG.md](Bench/LOG.md)). The Storage Card Pro 1.1 in [AC6502-COB](https://github.com/AC6502/AC6502-COB) has the same circuit, and its SCP Controller is a copy of this firmware.
 
 See [Firmware/ASDA Controller/README.md](./Firmware/ASDA%20Controller/README.md) for what it does, flashing it safely, its USB diagnostic port and building it.
 

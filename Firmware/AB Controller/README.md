@@ -88,7 +88,7 @@ brought out on the `J9` PORT B / `J10` PORT A 2×6 box headers. Rev 1.1 keeps th
 designators.
 
 The box headers take the GPIO Helper from
-[6502-COB](https://github.com/AC6502/AC6502-COB) as a joystick: the D-pad and four
+[AC6502-COB](https://github.com/AC6502/AC6502-COB) as a joystick: the D-pad and four
 buttons on its `J1` side are to ground behind 1kΩ pull-ups, on the bits below. Use
 a DB-9 stick or a helper on a port, not both. The helper's `J2` side and its eight
 LEDs are for experimenting with the 65C22; the BIOS doesn't use them, and the LEDs

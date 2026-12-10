@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** Never run. Its ROM's source and proof are in 6502-ACE `Bench/tools/ramsoak/`, and the soak is among the tests kept for later in `Bench/ALLIANCE-RAM.md`.
+> **Archived 2026-11-28.** Never run. Its ROM's source and proof are in AC6502-ACE `Bench/tools/ramsoak/`, and the soak is among the tests kept for later in `Bench/ALLIANCE-RAM.md`.
 # RAMSOAK: the Alliance RAM on its own at 2 MHz, with no host
 
 **Status: set aside (owner, 2026-11-28), with every other RAM test plan.** The ACE now runs the 74HC00 and the Hitachi
@@ -59,7 +59,7 @@ supply, power off at once: a reversed U20 pulled VCC to 4.93 V (A12).
 
 ### The image
 
-32 KB for an AT28C256, built with ca65 and ld65 as the BIOS is (6502-BIOS `Makefile`, `BIOS.cfg`). The CPU sees U8 at
+32 KB for an AT28C256, built with ca65 and ld65 as the BIOS is (AC6502-BIOS `Makefile`, `BIOS.cfg`). The CPU sees U8 at
 `$A000`–`$FFFF`; the image's first 8 KB sit under IO and are filled with `$00`, as `BIOS.cfg` does.
 
 | CPU range | Contents |

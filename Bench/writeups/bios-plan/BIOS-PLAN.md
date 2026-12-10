@@ -1,12 +1,12 @@
-> **Moved 2026-11-28.** The BIOS plan's bench sessions are now in the repositories: the KIM's in 6502-KIM `Bench/LOG.md` (2026-11-03 and 2026-11-11, with the baselines in `logs/`), the ACE's in 6502-ACE `Bench/LOG.md` (2026-11-12, with `boots.jsonl`, `rt.jsonl` and `joy.jsonl` in `logs/2026-11-12-bios/` and the scripts in `tools/bios-2.1/`).
+> **Moved 2026-11-28.** The BIOS plan's bench sessions are now in the repositories: the KIM's in AC6502-KIM `Bench/LOG.md` (2026-11-03 and 2026-11-11, with the baselines in `logs/`), the ACE's in AC6502-ACE `Bench/LOG.md` (2026-11-12, with `boots.jsonl`, `rt.jsonl` and `joy.jsonl` in `logs/2026-11-12-bios/` and the scripts in `tools/bios-2.1/`).
 
 # AC6502 — BIOS plan
 
 **✅ Closed 2026-11-12 by the owner; archived to `archive/bios-plan/`.** B1–B5 are done and tested on the real
 machines: the KIM on 2026-11-11 (B1, B2, B3, B4), the ACE on 2026-11-12 (B1, B4 with the 2 MHz CF round trip, B5).
 Released as BIOS 1.7 and 2.1.0, KC Monitor v1.1, KIMULATOR 1.4.0 and EMULATOR 3.6.0, with the DOCS. `TODO.md` is gone
-from both 6502-BIOS lines. Handed on:
-- **The direct `GOTO`/`GOSUB` bug** found on the ACE round: [6502-BIOS issue #3](https://github.com/AC6502/AC6502-BIOS/issues/3).
+from both AC6502-BIOS lines. Handed on:
+- **The direct `GOTO`/`GOSUB` bug** found on the ACE round: [AC6502-BIOS issue #3](https://github.com/AC6502/AC6502-BIOS/issues/3).
 - **The series' words** (open bus, BIOS 1.7, `v1.1`, `$50`): 6502-ASSEMBLY `01-KIM/PLAN.md` §2.42.
 - **The serial hang** of 2026-11-12: logged under B4's ACE results, nothing more to do unless it recurs (owner).
 - **The KIM Board's ROMs:** the KIM's own chips already hold 1.7 and v1.1, and move to the board at `PLAN.md` P4.1.
@@ -14,7 +14,7 @@ from both 6502-BIOS lines. Handed on:
 The session's bench scripts and per-boot logs are in this folder: `boot.mjs`, `rt.mjs`, `joy.mjs`, `raw.mjs`,
 `listen.mjs` (all on `6502-PICOVDP/tools/lib/ace.mjs`), and `boots.jsonl`, `rt.jsonl`, `joy.jsonl`.
 
-**Written 2026-11-03; started 2026-11-11 with B1.** The owner agreed items B1–B3 on 2026-11-03. It replaces 6502-BIOS
+**Written 2026-11-03; started 2026-11-11 with B1.** The owner agreed items B1–B3 on 2026-11-03. It replaces AC6502-BIOS
 `TODO.md`, whose three items were B1, B4 and B5; that file was deleted in the first BIOS commit (`857c95f`).
 
 Read `CLAUDE.md` in this folder and `PLAN.md` P4.1 and P11 first. Tick only your own item. **Since 2026-11-09 this
@@ -33,7 +33,7 @@ show, so re-capture at the end if needed.
 
 ## What was measured
 
-On the owner's working KIM, 2026-11-03, BIOS 1.6, over serial with `6502-KIM/Tests/kimctl.mjs`. The baseline is
+On the owner's working KIM, 2026-11-03, BIOS 1.6, over serial with `AC6502-KIM/Tests/kimctl.mjs`. The baseline is
 `kim-baseline-2026-11-03.json`, now beside this file.
 
 **Reads of empty windows return their own high address byte:**
@@ -87,7 +87,7 @@ case):
 
 and the BIOS suite passes on both lines. A test in `tests/probe/` pins it once B3 lets an emulator reproduce the bug.
 
-**Code done 2026-11-11; the bench table above is still to do.** 6502-BIOS `main` `857c95f` and `v1.x` `823f719`;
+**Code done 2026-11-11; the bench table above is still to do.** AC6502-BIOS `main` `857c95f` and `v1.x` `823f719`;
 both suites pass (2.x 193, 1.x 169). The probe takes up to 8 rounds; each writes voice 3 again and samples `SID_OSC3`
 8 times, about 1,280 cycles apart (the spacing measured above), and a SID needs 2 changes between samples. An empty
 slot costs about 75 ms at 1 MHz. `$98` isn't rejected by value: a SID's noise reads it one time in 256, and a constant
@@ -125,7 +125,7 @@ program whose first `Chrout` comes within a character time of the monitor's last
 `0800: AHELLO` on the machine and `0800: ADHELLO` on the KIMULATOR. Proven: a 1,280-cycle delay before the print
 brings the character back (`0800: AX` becomes `0800: A2X`).
 
-**Fix in the KC Monitor** (`6502-KIM/Firmware/KC Monitor`, `@Run` in the serial parser, about line 1277): wait for the
+**Fix in the KC Monitor** (`AC6502-KIM/Firmware/KC Monitor`, `@Run` in the serial parser, about line 1277): wait for the
 transmitter to be empty before launching. Check whether the bounded TDRE wait in `SerPutc` is the right shape to
 reuse, since a machine with no terminal must not hang. Changing the BIOS's `Chrout` instead would touch the pinned
 addresses (`PAD_B`). Decide whether the monitor's `v1.0` banner changes.
@@ -133,7 +133,7 @@ addresses (`PAD_B`). Decide whether the monitor's `v1.0` banner changes.
 *Done when* `kimctl compare` reports no `Hello, KIM` difference on the machine with the new ROM, and the KIMULATOR
 bundles that ROM.
 
-**Code done 2026-11-11: KC Monitor v1.1** (6502-KIM `b01b5dc`, `KC Monitor.bin` `4defbbea…`). `@Run` calls
+**Code done 2026-11-11: KC Monitor v1.1** (AC6502-KIM `b01b5dc`, `KC Monitor.bin` `4defbbea…`). `@Run` calls
 `SerTxDrain`, a bounded wait for TDRE that reuses `SerPutc`'s loop (now `ScWaitTdre`), so the program's first write
 can't overwrite the monitor's last byte, and a KIM with no terminal still runs. The banner is `KIM MONITOR v1.1`
 (owner, 2026-11-11). On the KIMULATOR with `--card-rom`, all 15 series programs load, run and come back, and Hello,
@@ -356,7 +356,7 @@ all 255; the PS/2 keyboard, all 255. **B5 is closed:** `JOY()` works against bot
 
 **The ACE round is done:** B1's two ACE cases, B4's margin and its 2 MHz round trip, and B5. Test files `RT1M`,
 `RT2M`, `RT2A`–`RT2C` and `ZERO` are on the Promaster's CF disk 1; disk 0 was never written. Carried into the repos:
-6502-ACE `1001987` (README: the 2 MHz CF sentence, *Known limits* rewritten for 2.0.x against 2.1.0 with these
+AC6502-ACE `1001987` (README: the 2 MHz CF sentence, *Known limits* rewritten for 2.0.x against 2.1.0 with these
 results, first boot `v2.1`; derived-check 0 faults) and 6502-DOCS `df28cd2` (`the-ace.md`'s 2 MHz CF sentence, A82;
 `verify` 155/155).
 
@@ -366,7 +366,7 @@ only moves `TXTPTR`, and with `BAS_CURLIN+1` still `$FF` `BasNewstt`'s `@endLine
 line and goes to `BasReadyLoop`: the bug `RUN <line>` had and `@withLine` fixed (`BASIC.asm` ~7287). msbasic runs a
 direct `GOTO`. Needs a case in `tests/console/` and the fix on both lines. **Reproduced in emulator 3.6.0 on both
 lines** (`v2.1.0` and `v1.7`: direct `GOTO 30` and `GOSUB 20` fail, `RUN 30` passes; the cases were run locally and
-not committed). **Filed as 6502-BIOS issue #3** (owner, 2026-11-12), with the cause and what the fix needs.
+not committed). **Filed as AC6502-BIOS issue #3** (owner, 2026-11-12), with the cause and what the fix needs.
 
 **Owner, 2026-11-12:** the serial hang needs nothing more for now; the test files stay on the Promaster, which is a
 test card.
@@ -391,7 +391,7 @@ test card.
 ## Rollout
 
 **Worked 2026-11-11.** Done:
-- **6502-BIOS:** tags and GitHub releases `v1.7` (`387d29d`, `49be5865…`) and `v2.1.0` (`6f9e137`, `991ba3c2…`,
+- **AC6502-BIOS:** tags and GitHub releases `v1.7` (`387d29d`, `49be5865…`) and `v2.1.0` (`6f9e137`, `991ba3c2…`,
   latest). CI pinned to EMULATOR `v3.6.0` on both lines, with the held `cf-slow`/`cf-dead` cases (`main` `0e733e4`,
   `v1.x` `b6eb5c9`). Found on the way: the INKEY case waited for a prefix of its answer and failed 3 of 4 `main`
   runs once the new profiles loaded CI's runner; fixed on both lines (`6f9e137`, `387d29d`).
@@ -401,8 +401,8 @@ test card.
 - **6502-EMULATOR 3.6.0** released (signed, notarized; 4 builds): open bus, `--cf-busy`, BIOS 1.7 and 2.1.0
   (`ce07871`), goldens re-captured on their own (`f4d7a5f`: 7 of 19 moved, the header and 2.1.0's ~8,000 extra
   boot cycles behind the SID probe). **6502-PICOVDP** re-synced its oracle (`6c87261`, 28/28).
-- **Includes:** 6502-ASM `6502.inc` (1.7) and `6502-VDP.inc` (2.1.0) with `CF_PROBE_POLLS`/`CF_PROBE_STAT`, both
-  passing `check-include.py` against their tag; copied to 6502-CRT, PRG, BIN and C. `6502-KIM.inc` no longer says a
+- **Includes:** AC6502-ASM `6502.inc` (1.7) and `6502-VDP.inc` (2.1.0) with `CF_PROBE_POLLS`/`CF_PROBE_STAT`, both
+  passing `check-include.py` against their tag; copied to AC6502-CRT, PRG, BIN and C. `6502-KIM.inc` no longer says a
   KIM can't take the family's other cards.
 - **Not installed on this Mac:** macOS App Management refused writes to `/Applications` from this session; both apps
   there are still the previous, intact versions. The owner installs from the dmgs in each repo's `dist/`.
@@ -413,7 +413,7 @@ test card.
   re-captured (only the header moved), `sys-registers` prints minor 1. The COB, DEV, VCS and KIM pages say BIOS 1.7
   and that the BIOS 1.6 edition holds for it (owner, 2026-11-11: pin the new versions; the edition keeps its name);
   the PicoCalc page stays on 1.6 until its firmware carries 1.7 (owner: no hurry, not tracked here). ACCURACY A81.
-- **KC Monitor `kim.inc`** says BIOS v1.7 (6502-KIM `40a7d9a`; the ROM is byte-identical). The series' `kim.inc` and
+- **KC Monitor `kim.inc`** says BIOS v1.7 (AC6502-KIM `40a7d9a`; the ROM is byte-identical). The series' `kim.inc` and
   episodes wait in 6502-ASSEMBLY `PLAN.md` §2.42 (owner: logged for later).
 - **CI found two more prefix waits** on `v1.x` once 3.6.0's profiles loaded the runner: the Monitor's L and T cases
   waited for a `. ` the echo also starts with (`dd872b1`; FINDINGS updated on both lines, `77f8e5f`, `5003dac`).
@@ -422,10 +422,10 @@ Each new ROM has to reach everywhere it's copied. Update these together:
 
 | What | Where |
 |---|---|
-| BIOS 1.x | 6502-BIOS `v1.x` and its tag; KIMULATOR and EMULATOR `assets/roms/BIOS.bin` and `src/renderer/public/roms/BIOS.bin`, with the digest and history in each `assets/roms/README.md`, and each `BundledROM.test.ts` |
-| BIOS 2.x | 6502-BIOS `main` and its tag; EMULATOR `BIOS2.bin` (both places), its goldens, and `data/boot.json` and other generated DOCS facts (`npm run facts`) |
-| KC Monitor | 6502-KIM `Firmware/KC Monitor`; KIMULATOR `KCMonitor.bin` (both places), with its digest |
-| Releases | KIMULATOR and EMULATOR new versions; DOCS pins and `EMULATOR_REF` in `verify.yml`; 6502-BIOS CI's `EMULATOR_REF` |
+| BIOS 1.x | AC6502-BIOS `v1.x` and its tag; KIMULATOR and EMULATOR `assets/roms/BIOS.bin` and `src/renderer/public/roms/BIOS.bin`, with the digest and history in each `assets/roms/README.md`, and each `BundledROM.test.ts` |
+| BIOS 2.x | AC6502-BIOS `main` and its tag; EMULATOR `BIOS2.bin` (both places), its goldens, and `data/boot.json` and other generated DOCS facts (`npm run facts`) |
+| KC Monitor | AC6502-KIM `Firmware/KC Monitor`; KIMULATOR `KCMonitor.bin` (both places), with its digest |
+| Releases | KIMULATOR and EMULATOR new versions; DOCS pins and `EMULATOR_REF` in `verify.yml`; AC6502-BIOS CI's `EMULATOR_REF` |
 | Machines | The owner programs the EEPROMs: the KIM's AT28C256 and AT28C64, and the KIM Board's when it's built; the ACE's |
 | Series | Any `$50`, `$10`, `BIOS v1.6` or open-bus wording; re-render, re-derive and re-capture what changed |
 
@@ -440,7 +440,7 @@ Each new ROM has to reach everywhere it's copied. Update these together:
   `$0A`/`$90`, GPIO `$AA`/`$94`, video `$A5` or `$AC` against `$9C`), and `ProbeRAM` reads after other bus cycles by
   design; both suites pass on the open-bus emulator.
 - **`SerPutc`-and-`Chrout` mixes:** B2 needs a routine that waits for TDRE before writing, followed by one that writes
-  first. The BIOS's Wozmon prints through `Chrout`, and 6502-WOZMON's `ECHO` writes and then waits, so neither leaves a
+  first. The BIOS's Wozmon prints through `Chrout`, and AC6502-WOZMON's `ECHO` writes and then waits, so neither leaves a
   byte to be overwritten; the KC Monitor's `SerPutc` was the only one.
 - **`tests/FINDINGS.md`:** its two open findings (WAI/STP, the PICOVDP font) don't touch this work; the recurring
   prefix-wait finding is updated.
@@ -461,7 +461,7 @@ The owner's rule (`CLAUDE.md`): the same fault elsewhere is the same issue. Befo
 - **Other probes:** `ProbeSerial`, `ProbeGPIO` and `ProbeRTC` compare a written value with what reads back, so a floating
   bus should fail them. That was checked by reading the code, not on the bus. `ProbeRAM` wasn't read at all.
 - **Other programs mixing `SerPutc` and `Chrout`-style writes:** B2 may not be the only place.
-- **`6502-BIOS/tests/FINDINGS.md`:** open findings there may touch this work.
+- **`AC6502-BIOS/tests/FINDINGS.md`:** open findings there may touch this work.
 
 ## Bench notes
 

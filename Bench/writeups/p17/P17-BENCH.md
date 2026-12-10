@@ -1,4 +1,4 @@
-> **Moved 2026-11-28.** P17's record is now in 6502-ACE `Bench/`: the session in `LOG.md` (2026-11-22), its fuse reads in `logs/2026-11-22-joystick-ports/`, the diagnostic builds' sources in `tools/abcontroller-diag/`, and what it found in `INPUT.md`. The chip reads, firmware images and builds stay here.
+> **Moved 2026-11-28.** P17's record is now in AC6502-ACE `Bench/`: the session in `LOG.md` (2026-11-22), its fuse reads in `logs/2026-11-22-joystick-ports/`, the diagnostic builds' sources in `tools/abcontroller-diag/`, and what it found in `INPUT.md`. The chip reads, firmware images and builds stay here.
 
 # P17 bench log
 

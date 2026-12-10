@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** SCOPEROM's record is now in 6502-ACE `Bench/`: the session in `LOG.md` (2026-11-27), the legs' logs in `logs/2026-11-27-scoperom/`, the ROM and its watcher in `tools/scoperom/`, and what it found in `ALLIANCE-RAM.md`.
+> **Archived 2026-11-28.** SCOPEROM's record is now in AC6502-ACE `Bench/`: the session in `LOG.md` (2026-11-27), the legs' logs in `logs/2026-11-27-scoperom/`, the ROM and its watcher in `tools/scoperom/`, and what it found in `ALLIANCE-RAM.md`.
 # SCOPEROM: the read fault on the scope, on the full machine, from a ROM of its own
 
 **Status: the 2 MHz series ran on 2026-11-27 and is complete. The owner closed SCOPEROM for now after L8. The 1 MHz
@@ -527,7 +527,7 @@ These come from `BUILDUP.md` and the owner's standing rules:
   - `serviceEncoderEnables()`;
   - CA2 and CB2 as `INPUT_PULLUP`;
   - NMIB released.
-- **6502-BIOS:**
+- **AC6502-BIOS:**
   - `BIOS.inc`: the IO map, and the VIA at `$9400`–`$940F`;
   - `BIOS.cfg`: the image layout;
   - `Kernal.asm` `Reset` and `InitKBImpl`: the BIOS enables both encoders.

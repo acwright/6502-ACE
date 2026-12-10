@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** The build-up's record is now in 6502-ACE `Bench/`: its three sittings and the VCC sweep in `LOG.md`, every run in `logs/2026-11-24-buildup/`, the checker and `bu.mjs` in `tools/`, and what it found in `ALLIANCE-RAM.md`.
+> **Archived 2026-11-28.** The build-up's record is now in AC6502-ACE `Bench/`: its three sittings and the VCC sweep in `LOG.md`, every run in `logs/2026-11-24-buildup/`, the checker and `bu.mjs` in `tools/`, and what it found in `ALLIANCE-RAM.md`.
 # BUILDUP: find the read fault by building the ACE back up
 
 **Status: closed, 2026-11-27 05:45 UTC (A24).** Frozen 2026-11-24 07:10 UTC (*Frozen*). The checker is BU2. Freezing meant:
@@ -63,7 +63,7 @@ After the first run, nothing here changes in place. Changes go in *Amendments*, 
   U17 out that input would float. A floating CMOS input can oscillate and draw current, which is noise no step
   should add.
 - With U15 out, the BIOS finds no banked RAM, so the base reports `$10`. Its probe writes two patterns to two banks
-  and reads them back after other bus cycles, which an empty bus can't fake (6502-BIOS `Kernal.asm`, `ProbeRAM`).
+  and reads them back after other bus cycles, which an empty bus can't fake (AC6502-BIOS `Kernal.asm`, `ProbeRAM`).
   The runner checks the report anyway.
 
 ## The steps
@@ -542,8 +542,8 @@ owner doesn't count them.
 
 **The 512 KB cart.**
 - **As found** (2026-11-25, three Helper reads, all identical, `logs/cart512-verify/try1-3.crt`): it holds
-  `BankedDemo-VDP-512K.crt` from 6502-ASM (crc32 `5b5213cc`), not `CartReads-512K.crt`. That image can be put back
-  from 6502-ASM afterwards.
+  `BankedDemo-VDP-512K.crt` from AC6502-ASM (crc32 `5b5213cc`), not `CartReads-512K.crt`. That image can be put back
+  from AC6502-ASM afterwards.
 - **Before its first run:** programmed with `CartReads-512K.crt` (`6502-flash program --verify`), then three
   complete reads identical to it.
 - **After its last run:** three reads again.

@@ -2,7 +2,7 @@
 
 Can the machines run at 2 MHz, and if not, what gives way? The bench sessions of 2026-11-09 to 2026-11-12 asked
 that of the ACE, with the KIM alongside. This file says what they found, and what later sessions changed about it. The
-sessions are in [LOG.md](LOG.md), and the KIM's in 6502-KIM's `Bench/LOG.md`.
+sessions are in [LOG.md](LOG.md), and the KIM's in AC6502-KIM's `Bench/LOG.md`.
 
 **What still stands, from 2026-11-28:** every AC6502 is drawn, labelled and tested for a 1 MHz clock, and 2 MHz is an
 option at the builder's risk on the ACE alone. The RAM at U7 is what gives way: the parts lists now order the Hitachi

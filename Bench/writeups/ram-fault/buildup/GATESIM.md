@@ -1,4 +1,4 @@
-> **Archived 2026-11-28.** Never built, and not a bench session, so nothing here moved to the repo. The investigation's findings are in 6502-ACE `Bench/ALLIANCE-RAM.md`.
+> **Archived 2026-11-28.** Never built, and not a bench session, so nothing here moved to the repo. The investigation's findings are in AC6502-ACE `Bench/ALLIANCE-RAM.md`.
 # GATESIM: a steppable, gate-by-gate timing page for the ACE's read fault
 
 **Status: a plan for the owner to rule on, 2026-11-26.** Nothing in it has been built. It touches nothing on the
