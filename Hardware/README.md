@@ -47,7 +47,7 @@ problem as U3, and needs the same diode on the card.
 
 U18 is the real-time clock, with 256 bytes of battery-backed NVRAM. The DS1511Y is a DS1501 with its 32.768 kHz
 crystal and a lithium cell built into one module: the same registers and pinout, so the BIOS runs either. The
-[RTC Adapter](https://github.com/AC6502/AC6502-COB#adapters), in AC6502-COB, is a DS1501 and its crystal on a plug that fits any revision's socket, for less. Rev 1.1
+[RTC Adapter](https://github.com/AC6502/AC6502-COB/blob/main/Hardware/README.md#adapters), in AC6502-COB, is a DS1501 and its crystal on a plug that fits any revision's socket, for less. Rev 1.1
 also puts the crystal on the board (`Y2`), so its socket takes the bare chip too:
 
 | Rev | DS1511Y | RTC Adapter | DS1501 (DIP) |

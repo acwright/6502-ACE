@@ -116,7 +116,7 @@ def pages(G):
     pages.append(f'''
 {h2(7,"The ACE RAM Patch Rev 1.1")}
 <p>Rev 1.0's latches for the banked RAM load at the wrong times, so the RAM doesn't hold a bank. The patch is a small board that replaces U12 and U13. It mounts under the ACE on pin headers, with the same logic as Rev 1.1.</p>
-<div class="info"><b>Status: tested.</b> The patch's logic passes <code>Tests/check-schematics.mjs</code> in every bus state, and on 2026-11-03 an ACE Board Rev 1.0 with the patch fitted found both RAM windows on every restart and held every bank's data. The AC6502-ACE README's "ACE RAM Patch" section has the details.</div>
+<div class="info"><b>Status: tested.</b> The patch's logic passes <code>Tests/check-schematics.mjs</code> in every bus state, and on 2026-11-03 an ACE Board Rev 1.0 with the patch fitted found both RAM windows on every restart and held every bank's data. The AC6502-ACE hardware README's "ACE RAM Patch" section has the details.</div>
 <h3>Before you start</h3>
 {boxes("U12 and U13 are empty: no chips and no sockets. On a built board, take them off. Take off an older Rev 1.0 patch or any other rework on this part of the logic.","All 28 holes of U12 and U13 are open and clear of solder.")}
 {fig(fig_top(),"<b>Figure 9. Top of the ACE, keyboard toward you.</b> The patch's four parts run in one row: U1, J1, J2, U2. J1 goes in U12's holes and J2 goes in U13's. Pin numbers are marked on both sockets.")}
@@ -188,7 +188,7 @@ boxes("Turn the ACE face up. Hold it on blocks or its standoffs, so the patch ha
 <h2>First power-on</h2>
 {boxes("SW69, IO ENABLE: all eight switches on. Each switch is one I/O window, IO1 to IO8, and the first two are the banked RAM.",
 "A center-positive 5 V supply. Switch on.")}
-<p>With a pico9918 running AC6502-PICOVDP and BIOS 2.x, the screen shows the AC6502 logo, then <code>AC6502 BIOS v2.2</code>, <code>BASIC v2.0 30718 BYTES FREE</code> and the cards the BIOS found: <code>RAM RTC CF SER VIA SID VDP</code>. The AC6502-ACE README's "Video card" section covers setting up the card and the ROM.</p>
+<p>With a pico9918 running AC6502-PICOVDP and BIOS 2.x, the screen shows the AC6502 logo, then <code>AC6502 BIOS v2.2</code>, <code>BASIC v2.0 30718 BYTES FREE</code> and the cards the BIOS found: <code>RAM RTC CF SER VIA SID VDP</code>. The AC6502-ACE firmware README's "Video card" section covers setting up the card and the ROM.</p>
 <h3>Which cards did the BIOS find?</h3>
 <p>Type this at BASIC:</p>
 <pre>PRINT PEEK(781)</pre>
@@ -224,7 +224,7 @@ RUN</pre>
     pages.append(f'''
 {h2(8,"Optional: the SID on J1's clock, for 2 MHz")}
 <p>Only for a board you mean to run at 2 MHz, which is at the builder's risk on any ACE. On Rev 1.0 the SID, U9, takes its clock from U5's 1 MHz output, whatever J1 says, so at 2 MHz it answers only every other CPU cycle. Rev 1.1 clocks the SID from J1's middle pin, PHI2, the clock the CPU runs on. One cut and one wire do the same on a Rev 1.0. After them the SID follows J1 at either setting, so the change does no harm at 1 MHz. Tested on the owner's Rev 1.0 at 2 MHz (2026-11-21): the BIOS finds the SID, an ARMSID, and it plays. Its notes sound an octave higher than at 1 MHz, since a SID's pitch follows its clock and BASIC's <code>SOUND</code> values assume 1 MHz.</p>
-<div class="info"><b>2 MHz needs more than this.</b> In the 2 MHz tests of 2026-11-11, a Rev 1.0 read its RAM clean with the Hitachi HM62256LP-70 at U7, the RAM the parts list orders. With an Alliance AS6C62256 there and one lot of 74HC00 at U14, it misread. See the AC6502-ACE README's notes on 2 MHz.</div>
+<div class="info"><b>2 MHz needs more than this.</b> In the 2 MHz tests of 2026-11-11, a Rev 1.0 read its RAM clean with the Hitachi HM62256LP-70 at U7, the RAM the parts list orders. With an Alliance AS6C62256 there and one lot of 74HC00 at U14, it misread. See the AC6502-ACE hardware README's notes on 2 MHz.</div>
 <div class="side" style="grid-template-columns:2.7in 1fr">
 <div>{fig(fig_sid_cut(),"<b>Figure 14. Top of the ACE, beside U9.</b> The SID's clock runs on the top side, 2.4 mm left of U9's pins, between two vias. It is drawn in blue: the track itself is under the solder mask. Cut it level with pin 5, below C7.")}</div>
 <div>
