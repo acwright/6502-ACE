@@ -88,7 +88,7 @@ brought out on the `J9` PORT B / `J10` PORT A 2×6 box headers. Rev 1.1 keeps th
 designators.
 
 The box headers take the GPIO Helper from
-[6502-COB](https://github.com/acwright/6502-COB) as a joystick: the D-pad and four
+[6502-COB](https://github.com/AC6502/AC6502-COB) as a joystick: the D-pad and four
 buttons on its `J1` side are to ground behind 1kΩ pull-ups, on the bits below. Use
 a DB-9 stick or a helper on a port, not both. The helper's `J2` side and its eight
 LEDs are for experimenting with the 65C22; the BIOS doesn't use them, and the LEDs
@@ -147,7 +147,7 @@ even when held at the same time.** An earlier design had the encoder push
 joystick state to the 6502 as control bytes over the keyboard channel instead;
 that could not report a held button on the port it was reporting over, and was
 abandoned. See the BIOS commit that made the change,
-[`d0cec53`](https://github.com/acwright/6502-BIOS/commit/d0cec53e557c0937f50ea427d2a50a2d57b4f720),
+[`d0cec53`](https://github.com/AC6502/AC6502-BIOS/commit/d0cec53e557c0937f50ea427d2a50a2d57b4f720),
 for the full account.
 
 **Measured release latency: to be measured later.** This is the figure the

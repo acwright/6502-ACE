@@ -6,7 +6,7 @@
 machines: the KIM on 2026-11-11 (B1, B2, B3, B4), the ACE on 2026-11-12 (B1, B4 with the 2 MHz CF round trip, B5).
 Released as BIOS 1.7 and 2.1.0, KC Monitor v1.1, KIMULATOR 1.4.0 and EMULATOR 3.6.0, with the DOCS. `TODO.md` is gone
 from both 6502-BIOS lines. Handed on:
-- **The direct `GOTO`/`GOSUB` bug** found on the ACE round: [6502-BIOS issue #3](https://github.com/acwright/6502-BIOS/issues/3).
+- **The direct `GOTO`/`GOSUB` bug** found on the ACE round: [6502-BIOS issue #3](https://github.com/AC6502/AC6502-BIOS/issues/3).
 - **The series' words** (open bus, BIOS 1.7, `v1.1`, `$50`): 6502-ASSEMBLY `01-KIM/PLAN.md` §2.42.
 - **The serial hang** of 2026-11-12: logged under B4's ACE results, nothing more to do unless it recurs (owner).
 - **The KIM Board's ROMs:** the KIM's own chips already hold 1.7 and v1.1, and move to the board at `PLAN.md` P4.1.
