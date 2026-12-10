@@ -430,7 +430,7 @@ class AVR:
         if a == IOREG['TCNT1H']:
             return self.t1_temp
         if a in (0x20, 0x23, 0x26):
-            raise Fail(f'reads of PIN{"ABC"[(a - 0x20) // 3]} are not modelled')
+            raise Fail(f'reads of PIN{"ABC"[(a - 0x20) // 3]} are not modeled')
         return self.io.get(a, 0)
 
     def io_write(self, a, v):
@@ -476,14 +476,14 @@ class AVR:
             if v & 7 == 2 and self.t1_base is None:
                 self.t1_base = self.t + 1
             elif v & 7 not in (0, 2):
-                raise Fail('Timer1 at a prescaler other than clk/8 is not modelled')
+                raise Fail('Timer1 at a prescaler other than clk/8 is not modeled')
         if a in (IOREG['TCCR0B'],) and v & 7:
-            raise Fail('Timer0 running is not modelled: its registers are the firmware\'s storage')
+            raise Fail('Timer0 running is not modeled: its registers are the firmware\'s storage')
         if a == IOREG['EECR'] and v:
-            raise Fail('an EEPROM operation is not modelled')
+            raise Fail('an EEPROM operation is not modeled')
         if a == IOREG['UCSR0B']:
             if v & 0x80 or v & 0x40 or v & 0x20:
-                raise Fail('USART interrupts are not modelled')
+                raise Fail('USART interrupts are not modeled')
         self.io[a] = v
 
     # ---- flags ----------------------------------------------------------------------------------------------------
@@ -848,7 +848,7 @@ class AVR:
                 npc = pc + 1 + n
                 clk = 1 + n
         else:
-            raise Fail(f'{op} at ${2 * pc:05X} is decoded but not modelled')
+            raise Fail(f'{op} at ${2 * pc:05X} is decoded but not modeled')
         self.t += clk
         self.pc = npc
         self.seen_clocks.setdefault(op, set()).add(clk)
@@ -1601,7 +1601,7 @@ def write_proof(rep, results, started, faults_b, seen, p2res=None):
     a('- **Phase 2\'s minute** (7,500,000 blocks of the fixed build, 3,750,000 of the alternate) was not run end to '
       'end: the countdown was set to 0 twice in each build. Its decrement, its borrow, the line and the reload ran; '
       'the line\'s block count follows the countdown.')
-    a('- **Analog behaviour:** gate delays, edge rates, ringing and the RAM\'s access time are not modelled; the '
+    a('- **Analog behavior:** gate delays, edge rates, ringing and the RAM\'s access time are not modeled; the '
       'timing checks are of the clocks at which the Mega changes its pins.')
     a('')
     open(os.path.join(HERE, 'PROOF.md'), 'w').write('\n'.join(L) + '\n')

@@ -283,7 +283,7 @@ The board on J21 changed during the session, and that turned out to matter:
   needed; the two haven't been reconciled.
 - **The ruling (owner, 2026-12-09):** the patch stays for now, as a way to run an Alliance in the ACE: it runs the ACE at
   2 MHz and seems to do no harm, but the fault has no explanation yet. The investigation is on hold until the results
-  so far are re-analysed and a hypothesis explains them on paper, with tests that reproduce each suspect in isolation,
+  so far are re-analyzed and a hypothesis explains them on paper, with tests that reproduce each suspect in isolation,
   away from the AC6502, and tests that show the test programs and tools themselves can't be the cause.
 
 ## Kept for later

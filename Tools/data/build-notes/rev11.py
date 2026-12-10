@@ -28,7 +28,7 @@ PARTS = [
 
 NONE = none('<b>Hand work: none.</b> Build each board from its Rev 1.1 parts list in <code>BOM.md</code>, set the jumpers on page 2, and program the parts listed there.')
 NOT_MADE = info("<b>No ACE Board Rev 1.1 has been made yet.</b> This guide comes from its files, and the first build is checked against it. Each board's label, on page 2, says how far it is proven.")
-POWER = warn("<b>Power:</b> use a centre-positive 5 V supply only. The barrel jack goes straight to the power switch, so <code>VCC</code> gets the supply's full 5 V, and nothing on the board protects it from a reversed supply.")
+POWER = warn("<b>Power:</b> use a center-positive 5 V supply only. The barrel jack goes straight to the power switch, so <code>VCC</code> gets the supply's full 5 V, and nothing on the board protects it from a reversed supply.")
 
 
 def pages(G):
@@ -63,7 +63,7 @@ def pages(G):
 '''
     p4 = f'''
 {h2(None, "First power-on")}
-{boxes("SW69, IO ENABLE: all eight switches on.", "J1 on pins 1 and 2, J2 and J4 on pins 1 and 2, JP1 and JP2 open, JP3 bridged (page 2).", "A centre-positive 5 V supply. Switch on.")}
+{boxes("SW69, IO ENABLE: all eight switches on.", "J1 on pins 1 and 2, J2 and J4 on pins 1 and 2, JP1 and JP2 open, JP3 bridged (page 2).", "A center-positive 5 V supply. Switch on.")}
 <p>With the video card running AC6502-PICOVDP and BIOS 2.2.0, the screen shows the AC6502 logo, then <code>AC6502 BIOS v2.2</code>, <code>BASIC v2.0 30718 BYTES FREE</code> and the cards the BIOS found: <code>RAM RTC CF SER VIA SID VDP</code>. If <code>VDP</code> is missing, the card isn't running AC6502-PICOVDP.</p>
 <h3>Which cards did the BIOS find?</h3>
 <p>Type this at BASIC:</p>

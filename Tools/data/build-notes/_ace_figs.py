@@ -264,7 +264,7 @@ def fig_sid_wire():
     b+=lab(mx(218.5)-1.6,121.5,"J1 pin 1",s=1.4,a="end")
     return svg(mx(296),114,84,22,b)
 
-# Change 9, optional: J11 and J14 the right way round. Read from the PCB: each jack's sleeve is its centred slot (pad 1,
+# Change 9, optional: J11 and J14 the right way round. Read from the PCB: each jack's sleeve is its centered slot (pad 1,
 # at y 79.5) and its tip and shunt the two holes behind it (pads 2, at y 83.2, 3.75 mm either side). On Rev 1.0 the
 # sleeves carry the signal and the tip and shunt pads sit in the ground pour, each held by two 0.254 mm thermal spokes,
 # one at each end of the pad, on both layers. The signal reaches J14's sleeve on a top-side track from J15 pin 1.

@@ -486,7 +486,7 @@ bool matrixRowConflict() {
 // as inputs, so the direction has to be re-asserted on every write.
 //
 // Returns false if the 6502 asked for the port before the strobe went out, in
-// which case nothing was signalled and the caller must keep the byte queued.
+// which case nothing was signaled and the caller must keep the byte queued.
 // This matters more than it looks: BASIC evaluating JOY() disables the encoders
 // every time, so a release landing in the middle of a character write is a
 // routine event rather than a rarity. Strobing a port that is about to be

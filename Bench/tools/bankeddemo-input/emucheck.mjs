@@ -50,7 +50,7 @@ check('serial A steps once', since(), ['S 41 1'])
 begin(); emu.stdin.write(','); await sleep(1500)
 check('serial , steps back once', since(), ['S 2C 0'])
 
-// Stick: BankedDemo takes the step when the stick comes back to centre, so a push
+// Stick: BankedDemo takes the step when the stick comes back to center, so a push
 // held for a second steps nothing while held and exactly once on release.
 begin(); dbg('input', 'joystick', '--side', SIDE, 'right'); await sleep(1000)
 check('stick right, held 1 s: no step while held', since(), [])

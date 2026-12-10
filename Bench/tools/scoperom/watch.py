@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "scope"))
 
 # ---- The ROM's pulses, from PROOF.md (cycles; the same at both clocks) ------------------------------------------------
 PULSE = {"ref": 15, "other": 51, "probe": 99, "nmi": 207}
-BOUND = [(33, "ref"), (75, "other"), (153, "probe")]      # halfway between neighbours; longer = nmi
+BOUND = [(33, "ref"), (75, "other"), (153, "probe")]      # halfway between neighbors; longer = nmi
 FALL_AFTER_READ = 12                                       # PA0's write, in cycles after the page byte's read
 LOOP = 16                                                  # cycles from one page-byte read to the next, no miss
 ROM_SHA = None
@@ -280,7 +280,7 @@ class Watcher:
             self.log(f"capture {self.n}: empty ({[len(b) for b, _ in chans.values()]} points): skipped")
             return None
         tv = {ch: volts(b, pre) for ch, (b, pre) in chans.items()}
-        rec = analyse(tv, self.period)
+        rec = analyze(tv, self.period)
         cls = rec["class"]
         base = os.path.join(self.caps, f"{self.n:03d}-{kind}-{cls}")
         s.png(base + ".png")                                            # the whole window
@@ -420,12 +420,12 @@ class Watcher:
         return 0
 
 
-def zoom(s, centre):
-    """The scope's zoom (delayed timebase) at 20 ns/div on `centre` seconds from the trigger. It takes a moment to
+def zoom(s, center):
+    """The scope's zoom (delayed timebase) at 20 ns/div on `center` seconds from the trigger. It takes a moment to
     come up: a scale sent at once is ignored (found on the dry run, 2026-11-27)."""
     s.w(":TIM:DEL:ENAB ON"); time.sleep(1.0)
     s.w(":TIM:DEL:SCAL 2e-08"); time.sleep(0.5)
-    s.w(f":TIM:DEL:OFFS {centre:.9g}"); time.sleep(2.0)     # and lets the scope's "Can Operate Now!" note clear
+    s.w(f":TIM:DEL:OFFS {center:.9g}"); time.sleep(2.0)     # and lets the scope's "Can Operate Now!" note clear
 
 
 # ==== Analysis ==========================================================================================================
@@ -472,7 +472,7 @@ def bit_at(tv_t, tv_v, tr, period):
             "cross_1v4": c14[0] if c14 else None, "cross_2v5": c25[0] if c25 else None}
 
 
-def analyse(tv, period):
+def analyze(tv, period):
     t4, v4 = tv[4]
     falls, rises = crossings(t4, v4, 2.5, False), crossings(t4, v4, 2.5, True)
     # The pulse that triggered: the one whose interval holds the trigger point, or ends nearest it.
@@ -555,7 +555,7 @@ def svg(tv, rec, period, title):
                 parts.append(seg(tv[c], e["t"], a, b, X, Y, COL[c], 0.25))
         for c in (1, 2, 3):
             parts.append(seg(tv[c], tr, a, b, X, Y, COL[c], 1.0))
-        parts.append('<text x="70" y="372">Around the page-byte read: PHI2 (grey), D5 at U1 (blue), D5 at U7 (orange); '
+        parts.append('<text x="70" y="372">Around the page-byte read: PHI2 (gray), D5 at U1 (blue), D5 at U7 (orange); '
                      'earlier reads of the same byte, pale</text>')
         parts.append(f'<text x="70" y="630" fill="#555">-60 ns</text><text x="{X(0):.1f}" y="630" text-anchor="middle" '
                      f'fill="#dc2626">PHI2 falls</text><text x="{W - 20}" y="630" text-anchor="end" fill="#555">+100 ns</text>')

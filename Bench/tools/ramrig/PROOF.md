@@ -206,5 +206,5 @@ Each phase-2 build was run from reset to its second status line. The countdown t
 - **An H3B count wrapping its low 16 bits** after 65,536 real misses: set by a poke (`faults`).
 - **A marked entry overwritten before a pause counted it** (more than 1,024 misses in a minute, `l=` above 0): not exercised.
 - **Phase 2's minute** (7,500,000 blocks of the fixed build, 3,750,000 of the alternate) was not run end to end: the countdown was set to 0 twice in each build. Its decrement, its borrow, the line and the reload ran; the line's block count follows the countdown.
-- **Analog behaviour:** gate delays, edge rates, ringing and the RAM's access time are not modelled; the timing checks are of the clocks at which the Mega changes its pins.
+- **Analog behavior:** gate delays, edge rates, ringing and the RAM's access time are not modeled; the timing checks are of the clocks at which the Mega changes its pins.
 

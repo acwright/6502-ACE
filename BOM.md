@@ -65,7 +65,7 @@ How to build each board, where it needs more than its parts list.
 - **Use BIOS 1.8 or 2.2.0 or later.** A new DS1501 may start with its Crystal Select bit set, and then it runs slow on the 6 pF crystal; the BIOS clears the bit at every boot from those releases on ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)).
 - **The DS1501YN+ is not for new designs** (NRND). Digi-Key lists it (2026-11-20); Mouser doesn't.
 
-**Power:** use a centre-positive 5 V supply only, on either revision. Nothing on the board protects it from a reversed supply: the barrel jack goes straight to the power switch, so `VCC` gets the supply's full 5 V.
+**Power:** use a center-positive 5 V supply only, on either revision. Nothing on the board protects it from a reversed supply: the barrel jack goes straight to the power switch, so `VCC` gets the supply's full 5 V.
 
 **Building a Rev 1.0**
 
@@ -212,7 +212,7 @@ Cart files: [digikey.csv](BOM/ACE%20Board/Rev%201.1/digikey.csv), [mouser.csv](B
 Pin headers are cut from strips, and the cart files count whole strips.
 
 - **BT1:** Retainer for a CR2032 cell. BAT-HLD-001-THM, on the tested boards, is obsolete; this is its listed continuation. Digi-Key has none in stock today.
-- **D1:** Green shown. The colour is the builder's choice.
+- **D1:** Green shown. The color is the builder's choice.
 - **J16:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
 - **J18:** Male box header with a keying notch, for a 40-way ribbon cable.
 - **J21:** Right-angle socket on the ACE Board; the CF Adapter plugs in here. Digi-Key only.
@@ -304,7 +304,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 U12 and U13 are not listed: fit the ACE RAM Patch Rev 1.1 in their sockets. See the build notes.
 
 - **BT1:** Retainer for a CR2032 cell. BAT-HLD-001-THM, on the tested boards, is obsolete; this is its listed continuation. Digi-Key has none in stock today.
-- **D1:** Green shown. The colour is the builder's choice.
+- **D1:** Green shown. The color is the builder's choice.
 - **J16:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
 - **J18:** Male box header with a keying notch, for a 40-way ribbon cable.
 - **J21:** Right-angle socket on the ACE Board; the CF Adapter plugs in here. Digi-Key only.
@@ -349,7 +349,7 @@ Cart files: [digikey.csv](BOM/ACE%20CF%20Adapter/Rev%201.0/digikey.csv), [mouser
 | R1–R4 | 4 | 1k | YAGEO MFR-12FTF52-1K | [13-MFR-12FTF52-1KCT-ND](https://www.digikey.com/en/products/filter?keywords=13-MFR-12FTF52-1KCT-ND) | [603-MFR-12FTF52-1K](https://www.mouser.com/ProductDetail/603-MFR-12FTF52-1K) |  |
 | R5 | 1 | 330 | YAGEO MFR-12FTF52-330R | [13-MFR-12FTF52-330RCT-ND](https://www.digikey.com/en/products/filter?keywords=13-MFR-12FTF52-330RCT-ND) | [603-MFR-12FTF52-330R](https://www.mouser.com/ProductDetail/603-MFR-12FTF52-330R) |  |
 
-- **D1:** Green shown. The colour is the builder's choice.
+- **D1:** Green shown. The color is the builder's choice.
 - **J3:** LCSC C2962036 is a different maker (HOAUC HYCW01-CF50-395B), matched to the footprint by datasheet and not yet built. Digi-Key has none in stock today.
 - **J21:** Right-angle header on the CF and SD Adapters; plugs into the right-angle socket on the ACE Board.
 

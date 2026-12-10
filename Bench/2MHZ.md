@@ -4,7 +4,7 @@ Can the machines run at 2 MHz, and if not, what gives way? The bench sessions of
 that of the ACE, with the KIM alongside. This file says what they found, and what later sessions changed about it. The
 sessions are in [LOG.md](LOG.md), and the KIM's in AC6502-KIM's `Bench/LOG.md`.
 
-**What still stands, from 2026-11-28:** every AC6502 is drawn, labelled and tested for a 1 MHz clock, and 2 MHz is an
+**What still stands, from 2026-11-28:** every AC6502 is drawn, labeled and tested for a 1 MHz clock, and 2 MHz is an
 option at the builder's risk on the ACE alone. The RAM at U7 is what gives way: the parts lists now order the Hitachi
 HM62256LP-70 there, with a 74HC00 at U14 ([README.md](../README.md), *Clock*; [BOM.md](../BOM.md), *Known issues*).
 What the Alliance RAM does at 2 MHz, and why, is in [ALLIANCE-RAM.md](ALLIANCE-RAM.md): it was measured on a scope

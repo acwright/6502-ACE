@@ -1,5 +1,5 @@
 {
- "_about": "Which catalogue entry (Tools/bom/catalogue.json) each part on each revision is. Tools/bom/apply.py keeps it.",
+ "_about": "Which catalog entry (Tools/bom/catalog.json) each part on each revision is. Tools/bom/apply.py keeps it.",
  "ACE|ACE Board|1.0|J19": "pinheader-1x02-2.54-vertical",
  "ACE|ACE Board|1.0|U21": "74HC573|DIP-20_W7.62mm",
  "ACE|ACE Board|1.0|SW1": "keyswitch-mx",

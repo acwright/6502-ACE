@@ -23,7 +23,7 @@ rising write.
 | An NMI | 207 | 103.5 µs | 207.0 µs |
 | A pass (PA0's period) | 258768 | 129.38 ms | 258.77 ms |
 
-The watcher's thresholds sit halfway between neighbouring lengths.
+The watcher's thresholds sit halfway between neighboring lengths.
 
 ## The checks
 

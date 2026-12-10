@@ -6,7 +6,7 @@ what those runs didn't keep: the scope settings, every raw trace, and screenshot
 
 EXPECT names the U14 chip by its known 2.5 V delay at U2 pin 25 (results 3-6, 2026-11-23): 54AG5VM 5.06 ns,
 63ANVHK 7.80 ns, HCT 9.74 ns. The first read captures must land within 1 ns of it, or nothing is saved: the
-2026-11-24 capture was labelled for the wrong chip.
+2026-11-24 capture was labeled for the wrong chip.
 """
 import json, statistics as st, sys, time
 from rigol import Scope

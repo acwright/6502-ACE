@@ -395,7 +395,7 @@ The review's defects, and the fix for each:
    line, and fails a run with a damaged line.
 4. **Step 10 had no cart oracle, and the decoder used the BIOS image.** There is now a cart oracle and a decoder view
    with the cart. The cart follows the step's definition, or `--cart` outside the steps.
-5. **FLOW-ROM's pads were all on `$A1`–`$B4`, so D5 was never tested, and the page choice favoured `$A0`–`$BF`.**
+5. **FLOW-ROM's pads were all on `$A1`–`$B4`, so D5 was never tested, and the page choice favored `$A0`–`$BF`.**
    The pads now cover `$A1`–`$EE`, and ROM pages are drawn uniformly by rejection.
 6. **Validity:**
    - the VCC rule wasn't checked; `close` checks it;

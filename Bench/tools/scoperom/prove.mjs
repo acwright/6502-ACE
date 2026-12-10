@@ -196,7 +196,7 @@ rising write.
 
 ${table}
 
-The watcher's thresholds sit halfway between neighbouring lengths.
+The watcher's thresholds sit halfway between neighboring lengths.
 
 ## The checks
 ${out.join('\n')}
