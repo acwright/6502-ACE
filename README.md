@@ -8,7 +8,7 @@ AC6502-ACE
 An **AC6502** retro-style 8-bit computer based on the **65C02** microprocessor.
 
 > 📖 **Guide:** [AC6502 Documentation](https://docs.ac6502.org/) — the user's and programmer's guide for the whole family.
-> Start with [Your ACE](https://docs.ac6502.org/your-ace), the tour of this board.
+> Start with [The ACE](https://docs.ac6502.org/the-ace), the tour of this board.
 
 ---
 
