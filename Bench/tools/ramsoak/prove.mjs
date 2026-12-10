@@ -5,7 +5,7 @@
 //   ./build.sh && node prove.mjs           every case, both images; writes proof/ and PROOF.md
 //   node prove.mjs 2a 8                    only those cases (PROOF.md is left alone)
 //
-// It runs 6502-EMULATOR headless on the exact image to be burned and injects each misread through the debug
+// It runs AC6502-EMULATOR headless on the exact image to be burned and injects each misread through the debug
 // protocol: stop at the one instruction that reads the byte, write the wrong byte, step that instruction, write the
 // right byte back. The cell is then right and the read was wrong, as in the records. Each case is judged from
 // screen.text against a model of the screen worked out here, from the image's bytes and the injection alone, not
@@ -558,7 +558,7 @@ ${imgs.map((r) => `| \`${r.file}\` | \`${r.sha256}\` | \`${h(new Image(r.image).
 
 ## The machine
 
-6502-EMULATOR ${info.version} (\`${emuHead}\`), run as:
+AC6502-EMULATOR ${info.version} (\`${emuHead}\`), run as:
 
 \`\`\`sh
 6502 run ${RUN_ARGS.join(' ')} --rom <image> --debug --pause
@@ -621,7 +621,7 @@ node prove.mjs      # every case; rewrites proof/ and this file
 node prove.mjs 2a 8 # some cases; this file is left alone
 \`\`\`
 
-It needs ca65 and ld65, Node 22 or later, and a built 6502-EMULATOR checkout (\`npm run build:cli\`) at
+It needs ca65 and ld65, Node 22 or later, and a built AC6502-EMULATOR checkout (\`npm run build:cli\`) at
 \`${EMULATOR}\`, or elsewhere through \`RAMSOAK_EMULATOR\`. It starts its own headless emulator on a loopback port, with
 its own session directory, and opens no serial device.
 `

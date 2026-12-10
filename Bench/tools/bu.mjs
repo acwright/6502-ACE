@@ -2,7 +2,7 @@
 // buildup/bu.mjs: the build-up's host tool (BUILDUP.md; checker/DESIGN.md), for checker version BU2.
 //
 //   node bu.mjs build                     assemble checker-A.prg and checker-B.prg (2,048 passes); BUILD.json
-//   node bu.mjs oracle                    the expected results of A and B from 6502-EMULATOR: every part fitted,
+//   node bu.mjs oracle                    the expected results of A and B from AC6502-EMULATOR: every part fitted,
 //                                         and again with the 1 MB cart loading the checker over XMODEM
 //   node bu.mjs prove                     the proof: every injected fault caught and classified; PROOF.json
 //   node bu.mjs sweep                     FLOW-ROM: each 0 bit of each pad's high byte in one pass read as 1;
@@ -40,7 +40,7 @@ const LOGS = join(HERE, 'logs')
 const STEPS_MD = join(HERE, 'STEPS.md')
 const MACHINE = '/Users/acwright/Developer/C/AC6502-PICOVDP/tests/machine'
 const ACE_LIB = '/Users/acwright/Developer/C/AC6502-PICOVDP/tools/lib/ace.mjs'
-const EMU_DIR = '/Users/acwright/Developer/NodeJS/6502-EMULATOR'
+const EMU_DIR = '/Users/acwright/Developer/NodeJS/AC6502-EMULATOR'
 const EMU = join(EMU_DIR, 'bin', '6502')
 const BIOS = join(BUILD, 'bios-2.2.0.bin')
 const BIOS_MD5 = '4f3e45bdfc9fb5508144fcc3df0c969d'
@@ -117,7 +117,7 @@ function pinned (file, want) {
 }
 const memo = {}
 // $A000-$FFFF as the CPU reads it: the BIOS, or with the cart in, the cart's bank 0 at $C000 and its fixed bank (the
-// first chip's last 8 KB) at $E000 (6502-EMULATOR core/Cart.ts, BankedCart).
+// first chip's last 8 KB) at $E000 (AC6502-EMULATOR core/Cart.ts, BankedCart).
 function romView (cart) {
   const key = cart ? 'cart' : 'bios'
   if (!memo[key]) {
@@ -202,7 +202,7 @@ function build () {
   console.log(JSON.stringify(info, null, 2))
 }
 
-// ---- 6502-EMULATOR ------------------------------------------------------------------------------------------------
+// ---- AC6502-EMULATOR ------------------------------------------------------------------------------------------------
 // The CLI, for every run without the cart: the program loaded at $0800, and RUN typed once BASIC says OK. The proof
 // and the sweep bound their runs in CPU cycles, so a run that hangs stops at the same point however busy the Mac is;
 // the wall-clock timeout is only a backstop.

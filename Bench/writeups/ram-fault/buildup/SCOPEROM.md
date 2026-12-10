@@ -275,7 +275,7 @@ the emulator only:
 - It's named and hashed as fake, and never burned.
 
 `imagecheck.mjs` checks every byte of the burnable image against the table above. `prove.mjs` runs both images headless
-in 6502-EMULATOR at 2 MHz and at 1 MHz (the `ramsoak/emu.mjs` harness, through the JSON-RPC debug protocol):
+in AC6502-EMULATOR at 2 MHz and at 1 MHz (the `ramsoak/emu.mjs` harness, through the JSON-RPC debug protocol):
 - **The burnable image:**
   - In at least 50 passes, every pulse is a reference pulse, and each pass has exactly one.
   - The pass length and each pulse's length in cycles are recorded.

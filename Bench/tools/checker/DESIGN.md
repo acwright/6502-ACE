@@ -133,7 +133,7 @@ read of IO. BU1 polled about 116 times a character.
 
 ## The oracle
 
-`node bu.mjs oracle` runs both builds in 6502-EMULATOR with the BIOS image pinned by its hash (md5 `4f3e45bd…`) and
+`node bu.mjs oracle` runs both builds in AC6502-EMULATOR with the BIOS image pinned by its hash (md5 `4f3e45bd…`) and
 every part fitted. It also runs each one with the cart pinned by its hash (md5 `860f26f8…`), loading the checker
 through the loader cart over XMODEM, as on the bench. The cart runs use the emulator's own host in-process, because
 its command line turns LF into CR on the way in.

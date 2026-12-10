@@ -99,7 +99,7 @@ swaps happen on the ACE; the KIM's RAM socket is round-pin and is left alone (ow
 - **`romreads`** (exists, `cart-reads/romreads.asm`): 2,048 passes of `(zp),y` reads of ROM pages `$C0`–`$FF`, with
   the pointer's low byte at `$00`. About 5 minutes at 2 MHz, 10 at 1 MHz. Run from the BASIC prompt with
   `node cart-reads/run.mjs romreads --label ...`. BIOS 1.6's splash needs a Return first.
-- **`busmargin`** (`cart-reads/busmargin.asm`, written and checked in 6502-EMULATOR with a forced D5 fault; first run
+- **`busmargin`** (`cart-reads/busmargin.asm`, written and checked in AC6502-EMULATOR with a forced D5 fault; first run
   on hardware 2026-11-10, on the KIM, 7 minutes at 2 MHz): the same `(zp),y` read with the pointer at `$3B`/`$3C`, its low byte P swept `$00`–`$FF` and its
   high byte H over RAM `$40`–`$7F` (each page filled with its own number, so a misread names itself) and ROM `$C0`–`$FF`.
   256 passes, about 67 million reads, about 4 minutes at 2 MHz and 8 at 1 MHz. `node cart-reads/run.mjs busmargin
@@ -107,7 +107,7 @@ swaps happen on the ACE; the KIM's RAM socket is round-pin and is left alone (ow
   The summary gives failures by H, by P, by bit and direction, and the top P→H pairs.
 - **`aciareads`** (`cart-reads/aciareads.asm`): R6551 register read-back, about 15 s. **`cfinit`**: brings up the CF card
   after a 2 MHz boot.
-- **`ramwrites`** (`cart-reads/ramwrites.asm`, 2026-11-10, checked in 6502-EMULATOR with a faked read fault and a
+- **`ramwrites`** (`cart-reads/ramwrites.asm`, 2026-11-10, checked in AC6502-EMULATOR with a faked read fault and a
   faked stored fault): six patterns (`$00`, `$FF`, `$55`, `$AA`, page EOR offset and its complement) written over RAM
   `$1000`–`$7FFF` with `sta (zp),y` and read back with `lda (zp),y`; a wrong byte is read again, so the summary splits
   read faults from bytes stored wrong. After every pattern it sums its own code, because every write is followed by an

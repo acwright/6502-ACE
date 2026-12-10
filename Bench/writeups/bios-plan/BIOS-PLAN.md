@@ -151,7 +151,7 @@ KIMULATOR's tests and docs and the series (episodes 1, 2 and 14 among others): s
 
 ## B3 · Both emulators read empty slots the way the real bus does
 
-`Empty.read` returns `0` in 6502-EMULATOR and 6502-KIMULATOR, which is why neither showed B1. Return the last byte on
+`Empty.read` returns `0` in AC6502-EMULATOR and AC6502-KIMULATOR, which is why neither showed B1. Return the last byte on
 the bus instead. Release this on its own, straight after B1 and B2. Reproduce B1 on the emulator with the old ROM
 before relying on the new behaviour.
 
@@ -181,9 +181,9 @@ write) answers for it. `Empty` and `LEDLatch` return it. `peek` shows an empty s
 any CPU read of it gets (the monitor's too), and `peek`/`poke` never move the bus. Snapshots carry `bus` as an
 optional field with no version bump: a restored machine's first bus access replaces it, so no program can see it.
 `Empty.ts` differed between the repos only in its doc comment's example; the code was and is identical.
-- **6502-EMULATOR `ddc9962`**, pushed; all 2,519 tests pass. On this build `--empty sound` reproduces B1: BIOS 1.6 and
+- **AC6502-EMULATOR `ddc9962`**, pushed; all 2,519 tests pass. On this build `--empty sound` reproduces B1: BIOS 1.6 and
   2.0.2 read `HW_PRESENT` 127 (`$7F`), the B1 builds 63 (`$3F`). Both BIOS suites pass on it (2.x 193, 1.x 169).
-- **6502-KIMULATOR: done, not committed.** All but three of 1,621 tests pass; the three are the probe tests, failing
+- **AC6502-KIMULATOR: done, not committed.** All but three of 1,621 tests pass; the three are the probe tests, failing
   because the bundled 1.6 finds a SID in an empty slot (B1, reproduced). With the B1 BIOS swapped in they pass. The
   `$8001` keypad tests now show `$80` (open bus, as on the KIM), and two splash tests waited for row 0 but checked
   row 1. Examples 03 and 05 read `$9400` as `$94` four times. Commit with the BIOS that's bundled.
@@ -263,7 +263,7 @@ from its window's high byte (RTC `$A5`/`$88`, serial `$0A`/`$90`, GPIO `$AA`/`$9
 **Programmed into the KIM** (three read-backs) and checked: no CF card, a quick boot, 0 polls, `$8C`, `HW_PRESENT`
 `$10`, `KernalVersion` minor `$07`; SanDisk A, 5,500 polls (550.0 ms), `$80`, `$18`. Not yet tagged.
 
-**The emulator's slow card, done 2026-11-11** (6502-EMULATOR `3657a52`): `Storage.startupMs`, headless
+**The emulator's slow card, done 2026-11-11** (AC6502-EMULATOR `3657a52`): `Storage.startupMs`, headless
 `--cf-busy <duration>`, keeps the card busy after every reset (every register reads `$80`, writes ignored, as ATA says).
 1.7 and the 2.x build find a 545 ms card (5,391 and 5,444 polls; each boot reaches the probe a few ms after reset) and
 a 2.9 s one, and give up on a 4 s one at 30,000 polls with `$80`. Two BIOS cases pin it on profiles `cf-slow` and
@@ -357,7 +357,7 @@ all 255; the PS/2 keyboard, all 255. **B5 is closed:** `JOY()` works against bot
 **The ACE round is done:** B1's two ACE cases, B4's margin and its 2 MHz round trip, and B5. Test files `RT1M`,
 `RT2M`, `RT2A`–`RT2C` and `ZERO` are on the Promaster's CF disk 1; disk 0 was never written. Carried into the repos:
 AC6502-ACE `1001987` (README: the 2 MHz CF sentence, *Known limits* rewritten for 2.0.x against 2.1.0 with these
-results, first boot `v2.1`; derived-check 0 faults) and 6502-DOCS `df28cd2` (`the-ace.md`'s 2 MHz CF sentence, A82;
+results, first boot `v2.1`; derived-check 0 faults) and AC6502-DOCS `df28cd2` (`the-ace.md`'s 2 MHz CF sentence, A82;
 `verify` 155/155).
 
 **Found on the ACE, 2026-11-12, not yet worked: a direct `GOTO` or `GOSUB` does nothing** (2.1.0; 1.7 unchecked).
@@ -395,10 +395,10 @@ test card.
   latest). CI pinned to EMULATOR `v3.6.0` on both lines, with the held `cf-slow`/`cf-dead` cases (`main` `0e733e4`,
   `v1.x` `b6eb5c9`). Found on the way: the INKEY case waited for a prefix of its answer and failed 3 of 4 `main`
   runs once the new profiles loaded CI's runner; fixed on both lines (`6f9e137`, `387d29d`).
-- **6502-KIMULATOR 1.4.0** released (signed, notarized; 4 builds): B3's open bus, BIOS 1.7, KC Monitor v1.1
+- **AC6502-KIMULATOR 1.4.0** released (signed, notarized; 4 builds): B3's open bus, BIOS 1.7, KC Monitor v1.1
   (`ec933f2`). Two tests had passed by the boot's timing (the splash's row 1, the flood's last line) and now wait
   properly; the paste transcripts are re-pinned (banner, and which echo a flooded ring drops).
-- **6502-EMULATOR 3.6.0** released (signed, notarized; 4 builds): open bus, `--cf-busy`, BIOS 1.7 and 2.1.0
+- **AC6502-EMULATOR 3.6.0** released (signed, notarized; 4 builds): open bus, `--cf-busy`, BIOS 1.7 and 2.1.0
   (`ce07871`), goldens re-captured on their own (`f4d7a5f`: 7 of 19 moved, the header and 2.1.0's ~8,000 extra
   boot cycles behind the SID probe). **6502-PICOVDP** re-synced its oracle (`6c87261`, 28/28).
 - **Includes:** AC6502-ASM `6502.inc` (1.7) and `6502-VDP.inc` (2.1.0) with `CF_PROBE_POLLS`/`CF_PROBE_STAT`, both
@@ -407,7 +407,7 @@ test card.
 - **Not installed on this Mac:** macOS App Management refused writes to `/Applications` from this session; both apps
   there are still the previous, intact versions. The owner installs from the dmgs in each repo's `dist/`.
 
-- **6502-DOCS** (`59d9b91`, CI verify and deploy green): pinned to emulator 3.6.0 (`data/emulator.json` and
+- **AC6502-DOCS** (`59d9b91`, CI verify and deploy green): pinned to emulator 3.6.0 (`data/emulator.json` and
   `EMULATOR_REF`), facts from the `v2.1.0` tag, cards and the boot-flow diagram regenerated, the header `v2.1` in every
   transcript, the three 3.5.0 transcripts re-run, `boot-header`/`wozmon` screenshots and the `PALETTE`/`VREG` pictures
   re-captured (only the header moved), `sys-registers` prints minor 1. The COB, DEV, VCS and KIM pages say BIOS 1.7

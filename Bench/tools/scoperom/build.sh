@@ -3,7 +3,7 @@
 # both, and record their hashes (SCOPEROM.md, *The proof before burning*).
 #   scoperom.bin       build B: the image to burn
 #   scoperom-fake.bin  build B with two fill bytes changed ($D780 = $F7, a D5 flip; $E340 = $F3, a D4 flip).
-#                      For 6502-EMULATOR only: never burned.
+#                      For AC6502-EMULATOR only: never burned.
 # Run from anywhere. Writes only into this directory.
 set -eu
 cd "$(dirname "$0")"

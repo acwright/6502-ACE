@@ -178,7 +178,7 @@ A sum other than `17E5` on the bench means U8 doesn't hold `ramsoak.bin`, or was
 35. **Case 10 sets the counts near their limit through the debugger,** writing `FFFFFE` and `FE` into VRAM. That is
     the only case that writes VRAM; it tests the counting, not detection.
 
-36. **Two things about 6502-EMULATOR 3.7.1 the proof works around**, neither a fault in the soak:
+36. **Two things about AC6502-EMULATOR 3.7.1 the proof works around**, neither a fault in the soak:
     - `screen.png` is the last complete frame, which can be a frame behind VRAM. The first PNG of the BRK case showed
       `RAM --` and no BRK line. Each PNG is now taken after two frames' worth of cycles.
     - A STP ends a headless run (`HeadlessHost.ts`), so case 7 takes its screen before the STP, with the STP byte

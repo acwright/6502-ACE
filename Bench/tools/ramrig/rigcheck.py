@@ -1458,12 +1458,12 @@ def main():
               f'{len(per)} opcodes ({", ".join(f"${o:02X}" for o in sorted(per))}) cycle for cycle (address, value, '
               f'read/write) and in the final registers, flags and memory' + ('' if not fails else f' — {fails} fail'))
     if not a.no_emulator:
-        log('6502-EMULATOR: the instruction flow...')
+        log('AC6502-EMULATOR: the instruction flow...')
         for ok, t in bm.emucheck():
             rep.check(ok, t)
     else:
         rep.check(False, 'SKIPPED (--no-emulator): the cross-check of busmodel.py\'s instruction flow against '
-                  '6502-EMULATOR running scoperom.bin; this proof is not complete')
+                  'AC6502-EMULATOR running scoperom.bin; this proof is not complete')
     if a.only:
         rep.check(False, f'SKIPPED (--only {a.only}): every scenario but {a.only}; this proof is not complete')
     S, faults_b = scenarios()

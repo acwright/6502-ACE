@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// prove.mjs: the scope ROM's proof in 6502-EMULATOR (SCOPEROM.md, *The proof before burning*). Writes PROOF.md.
+// prove.mjs: the scope ROM's proof in AC6502-EMULATOR (SCOPEROM.md, *The proof before burning*). Writes PROOF.md.
 //   node prove.mjs
 // Runs scoperom.bin (the image to burn) and scoperom-fake.bin (emulator only) headless at 2 MHz and at 1 MHz, the full
-// ACE with a PICO9918 and no cart, through the JSON-RPC debug protocol (6502-EMULATOR docs/DEBUG-PROTOCOL.md). The
+// ACE with a PICO9918 and no cart, through the JSON-RPC debug protocol (AC6502-EMULATOR docs/DEBUG-PROTOCOL.md). The
 // emulator itself is not changed. Exits 1 if any check fails.
 //
 // Cycle arithmetic: an execution breakpoint stops before its instruction, with `cycles` = the cycles completed so far.
@@ -17,7 +17,7 @@ import { Emu, readLabels } from '../ramsoak/emu.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const EMULATOR = process.env.SCOPEROM_EMULATOR ?? process.env.EMULATOR_DIR
-if (!EMULATOR) throw new Error('set SCOPEROM_EMULATOR or EMULATOR_DIR to the path to a built 6502-EMULATOR checkout (npm run build:cli)')
+if (!EMULATOR) throw new Error('set SCOPEROM_EMULATOR or EMULATOR_DIR to the path to a built AC6502-EMULATOR checkout (npm run build:cli)')
 const L = readLabels(join(here, 'build', 'scoperom.lbl'))
 const hex = (n, w = 2) => '$' + n.toString(16).toUpperCase().padStart(w, '0')
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')
@@ -186,7 +186,7 @@ The images (\`SHA256SUMS\`):
 - \`scoperom.bin\`, the image to burn: \`${sha(join(here, 'scoperom.bin'))}\`
 - \`scoperom-fake.bin\`, emulator only, never burned: \`${sha(join(here, 'scoperom-fake.bin'))}\`
 
-The machine: 6502-EMULATOR (\`${EMULATOR}\`), headless, the ACE with every card and a PICO9918, no cart, at 2 MHz and at
+The machine: AC6502-EMULATOR (\`${EMULATOR}\`), headless, the ACE with every card and a PICO9918, no cart, at 2 MHz and at
 1 MHz. ${same ? 'Every count below is the same at both clocks.' : '**The counts differ between the clocks.**'}
 
 ## The pulses on PA0 (J10 pin 4)

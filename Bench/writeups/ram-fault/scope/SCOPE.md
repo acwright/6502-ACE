@@ -335,7 +335,7 @@ audited the test programs, the runners and the scope tools.
 - the EEPROM matches the decode image, BIOS 2.2.0, in all 136 records;
 - each run took 292.8–293.4 s, which is the cycle count at 2 MHz plus loading and the report, so no interrupt load;
 - the IRQ handler, the NMI vector and SerialChrout touch nothing the tests read or compare;
-- a fault-injected `romreads` in 6502-EMULATOR gave exactly the expected totals;
+- a fault-injected `romreads` in AC6502-EMULATOR gave exactly the expected totals;
 - the scope maths (preamble conversion, interpolation, statistics) recomputes to the figures above.
 
 **What was wrong, all fixed in this file or the tools:**
@@ -464,7 +464,7 @@ Each of these rests on one or two runs across a handled break, or on paper:
 - **A neutral checker, frozen before the first run.** It must:
   - exercise every kind of bus cycle;
   - use seeded random pointers, data and preceding bytes;
-  - check every result against 6502-EMULATOR's output for the same seed;
+  - check every result against AC6502-EMULATOR's output for the same seed;
   - keep raw records, with "unexplained" allowed;
   - run with interrupts off and a fixed length, and count the chances per section;
   - log its build hash;

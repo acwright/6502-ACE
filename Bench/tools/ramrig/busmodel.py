@@ -7,7 +7,7 @@ replays*). Author: A.C. Wright.
 
 The model covers only the opcodes the loop and its miss paths use (OPCODES). Each instruction produces its bus cycles,
 dummy cycles included, as Tom Harte's per-cycle W65C02S records list them
-(6502-EMULATOR/test-suites/harte/<opcode>.json). validate() checks every case of every one of those opcodes: each
+(AC6502-EMULATOR/test-suites/harte/<opcode>.json). validate() checks every case of every one of those opcodes: each
 cycle's address, value and read/write, then the final registers, flags and memory.
 
 The loop's bus (LoopBus) maps the ACE as U7 sees it: RAM $0000-$7FFF, the VIA at $9400 (ORB, ORA), and the ROM.
@@ -22,7 +22,7 @@ import argparse, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCOPEROM = os.path.join(HERE, '..', 'scoperom')
-# 6502-EMULATOR: the path to a built 6502-EMULATOR checkout (npm run build:cli), from RAMRIG_EMULATOR or EMULATOR_DIR
+# AC6502-EMULATOR: the path to a built AC6502-EMULATOR checkout (npm run build:cli), from RAMRIG_EMULATOR or EMULATOR_DIR
 _EMU = os.environ.get('RAMRIG_EMULATOR') or os.environ.get('EMULATOR_DIR') or ''
 HARTE = os.path.join(_EMU, 'test-suites', 'harte')
 
@@ -176,7 +176,7 @@ class FlatBus:
 def validate(opcodes=OPCODES, harte=HARTE, log=print):
     """Every case of every opcode: cycles, then the final state. Returns (cases, failures)."""
     if not _EMU:
-        raise SystemExit('set RAMRIG_EMULATOR or EMULATOR_DIR to the path to a 6502-EMULATOR checkout, for its test-suites/harte/')
+        raise SystemExit('set RAMRIG_EMULATOR or EMULATOR_DIR to the path to an AC6502-EMULATOR checkout, for its test-suites/harte/')
     total = fails = 0
     per = {}
     for op in sorted(opcodes):
@@ -350,12 +350,12 @@ def trace(passes=2, rom_mode='rig', faults=None, max_cycles=None, rom=None, ram=
                 return
 
 
-# ==== The instruction flow, against 6502-EMULATOR (RAMRIG.md, *The proof before any chip*) ===========================
+# ==== The instruction flow, against AC6502-EMULATOR (RAMRIG.md, *The proof before any chip*) ===========================
 EMULATOR = _EMU
 
 
 class Emu:
-    """6502-EMULATOR headless with a ROM, driven over its JSON-RPC debug protocol (docs/DEBUG-PROTOCOL.md), as
+    """AC6502-EMULATOR headless with a ROM, driven over its JSON-RPC debug protocol (docs/DEBUG-PROTOCOL.md), as
     scoperom/prove.mjs drives it. The emulator itself is not changed."""
 
     def __init__(self, rom, freq=2):
@@ -366,7 +366,7 @@ class Emu:
         self.port = 49500 + os.getpid() % 400
         self.token = 'ramrig' + secrets.token_hex(6)
         if not EMULATOR:
-            raise SystemExit('set RAMRIG_EMULATOR or EMULATOR_DIR to the path to a built 6502-EMULATOR checkout')
+            raise SystemExit('set RAMRIG_EMULATOR or EMULATOR_DIR to the path to a built AC6502-EMULATOR checkout')
         args = ['node', os.path.join(EMULATOR, 'out', 'cli', 'index.js'), 'run', '--headless', '--vdp', 'picovdp',
                 '--console', 'video', '--freq', str(freq), '--rom', rom, '--debug', '--debug-port', str(self.port),
                 '--debug-token', self.token, '--pause', '--quiet']
@@ -454,7 +454,7 @@ def step_compare(emu, cpu, count, what):
 
 def emucheck(log=print):
     """The instruction flow of scoperom.bin (two passes) and scoperom-fake.bin (its D5 and D4 miss paths) in
-    6502-EMULATOR against the model. Returns a list of (ok, text)."""
+    AC6502-EMULATOR against the model. Returns a list of (ok, text)."""
     L = labels()
     out = []
     rom = load_rom()

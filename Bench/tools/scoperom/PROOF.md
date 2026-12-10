@@ -7,7 +7,7 @@ The images (`SHA256SUMS`):
 - `scoperom.bin`, the image to burn: `a301ae63a1f534cb02e9396837a49d0c2f0987dbf2f66d6a141a0a9ac9581025`
 - `scoperom-fake.bin`, emulator only, never burned: `047e5619c864f7995e446c2405a82e1eb6d9ef50e67871e431ee86ad73347320`
 
-The machine: 6502-EMULATOR (`/Users/acwright/Developer/NodeJS/6502-EMULATOR`), headless, the ACE with every card and a PICO9918, no cart, at 2 MHz and at
+The machine: AC6502-EMULATOR (`/Users/acwright/Developer/NodeJS/AC6502-EMULATOR`), headless, the ACE with every card and a PICO9918, no cart, at 2 MHz and at
 1 MHz. Every count below is the same at both clocks.
 
 ## The pulses on PA0 (J10 pin 4)

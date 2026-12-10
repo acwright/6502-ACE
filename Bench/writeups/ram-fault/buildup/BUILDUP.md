@@ -199,7 +199,7 @@ not repeat them.
 
 ### How it checks
 
-- **Every result is checked against a value computed independently.** The same build and seed, run in 6502-EMULATOR,
+- **Every result is checked against a value computed independently.** The same build and seed, run in AC6502-EMULATOR,
   gives the expected output.
   - ROM reads are checked against the BIOS 2.2.0 image, pinned by its hash rather than whatever `BIOS.bin` is in the
     working tree.

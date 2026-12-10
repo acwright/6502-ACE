@@ -103,7 +103,7 @@ and `$F7`.
 ## Results so far
 
 The programs, the runner and the logs are in `cart-reads/` (`romreads.asm`, `openbus.asm`, `run.mjs`,
-`summarise.mjs`, `logs/`). Both programs were checked first in 6502-EMULATOR, including a test build that fakes
+`summarise.mjs`, `logs/`). Both programs were checked first in AC6502-EMULATOR, including a test build that fakes
 mismatches.
 
 - ✅ **Step 1, 2026-11-09: no failures without the cart.** The setup was CF card in, all SW69 positions on and BIOS

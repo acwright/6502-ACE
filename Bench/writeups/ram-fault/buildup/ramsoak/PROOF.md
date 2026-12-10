@@ -15,7 +15,7 @@ the NMI handler, counts at their limit, and the pages ROM. **16 of 16 cases pass
 
 ## The machine
 
-6502-EMULATOR 3.7.1 (`21a4043`), run as:
+AC6502-EMULATOR 3.7.1 (`21a4043`), run as:
 
 ```sh
 6502 run --headless --vdp picovdp --console video --freq 2 --empty ram1,ram2,rtc,storage,serial,via,sound --rom <image> --debug --pause
@@ -93,6 +93,6 @@ node prove.mjs      # every case; rewrites proof/ and this file
 node prove.mjs 2a 8 # some cases; this file is left alone
 ```
 
-It needs ca65 and ld65, Node 22 or later, and a built 6502-EMULATOR checkout (`npm run build:cli`) at
-`/Users/acwright/Developer/NodeJS/6502-EMULATOR`, or elsewhere through `RAMSOAK_EMULATOR`. It starts its own headless emulator on a loopback port, with
+It needs ca65 and ld65, Node 22 or later, and a built AC6502-EMULATOR checkout (`npm run build:cli`) at
+`/Users/acwright/Developer/NodeJS/AC6502-EMULATOR`, or elsewhere through `RAMSOAK_EMULATOR`. It starts its own headless emulator on a loopback port, with
 its own session directory, and opens no serial device.

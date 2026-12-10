@@ -20,7 +20,7 @@ paced (below), the proof rerun and the normal build flashed again.
 | `Makefile` | Builds every build, runs the proof, and holds the upload command. |
 | `PROOF.md` | The proof's results, written by `rigcheck.py`. |
 | `build/<build>/` | Each build's output: `ramrig.S` (the source), `ramrig.map.json` (the segments, slots and constants, for the proof), `ramrig.elf`, `ramrig.lst` (avr-gcc's listing), `ramrig.dis` (the disassembly) and `ramrig.hex` (the bytes to flash). |
-| `build/emu-session/` | An empty home folder for 6502-EMULATOR while `busmodel.py` drives it. |
+| `build/emu-session/` | An empty home folder for AC6502-EMULATOR while `busmodel.py` drives it. |
 
 `rigcheck.py` also reads `../scoperom/watch.py` (its pulse classes), and both `gen.py` and `busmodel.py` read
 `../scoperom/scoperom.bin` and `../scoperom/build/scoperom.lbl`. None of those is changed.
@@ -66,8 +66,8 @@ The Makefile's own settings: `BIN` (the toolchain's `bin` folder), `BUILDS` (whi
     make proof                  # or: python3 rigcheck.py
 
 This takes about 100 s and writes `PROOF.md`. It exits with 1 if any check fails. It needs node and a built
-6502-EMULATOR (`~/Developer/NodeJS/6502-EMULATOR/out/cli/index.js`) for the cross-check of the bus model's instruction
-flow, the Harte records in `6502-EMULATOR/test-suites/harte`, and avr-libc's headers from the toolchain (the
+AC6502-EMULATOR (`~/Developer/NodeJS/AC6502-EMULATOR/out/cli/index.js`) for the cross-check of the bus model's instruction
+flow, the Harte records in `AC6502-EMULATOR/test-suites/harte`, and avr-libc's headers from the toolchain (the
 interpreter's register addresses are checked against them).
 
 `--only clean|faults|inject` runs one phase-1 scenario, and `--no-emulator` leaves out the emulator cross-check. Either

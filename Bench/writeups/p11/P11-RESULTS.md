@@ -96,7 +96,7 @@ around the TSOP chips U1 and U2) or the 1 MB design.
 
 ## What goes into the boards (`KICAD.md` step 4c)
 
-**Done 2026-11-11:** all of the below is drawn, routed where needed, and pushed, and the DOCS describe it (6502-DOCS
+**Done 2026-11-11:** all of the below is drawn, routed where needed, and pushed, and the DOCS describe it (AC6502-DOCS
 `ae2acd2`, ACCURACY A80). Commits are listed in `KICAD.md` step 4c.
 
 **Where the RAM is involved (owner, 2026-11-11).** A board whose 74HC00 makes `RB` and `WB` from `PHI2` and `RWB` for
@@ -151,7 +151,7 @@ against it. It needs a netlist check and the `romreads`/`ramwrites` soak at both
 
 - **DOCS:** they describe the newest revision, so once the ACE Board 1.1 has its PHI2 SELECT jumper back, the DOCS say so, with the
   guidance above.
-- **6502-EMULATOR and the KIMULATOR:** 2 MHz comes back as a Setting with a note, and on the command line, but not on the control bar (owner, 2026-11-11, reversing "1 MHz only for now" from earlier that day). `PLAN.md` P12.
+- **AC6502-EMULATOR and the KIMULATOR:** 2 MHz comes back as a Setting with a note, and on the command line, but not on the control bar (owner, 2026-11-11, reversing "1 MHz only for now" from earlier that day). `PLAN.md` P12.
 - **The next BIOS** is no longer waiting for P11: `archive/bios-plan/BIOS-PLAN.md` B1–B5 and the one release (BIOS 1.7 on `v1.x`, the
   next 2.x on `main`).
 

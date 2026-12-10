@@ -81,7 +81,7 @@ the EEPROM.
 3. **The VDP:** registers 0–6 as BIOS 1.6 wrote them (`$00 $D0 $00 $00 $01 $00 $00`, 6502-PICOVDP `SPEC.md` §15),
    register 7 for white on black: 40 × 24 text, IRQ off, names at `$0000`, patterns at `$0800`. BIOS 1.6 runs on the
    card unchanged (6502-PICOVDP `README.md`, *Status*). No font upload: the card writes its 6 × 8 font to `$0800` at
-   power-on and every reset (`SPEC.md` §7, §15); checked in 6502-EMULATOR 3.7.1 with a bare ROM making these writes.
+   power-on and every reset (`SPEC.md` §7, §15); checked in AC6502-EMULATOR 3.7.1 with a bare ROM making these writes.
    The name table is cleared, since the rest of VRAM is undefined after reset (§15).
 4. Sum `$A000`–`$FFFF` twice through a zero-page pointer and show both. Sums that differ are a miss (RS).
 5. **Boot RAM check:** fill `$0200`–`$7FFF` with a pattern, read it back, then the complement. A difference is a
@@ -179,7 +179,7 @@ BRK AT B3F2 P=34                          row 23: written once, only after a cra
 
 ### In the emulator, before the burn
 
-6502-EMULATOR runs the image with `--headless --rom ramsoak.bin --vdp picovdp --console video --freq 2 --empty
+AC6502-EMULATOR runs the image with `--headless --rom ramsoak.bin --vdp picovdp --console video --freq 2 --empty
 ram1,ram2,rtc,storage,serial,via,sound`. With `--debug`, its JSON-RPC (`docs/DEBUG-PROTOCOL.md`) can stop at an
 instruction (`bp.set`), write memory (`mem.write`), step one instruction (`exec.step`) and read the screen
 (`screen.text`). So the proof injects into the exact image to be burned: write the wrong byte, step over the one

@@ -138,7 +138,7 @@ at `$0200`, `Read` is `$0211`). One `Read` iteration is 16 cycles, and the rig r
 | 14–16 | `$0219`–`$021A`, then a dummy read | R | `$D0 $F6` (`bne Read`, taken) | RAM |
 
 - **The dummy reads' addresses come from Harte's per-cycle W65C02S records**
-  (`6502-EMULATOR/test-suites/harte`), and the ACE's captures agree. Cycle 13 reads `$0219` again (`iny`), and cycle 16
+  (`AC6502-EMULATOR/test-suites/harte`), and the ACE's captures agree. Cycle 13 reads `$0219` again (`iny`), and cycle 16
   reads `$021B`, the next instruction (`bne`, taken).
 - **The other sequences are built the same way:**
   - the page start (`stx $3C`, which writes `p` to the RAM; the Mega drives the data);
@@ -270,12 +270,12 @@ at `$0200`, `Read` is `$0211`). One `Read` iteration is 16 cycles, and the rig r
      drives the data.
    - **What it compares against:** the bus the W65C02S would produce running `scoperom.bin`, over two whole passes,
      a D5 miss and an other-bit miss, with a page change and a pass wrap.
-     - **The instruction flow** comes from 6502-EMULATOR, through its debug protocol as in `scoperom/prove.mjs`.
+     - **The instruction flow** comes from AC6502-EMULATOR, through its debug protocol as in `scoperom/prove.mjs`.
      - **Each instruction's cycles** come from Harte's per-cycle records. The emulator counts cycles but doesn't
        perform every dummy access.
      - **As built (changed, 2026-11-28):** the bus comes from `busmodel.py`, a W65C02S for the loop's 18 opcodes that
        produces each cycle as Harte's records give it, and reproduces all 180,000 Harte cases for those opcodes. Its
-       instruction flow is checked against 6502-EMULATOR through the debug protocol: 3,000 instructions from reset,
+       instruction flow is checked against AC6502-EMULATOR through the debug protocol: 3,000 instructions from reset,
        two whole passes' 132 label stops, the pass wrap, and a D5 and a D4 miss (with `scoperom-fake.bin`). A per-cycle
        model was needed anyway for the dummy accesses, and it takes the faulty SRAM's wrong bytes read by read, as the
        proof's miss scenarios need.
