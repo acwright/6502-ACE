@@ -66,7 +66,7 @@ The Makefile's own settings: `BIN` (the toolchain's `bin` folder), `BUILDS` (whi
     make proof                  # or: python3 rigcheck.py
 
 This takes about 100 s and writes `PROOF.md`. It exits with 1 if any check fails. It needs node and a built
-AC6502-EMULATOR (`~/Developer/NodeJS/AC6502-EMULATOR/out/cli/index.js`) for the cross-check of the bus model's instruction
+AC6502-EMULATOR beside this repository (`../AC6502-EMULATOR/out/cli/index.js` from the top of AC6502-ACE) for the cross-check of the bus model's instruction
 flow, the Harte records in `AC6502-EMULATOR/test-suites/harte`, and avr-libc's headers from the toolchain (the
 interpreter's register addresses are checked against them).
 
