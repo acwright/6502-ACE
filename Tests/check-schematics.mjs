@@ -388,7 +388,7 @@ function checkDecode(board) {
 
 // The CPU, VIA, ACIA and SID all run from one of the 74HC163's outputs: Q3 (pin 11), 1 MHz, the
 // standard; or with J1 on 2 MHz, Q2 (pin 12). On Rev 1.0 the SID stays on the 1 MHz tap whatever
-// J1 says, so at 2 MHz it answers only every other CPU cycle (README, "Clock").
+// J1 says, so at 2 MHz it answers only every other CPU cycle (Hardware/README.md, "Clock").
 function checkClock(board, out = 11, what = '1 MHz output (Q3, pin 11)') {
   const errs = []
   const q = board.pin('divider', out)
@@ -400,8 +400,12 @@ function checkClock(board, out = 11, what = '1 MHz output (Q3, pin 11)') {
   return errs
 }
 
-// IRQB and RESB are shared, so nothing may drive them high (README, "Cards on `CART` and
-// `BUS`"; the retired TODO.md, items 1 and 2).
+// IRQB and RESB are shared, so nothing may drive them high (Hardware/README.md, "Cards on `CART` and
+// `BUS`"). Two fixes came of it, both for Rev 1.1 (2026-09-24). The video card drives /INT high
+// as well as low, so it reaches IRQB through a diode: with a pico9918 PRO fitted to a Rev 1.0,
+// IRQB measured 3.8 V while the VIA pulled it low, and the 65C02 never took the interrupt. And
+// RESB gets a 10k pull-up, so the ATmega can release reset by letting go of the line
+// instead of driving it high, and the DS1511Y or a card can then pull it low.
 function checkSharedLines(board) {
   const errs = []
   const irqb = board.pin('cpu', 4), resb = board.pin('cpu', 40), vcc = board.netNamed('VCC')
