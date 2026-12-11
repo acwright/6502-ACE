@@ -61,8 +61,8 @@ A leg's or run's folder holds its notes (`bench.md`, written at the bench), the 
 RAMRIG.md, BUILDUP.md, RAMSOAK.md), the reviews, SCOPE's write-up, and the earlier sessions' notes (STABILITY,
 CART-READS, the soaks, P15, P17, the BIOS plan), copied unchanged on 2026-11-29.
 
-Only plain text goes in git. From the sessions of 2026-11-09 to 2026-11-22, these stay on the bench machine, in the
-working folder `6502-WORKING`'s `archive/`:
+Only plain text goes in git. The bulk captures, images and builds are kept off the repository, on the owner's Mac, in
+a bench archive. From the sessions of 2026-11-09 to 2026-11-22, the archive holds these:
 
 - **CF card images and backups:** `p11/cart-reads/cfcard/` (248 MB), among them the two backups the faulty USB reader
   damaged, which must not be restored.
@@ -75,7 +75,7 @@ working folder `6502-WORKING`'s `archive/`:
 - **The diagnostic firmware's builds:** the `.pio/` folders of `p17/p17/diag*/`. Their sources are in
   `tools/abcontroller-diag/`.
 
-From the sessions of 2026-11-23 to 2026-11-28, these stay in the `archive/ram-fault/` folder, beside the plans the
+From the sessions of 2026-11-23 to 2026-11-28, the archive's `ram-fault/` folder holds these, beside the plans the
 tools were written for:
 
 - **Scope captures:** every leg's and run's `captures/` folder (the scope's raw traces, two screenshots and a plot a

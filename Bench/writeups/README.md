@@ -9,10 +9,10 @@ They are as they were written, so:
 
 - Names like P11, P15, P17, P18, R1, BU2 or NT-A are items of the owner's working plan of the time, which isn't in
   this repository. What each found is in `../LOG.md` under its date.
-- Paths such as `archive/p11/` or `buildup/logs/` are where the files were in the working folder `6502-WORKING`. The
-  same session's raw logs are in `../logs/<date>-<session>/`.
-- The folders follow the working folder's `archive/`: `p11/` (the cart reads, the 2 MHz stability work and the
-  soaks), `p15/` (BankedDemo's input), `p17/` (the joystick ports), `bios-plan/`, and `ram-fault/` (the RAM read
-  fault: the build-up, SCOPEROM, the RAM rig, RAMSOAK, the gate simulation, the reviews and SCOPE).
+- Paths such as `archive/p11/` or `buildup/logs/` are where the files were in the owner's bench archive, kept off the
+  repository on the owner's Mac. The same session's raw logs are in `../logs/<date>-<session>/`.
+- The folders follow the archive's: `p11/` (the cart reads, the 2 MHz stability work and the soaks), `p15/`
+  (BankedDemo's input), `p17/` (the joystick ports), `bios-plan/`, and `ram-fault/` (the RAM read fault: the
+  build-up, SCOPEROM, the RAM rig, RAMSOAK, the gate simulation, the reviews and SCOPE).
 
 Builds, images and scope captures stay on the bench machine, as `../README.md` lists.
