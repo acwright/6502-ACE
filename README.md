@@ -87,6 +87,8 @@ Then start with [the ACE in the docs](https://docs.ac6502.org/the-ace). You can 
   and a built board's banked RAM), **[Libraries/README.md](Libraries/README.md)** and
   **[Bench/README.md](Bench/README.md)** (every bench session on the ACE).
 - **Schematics** as PDFs, in [Schematics/](Schematics/).
+- **[Docs/CONTRIBUTING.md](Docs/CONTRIBUTING.md):** changing a board or a data file, the files the tools write,
+  and the checks to run.
 
 AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
 [the family in the docs](https://docs.ac6502.org/family/).
