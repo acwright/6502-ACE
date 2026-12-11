@@ -38,7 +38,8 @@
   ],
   "note": "U12 and U13 are not listed: fit the ACE RAM Patch Rev 1.1 in their sockets. See the build notes.",
   "issues": {
-   "J5": "`VDD` is the supply for a real SID at pin 28: 12 V for a 6581, 9 V for an 8580. The standard build does not provide it, and it has never been tested. Leave it unconnected with an ARMSID."
+   "J5": "`VDD` is the supply for a real SID at pin 28: 12 V for a 6581, 9 V for an 8580. The standard build does not provide it, and it has never been tested. Leave it unconnected with an ARMSID.",
+   "U7": "Leave U7's `/OE` (pin 22) on `RB`, as the board is made. The one-wire fix, a wire that takes it from inverted `RWB` (U14 pin 6) instead, was tried on the bench while an Alliance AS6C62256 misread at U7, and the misreads went on. The Hitachi HM62256LP-70 needs no change. See [Bench/ALLIANCE-RAM.md](Bench/ALLIANCE-RAM.md)."
   }
  },
  "ACE|ACE Board|1.1": {

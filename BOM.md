@@ -41,6 +41,7 @@ These change what you buy or fit. The boards themselves stay as they were made.
 |---|---|---|---|
 | ACE Board | 1.0 | R1–R5, R27 | Fit 10k, not the 1k in the original files. See the build notes. |
 | ACE Board | 1.0 | J5 | `VDD` is the supply for a real SID at pin 28: 12 V for a 6581, 9 V for an 8580. The standard build does not provide it, and it has never been tested. Leave it unconnected with an ARMSID. |
+| ACE Board | 1.0 | U7 | Leave U7's `/OE` (pin 22) on `RB`, as the board is made. The one-wire fix, a wire that takes it from inverted `RWB` (U14 pin 6) instead, was tried on the bench while an Alliance AS6C62256 misread at U7, and the misreads went on. The Hitachi HM62256LP-70 needs no change. See [Bench/ALLIANCE-RAM.md](Bench/ALLIANCE-RAM.md). |
 | ACE Board | 1.0 | U7 | The silk says AS6C62256; fit the Hitachi HM62256LP-70 listed here, from Jameco. The Alliance AS6C62256 that this parts list ordered until 2026-11-28 has misread on the family's machines, now and then returning a byte with one bit wrong, so that programs crash or misbehave; the Hitachi hasn't, in testing on the ACE and the KIM. |
 | ACE Board | 1.0 | U9 | The silk says 6581; fit an ARMSID. |
 | ACE Board | 1.0 | U4 | The silk says 65C51; fit an R6551AP. |

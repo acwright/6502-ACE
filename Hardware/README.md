@@ -35,13 +35,22 @@ always send and always receive. Moved to the cable, they do real work — measur
 arrives. A board jumpered to the cable and plugged into something that does not assert those lines
 shows no banner and no echo at all, and looks broken when it is not.
 - **Reset**: Manual reset button (SW70, just above <kbd>Esc</kbd>) connected to the ATmega1284, which also provides power-on reset to the 65C02
-- **Power**: 5V DC via barrel jack, center-positive only. The jack goes straight to the power switch, so `VCC` gets the full 5 V, and nothing protects the board from a reversed supply
+- **Power**: 5V DC via barrel jack, center-positive only. The jack goes straight to the power switch, so `VCC` gets the full 5 V, and nothing protects the board from a reversed supply. The W65C02S (U1), the R6551AP (U4) and the oscillator (X1) are rated for 5 V ±5%, so 4.75 V at the board is the floor. Below it they run outside their ratings, and the ACIA may garble serial
+
+**IO ENABLE (SW69).** Each of its eight positions passes one of U19's 1 KB selects, `$8000` to `$9C00`, to the chip in that window. Switched off, the chip's select is held high by its 1k pull-up (R29 to R36), so no chip answers in that window and a read there returns open bus. The BIOS then finds nothing there, as if the chip weren't fitted: with IO7 off, for example, it reports no SID.
+
+**The two RAMs are selected differently.** The 32 KB RAM at U7 has its `/CE` on the CPU's `A15` itself, with no logic in between. The banked RAM at U15 is selected through U19, IO ENABLE's first two positions and the diodes D2 and D3, with R27 as its pull-up. So a change made for U7, such as the [ACE Alliance RAM Patch](#ace-alliance-ram-patch), doesn't apply to U15.
 
 **Cards on `CART` and `BUS`.** `IRQB`, `NMIB` and `RESB` are shared by several devices on the board and by
 anything plugged into `CART` and `BUS` (J17 and J18). A card may only pull
 those lines low, open-drain, and must never drive them high: a device that drives a shared line high holds it
 there against every other device that pulls it low. A video card built around a pico9918 has the same `/INT`
 problem as U3, and needs the same diode on the card.
+
+**Why the pico9918 needs its diode.** Every pico9918, the v1.3 and the PRO v2.0 alike, drives its `/INT` (pin 16)
+through a 74AHC126 buffer whose enable is tied to the machine's reset. Whenever the machine is out of reset, the buffer
+drives `/INT` high as well as low, and no firmware can change that. A BAT85 in the line, with its cathode toward the
+pico9918, is the only fix: D4 on Rev 1.1, and on Rev 1.0 the diode in the [build notes](../BOM.md#build-notes).
 
 ### The RTC
 
@@ -54,6 +63,11 @@ also puts the crystal on the board (`Y2`), so its socket takes the bare chip too
 |---|---|---|---|
 | 1.0 | Yes, the part it was made and tested with | Yes, untested | No: it has no crystal |
 | 1.1 | Yes | Yes, untested | Yes, untested |
+
+**U18 resets the machine at power-on.** Its `/RST` (pin 4) is on `RESB`. The DS1511Y holds it low until `VCC` rises
+past its power-fail trip (4.20 to 4.50 V), and for 35 to 200 ms after, so with U18 fitted the machine resets itself
+when the power comes on, besides the ATmega1284's own power-on reset. A sag of `VCC` below the trip resets the machine
+the same way.
 
 With the RTC Adapter or a DS1501:
 - **Keep the CR2032 fitted** (`BT1`). It is the DS1501's only backup, so taking it out loses the time and the NVRAM.
