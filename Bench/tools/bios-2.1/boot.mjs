@@ -2,7 +2,7 @@
 //   node boot.mjs read LABEL     read HW_PRESENT, CF_PROBE_POLLS, CF_PROBE_STAT and log them
 //   node boot.mjs arm            poke $FF into all four, so the next reading is from a boot that rewrote them
 import { appendFileSync } from 'node:fs'
-import { Ace } from '../../../Tools/bench/lib/ace.mjs'
+import { Ace } from '../../../../AC6502-FORGE/bench/lib/ace.mjs'
 
 const [cmd, ...rest] = process.argv.slice(2)
 const ace = Ace.open()

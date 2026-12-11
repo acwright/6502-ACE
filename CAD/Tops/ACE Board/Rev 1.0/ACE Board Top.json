@@ -102,7 +102,7 @@
    "CAD/Boards/ACE Board/Rev 1.0/Parts.json",
    "CAD/Boards/ACE Board/Rev 1.1/Outline.json",
    "CAD/Boards/ACE Board/Rev 1.1/Parts.json",
-   "Tools/cad/standards.json"
+   "FORGE:cad/standards.json"
   ],
   "notes": [
    "J22+SW34+SW54: keeps acrylic for the keyboard's strip, the keyboard's tab",

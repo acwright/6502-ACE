@@ -1,4 +1,4 @@
-import { Ace } from '../../../Tools/bench/lib/ace.mjs'
+import { Ace } from '../../../../AC6502-FORGE/bench/lib/ace.mjs'
 const [text, secs = '3'] = process.argv.slice(2)
 const a = Ace.open()
 try {

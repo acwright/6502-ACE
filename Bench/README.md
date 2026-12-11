@@ -17,9 +17,9 @@ the jumpers and switches; the clock; the ROM; the program; the result; the log f
 session that used a board from another AC6502 repository names it, with its revision and repository, and that
 repository's `Bench/LOG.md` gets a one-line pointer back here.
 
-The bench tools in `Tools/bench/` write this log themselves: each run of `run.mjs`, `daemon.mjs`, `soak.mjs` or
+The bench tools in forge's `bench/` write this log themselves: each run of `run.mjs`, `daemon.mjs`, `soak.mjs` or
 `loadloop.mjs` needs a session and its setup, saves its raw text and summary in the session's `logs/<date>-<label>/`,
-and rewrites the session's entry at the top of `LOG.md` ([`Tools/bench/README.md`](../Tools/bench/README.md)). A
+and rewrites the session's entry at the top of `LOG.md` ([forge's `bench/README.md`](https://github.com/AC6502/AC6502-FORGE/blob/main/bench/README.md)). A
 session run with other tools, such as the scope's below, adds its entry and folder by hand, in the same form.
 
 ## The folders
@@ -67,7 +67,7 @@ a bench archive. From the sessions of 2026-11-09 to 2026-11-22, the archive hold
 - **CF card images and backups:** `p11/cart-reads/cfcard/` (248 MB), among them the two backups the faulty USB reader
   damaged, which must not be restored.
 - **Builds:** `p11/cart-reads/build/`, the programs and cart images as built then, and the BIOS images they were
-  checked against. `Tools/bench/` rebuilds every one byte for byte.
+  checked against. forge's `bench/` rebuilds every one byte for byte.
 - **The runner's queue:** `p11/cart-reads/queue/`, the jobs `daemon.mjs` took, ran and finished.
 - **Chip reads and firmware images:** the keyboard controller's flash and EEPROM reads and every firmware build tried
   (`p15/p15/`, `p17/p17/`), and the carts' images (`p15/p15/carts/`, `p17/p17/carts/`, and the bank test's `.crt`s in

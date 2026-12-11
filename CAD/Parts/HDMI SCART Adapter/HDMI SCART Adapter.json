@@ -1,5 +1,5 @@
 {
- "_about": "A printed part, which forge makes from this file (Tools/printed/printed.py explains the steps). approved is the date the owner approved its drawing; the STL is made from then on. It bolts where the VGA Adapter does and has its ears, ribs and upper plate. The adapter boards' sizes are from the pico9918 project's Gerbers (HDMI: Digital A/V v1.1, 22.74 x 31.37; SCART v1.3, 18.67 x 31.37): their screw holes match, 24.71 apart and 3.3 from the socket's edge.",
+ "_about": "A printed part, which forge makes from this file (forge's printed/printed.py explains the steps). approved is the date the owner approved its drawing; the STL is made from then on. It bolts where the VGA Adapter does and has its ears, ribs and upper plate. The adapter boards' sizes are from the pico9918 project's Gerbers (HDMI: Digital A/V v1.1, 22.74 x 31.37; SCART v1.3, 18.67 x 31.37): their screw holes match, 24.71 apart and 3.3 from the socket's edge.",
  "kind": "printed part",
  "name": "HDMI SCART Adapter",
  "what": "Holds the pico9918's HDMI or SCART adapter in the notch in the board's back edge, in the VGA Adapter's place, and bolts to the board.",

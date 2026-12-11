@@ -3,7 +3,7 @@
 // loop's PRINT may never arrive: on a timeout, Return (the typing must be spaces only, so the line does nothing
 // and can't clear the variables), then read the counters back. I = N+1 proves they are this run's.
 import { appendFileSync } from 'node:fs'
-import { Ace } from '../../../Tools/bench/lib/ace.mjs'
+import { Ace } from '../../../../AC6502-FORGE/bench/lib/ace.mjs'
 const [n = '300', ...label] = process.argv.slice(2)
 const ace = Ace.open()
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))

@@ -1,5 +1,5 @@
 {
- "_about": "The pins of a DIP-28 plug, trimmed flush on the board's top, as a 3D model, which forge makes from this file (Tools/cad/plugs.py): Models/DIP-28 Plug Machined Pins Trimmed.step beside it. plugs.py puts it on each DIP-28 Plug footprint Tools/cad/plugs.json names for a board whose build trims the pins.",
+ "_about": "The pins of a DIP-28 plug, trimmed flush on the board's top, as a 3D model, which forge makes from this file (forge's cad/plugs.py): Models/DIP-28 Plug Machined Pins Trimmed.step beside it. plugs.py puts it on each DIP-28 Plug footprint forge's cad/plugs.json names for a board whose build trims the pins.",
  "kind": "plug model",
  "name": "DIP-28 Plug Machined Pins Trimmed",
  "what": "Two 14-pin strips of machined round pins under a board, 15.24 mm apart, their plastic under the board, their tails cut flush with the board's top: the ACE Alliance RAM Patch's J1, whose build notes trim them because its right-hand row lies under U1's socket.",

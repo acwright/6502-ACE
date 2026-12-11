@@ -5,7 +5,7 @@
 //   node rt.mjs check NAME LABEL BLOAD ZERO (stale-proofing, spot-checked), BLOAD NAME, XMODEM it back, compare
 //   node rt.mjs del NAME | dir
 import { appendFileSync, readFileSync } from 'node:fs'
-import { Ace } from '../../../Tools/bench/lib/ace.mjs'
+import { Ace } from '../../../../AC6502-FORGE/bench/lib/ace.mjs'
 
 // rel/BIOS.bin was the v2.1.0 release asset (991ba3c2…), downloaded beside this script for the session.
 const ROM = readFileSync(new URL('./rel/BIOS.bin', import.meta.url)).subarray(0x4000) // $C000-$FFFF

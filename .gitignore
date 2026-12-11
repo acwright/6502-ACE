@@ -17,8 +17,7 @@ VDP-ASSESSMENT.md
 VDP-PLAN.md
 /PLAN.md
 
-# Tools/: generated files and caches
-Tools/work/
+# Python's caches, where forge reads the build guides' pages
 __pycache__/
 
 # LightBurn and PrusaSlicer files are set up for the owner's machines. The SVG and STL files are what a

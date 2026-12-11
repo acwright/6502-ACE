@@ -1,5 +1,5 @@
 {
- "_about": "The pins of a DIP-14 header that holds a board under another, as a 3D model, which forge makes from this file (Tools/cad/plugs.py): Models/DIP-14 Header Machined Pins.step beside it. plugs.py puts it on each footprint Tools/cad/plugs.json names for it.",
+ "_about": "The pins of a DIP-14 header that holds a board under another, as a 3D model, which forge makes from this file (forge's cad/plugs.py): Models/DIP-14 Header Machined Pins.step beside it. plugs.py puts it on each footprint forge's cad/plugs.json names for it.",
  "kind": "plug model",
  "name": "DIP-14 Header Machined Pins",
  "what": "Two 7-pin strips of machined round pins on a board's front, 7.62 mm apart, joining it to the board above: their tails down through the board, standing 1.40 mm out of its back as soldered; their plastic on its front; their heads up through the board above, 1.6 mm thick, and clipped 1.0 mm above it, as the build notes say (\"Clip the pins to about 1 mm above the joint\"). The ACE RAM Patch Rev 1.1's J1 and J2, under the ACE Board's U12 and U13.",

@@ -1,5 +1,5 @@
 // Set IO_MODE to serial, then print whatever the ACE sends for N seconds (typing on its own keyboard echoes here).
-import { Ace } from '../../../Tools/bench/lib/ace.mjs'
+import { Ace } from '../../../../AC6502-FORGE/bench/lib/ace.mjs'
 const secs = Number(process.argv[2] ?? 45)
 const a = Ace.open()
 try {
