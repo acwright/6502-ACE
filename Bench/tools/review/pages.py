@@ -11,10 +11,13 @@ build-up's checker (`R 01 pass address first 00 third 00 B1` records of its ROMR
 run are kept) and its other sections' records. A page's number is the byte the pointer's high byte held, so a
 miss on page `$DB` is a read of `$DB` from RAM that came back wrong. `>FB` is what came back; `>cmp` is a miss
 on the second read of the pair, whose value isn't kept.
+
+Table 1 also lists the KIM's `romreads` runs of 2026-11-10 when AC6502-KIM is beside this repository.
 """
 import collections, glob, os, re, sys
 
 LOGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'logs')
+KIM_LOGS = os.path.join(LOGS, '..', '..', '..', 'AC6502-KIM', 'Bench', 'logs')
 
 
 def text(path):
@@ -23,7 +26,9 @@ def text(path):
 
 def romreads():
     print('Table 1: romreads runs with any miss (every other romreads log has none)\n')
-    for path in sorted(glob.glob(os.path.join(LOGS, '**', '*.txt'), recursive=True)):
+    paths = [(LOGS, p) for p in sorted(glob.glob(os.path.join(LOGS, '**', '*.txt'), recursive=True))]
+    paths += [(KIM_LOGS, p) for p in sorted(glob.glob(os.path.join(KIM_LOGS, '**', '*.txt'), recursive=True))]
+    for root, path in paths:
         name = os.path.basename(path)
         if 'romreads' not in name and 'alliance-patch' not in path and 'SCOPE_' not in name:
             continue
@@ -32,7 +37,7 @@ def romreads():
         if not pages or 'ROM (ZP),Y' not in t:
             continue
         total = sum(int(n, 16) for _, n in pages)
-        where = os.path.relpath(path, LOGS)
+        where = os.path.relpath(path, root)
         print(f'  {total:5d}  ' + ' '.join(f'${p}:{int(n, 16)}' for p, n in pages) + f'   {where}')
     print()
 

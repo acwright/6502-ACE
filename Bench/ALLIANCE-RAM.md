@@ -297,32 +297,40 @@ The board on J21 changed during the session, and that turned out to matter:
 ## The paper review (2026-12-12)
 
 No bench work. Every log from 2026-11-09 to 2026-12-09 was read again and counted by one script,
-[`tools/review/pages.py`](tools/review/pages.py), which prints the two tables this section rests on. What it found
-changes how several earlier results read. It doesn't find the cause inside the chip.
+[`tools/review/pages.py`](tools/review/pages.py), which prints the tables this section rests on. The KIM's runs of
+2026-11-10, whose logs are in AC6502-KIM, were added later the same day. What the review found changes how several
+earlier results read. It doesn't find the cause inside the chip.
 
 ### What the logs show that wasn't written down
 
 - **The misses land on one byte value at a time.** A `romreads` run, and the build-up's ROMREADS section, read all 64
-  values `$C0`–`$FF` back from `$3C`, each 1,048,576 times a run. On 2026-11-10, 20 runs had 7,361 misses, every one
-  on `$DF`. On 2026-12-09, with another Alliance a month later, all 84 were on `$DF` again. In the build-up, a run's
-  misses are on one or two values: one run's 1,845 were on `$DB` and `$D7`, with none on `$DF` or `$CF`.
+  values `$C0`–`$FF` back from `$3C`, each 1,048,576 times a run. On 2026-11-10, 20 runs on the ACE had 7,361 misses,
+  every one on `$DF`. On 2026-12-09, with another Alliance a month later, all 84 were on `$DF` again. In the build-up,
+  a run's misses are on one or two values: one run's 1,845 were on `$DB` and `$D7`, with none on `$DF` or `$CF`.
 - **The value belongs to the machine as it stands, and it moves.** As built with no cart, it was `$DF`. With the 1 MB
   cart it was `$D7` and `$EB`, or `$CF` and `$D7`; with U15 out, `$DB`; on 0CFR from the brick, `$DB`. On 0CFR from the
   bench supply, with nothing moved: `$DB` at 5.15 V, `$CF` then `$D7` at 5.05 V, `$EB` at 4.95 V, `$FD` at 4.85 V. On
   2026-11-23, with U7's `/OE` on a jumper wire and the one-wire fix, the three `romreads` runs with no probe on that
   pin had 70 of their 71 misses on `$EF`; the two runs with the scope's probe on it had one miss each, on `$EB` and
   `$CF`.
-- **Twelve values have missed, of the 64:** `$CF`, `$D3`, `$D7`, `$D9`, `$DB`, `$DF`, `$E3`, `$E7`, `$EB`, `$ED`, `$EF`
-  and `$FD`. Each has five to seven bits set. Data read back from RAM missed on `$D7`, `$DB`, `$DF` and `$7F`.
-- **Every one of those 13 values has D0 set.** D0 is the RAM's pin 11, and pin 10 beside it is A0.
+- **The KIM had values of its own.** On 2026-11-10 the KIM, then a VCS Main Board 1.0 at 2 MHz, had
+  225 misses in 9 runs. With its own Alliance, the 2039, 200 were on `$F3`, 14 on `$F1` and one on `$F2`. With the
+  ACE's 2303 in it, all 10 were on `$E5`. Within the hour the 2303 was back in the ACE and missing on `$DF`. So the
+  machine moves the value, and so can the chip.
+- **Twelve values have missed on the ACE, of the 64:** `$CF`, `$D3`, `$D7`, `$D9`, `$DB`, `$DF`, `$E3`, `$E7`, `$EB`,
+  `$ED`, `$EF` and `$FD`. Each has five to seven bits set. Data read back from RAM missed on `$D7`, `$DB`, `$DF` and
+  `$7F`.
+- **Every one of those 13 values has D0 set.** D0 is the RAM's pin 11, and pin 10 beside it is A0. The KIM's fit too,
+  but for the one miss on `$F2`, which has D0 clear.
 - **Every pointer address that missed had A0 low on the missed read.** The sweep of 2026-11-09 put the pointer at
   each of 196 zero-page addresses. All 21 that missed were odd, so the high byte was read from an even address, just
   after A0 fell. The strongest nine also had A1 low: `$08`, `$0C`, `$18`, `$1C`, `$3C`, `$4C`, `$5C`, `$8C` and `$9C`
   ([the sweep's log](logs/2026-11-09-cart-reads/)). Of the 12 misread read-backs of RAM data in the build-up, 10 were
   at even addresses.
-- **The wrong bit takes the level of the bit beside it.** D5 reads 1 with D6 at 1 (`$DB` as `$FB`, `$DF` as `$FF`),
-  D4 reads 1 with D5 at 1 (`$EB` as `$FB`), D7 reads 1 with D6 at 1 (`$7F` as `$FF`), and D0 reads 0 with D1 at 0
-  (`$FD` as `$FC`).
+- **On the ACE the wrong bit took the level of the bit beside it.** D5 reads 1 with D6 at 1 (`$DB` as `$FB`, `$DF` as
+  `$FF`), D4 reads 1 with D5 at 1 (`$EB` as `$FB`), D7 reads 1 with D6 at 1 (`$7F` as `$FF`), and D0 reads 0 with D1
+  at 0 (`$FD` as `$FC`). The KIM breaks the pattern: it read `$F1` as `$F5`, D2 at 1 with D1 and D3 both at 0. So it
+  isn't part of the explanation below.
 - **Both chips do the same thing.** The 2303 read `$FD` as `$FC` 298 times at 4.85 V. That is the wrong 0 on D0 that
   the scope's legs showed only on the 2625. So the failing bit follows the value that is missing at the time, not the
   chip.
@@ -375,8 +383,8 @@ One statement fits every result above, the scope's, the rig's and NT-A's:
 > When the Alliance's outputs switch on into the ACE's bus, the current they draw disturbs the chip itself. If the
 > disturbance is large enough, the chip takes it for a change at one of its inputs and reads its cells a second time.
 > A whole second read is harmless: the byte is right, 13 ns late. A disturbance far too small does nothing. A miss
-> is the case between, where the second read starts and doesn't finish, and one bit is left at its neighbor's level
-> until the address next changes.
+> is the case between, where the second read starts and doesn't finish, and one bit is left wrong until the address
+> next changes.
 
 - **Why one value at a time:** only the byte whose outputs make a disturbance right at that edge can miss. A byte
   that disturbs more reads twice, cleanly; one that disturbs less reads once. That is why `$DF`, with seven outputs

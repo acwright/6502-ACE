@@ -48,7 +48,7 @@ session run with other tools, such as the scope's below, adds its entry and fold
 | `tools/ramrig/` | The RAM rig's firmware generator, its proof and its logger |
 | `tools/ramsoak/` | A soak ROM for U8, built and proven in the emulator, never burned |
 | `tools/checker/`, `tools/bu.mjs` | The build-up's checker, BU2, and its host tool |
-| `tools/review/` | The paper review of 2026-12-12: `pages.py` counts every `romreads` and build-up run's misses by byte value, from the logs here |
+| `tools/review/` | The paper review of 2026-12-12: `pages.py` counts every `romreads` and build-up run's misses by byte value, from the logs here and, with AC6502-KIM beside this repository, the KIM's |
 | `tools/bios-2.1/` | BIOS 2.1.0's round (2026-11-12): `boot.mjs` (a boot's `HW_PRESENT` and CF poll count), `rt.mjs` (the CF round trip), `joy.mjs` (`JOY()` with a keyboard busy), `raw.mjs`, `listen.mjs` |
 | `tools/bankeddemo-input/` | BankedDemo's input (2026-11-21): `p15.mjs`, the session's serial tool, `emucheck.mjs`, its check in the emulator, `hex2bin.py`, and the firmware and demo fixes as patches |
 | `tools/abcontroller-diag/` | The keyboard controller with PS/2 counters added (2026-11-22): one folder a build, `diag` (G1d), `diag-f1` (F1d), `diag-v1` to `diag-v5` and `diag-g2`, each `main.cpp`, `platformio.ini` and `fuses.cfg` |
