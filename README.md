@@ -8,7 +8,7 @@ AC6502-ACE
 The **ACE** (All-in-one Computer Experience) is a complete 65C02 computer on one board, with its own keyboard, VGA
 video, sound, storage, a serial port, a real-time clock and two joystick ports. It boots straight to BASIC.
 
-**[Website](https://ac6502.org/ace)** · **[Docs](https://docs.ac6502.org/the-ace)** · **[Build it](#build-it)** · **[Buy boards](https://www.tindie.com/stores/acwrightdesign/)**
+**[Website](https://ac6502.org/ace)** · **[Docs](https://docs.ac6502.org/ace)** · **[Build it](#build-it)** · **[Buy boards](https://www.tindie.com/stores/acwrightdesign/)**
 
 ## What's on the board
 
@@ -73,7 +73,7 @@ Each revision carries one of three labels:
 6. **House it,** if you like: the base plate, the top, the printed parts and the keycap legends are in
    [CAD/README.md](CAD/README.md).
 
-Then start with [the ACE in the docs](https://docs.ac6502.org/the-ace). You can also try the ACE first in
+Then start with [the ACE in the docs](https://docs.ac6502.org/ace). You can also try the ACE first in
 [the emulator](https://emulator.ac6502.org/?vdp=picovdp), in your browser.
 
 ## More in this repository
@@ -90,8 +90,7 @@ Then start with [the ACE in the docs](https://docs.ac6502.org/the-ace). You can 
 - **[Docs/CONTRIBUTING.md](Docs/CONTRIBUTING.md):** changing a board or a data file, the files the tools write,
   and the checks to run.
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 
