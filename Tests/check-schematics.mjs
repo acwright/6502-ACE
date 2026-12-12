@@ -64,7 +64,7 @@ const CONFIGS = [
     rules: ['decode', 'clock', 'shared-lines']
   },
   {
-    // At 2 MHz (builder's risk) the SID must still share the CPU's clock: Rev 1.0's SID
+    // At 2 MHz the SID must still share the CPU's clock: Rev 1.0's SID
     // stayed on the 1 MHz tap and missed every other access.
     name: 'ACE Board Rev 1.1, J1 on 2 MHz',
     board: 'ACE Board/Rev 1.1/ACE Board.kicad_sch',

@@ -25,7 +25,7 @@
   ],
   "what": "`PHI2 SELECT`: the CPU clock, 1 MHz (pins 1 and 2) or 2 MHz (pins 2 and 3).",
   "shipped": "No shunt.",
-  "do": "Fit the shunt on pins 1 and 2, 1 MHz, the speed every AC6502 is tested at. Pins 2 and 3 run the CPU, VIA, ACIA and sound chip at 2 MHz together, at the builder's risk: see *Clock*. With no shunt the CPU has no clock.",
+  "do": "Fit the shunt on pins 1 and 2 for 1 MHz, the default. Pins 2 and 3 run the CPU, VIA, ACIA and sound chip at 2 MHz together: see *Clock*. With no shunt the CPU has no clock.",
   "need": "To run",
   "shunts": 1
  },

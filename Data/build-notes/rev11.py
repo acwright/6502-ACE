@@ -49,7 +49,7 @@ def pages(G):
 {table(["Where", "Fit", "Why"], PARTS, ["86pt", "150pt", None])}
 <div style="margin-top:6pt">{rtc('1.1')}</div>
 <h3>The clock</h3>
-<p>X1, a 16 MHz can, clocks the ATmega, and U5 divides it for the 65C02, the VIA, the ACIA and the SID. J1, PHI2 SELECT, picks 1 MHz (pins 1 and 2), the speed every AC6502 is tested at, or 2 MHz (pins 2 and 3), at the builder's risk. On Rev 1.1 all four chips follow J1.</p>
+<p>X1, a 16 MHz can, clocks the ATmega, and U5 divides it for the 65C02, the VIA, the ACIA and the SID. J1, PHI2 SELECT, picks 1 MHz (pins 1 and 2), the default, or 2 MHz (pins 2 and 3). On Rev 1.1 all four chips follow J1.</p>
 <h3>The keyboard</h3>
 <p>Fit the keyswitches after every socket and the underside parts, while the board still lies flat. R39 and R40 are 10 kΩ pull-ups on the PS/2 lines, fitted on Rev 1.1.</p>
 {h2(None, "Check the board with the meter, with no power on")}

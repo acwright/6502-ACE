@@ -31,7 +31,7 @@ def pages(G):
 <tr><td class="c">5</td><td>Program the AB Controller firmware, and add a 10 kΩ pull-up on RESB</td><td>Firmware: every board. Pull-up: recommended</td></tr>
 <tr><td class="c">6</td><td>Stack a socket on U3 and fit a diode for /INT</td><td>Any pico9918 video card</td></tr>
 <tr><td class="c">7</td><td>Fit the ACE RAM Patch Rev 1.1 in place of U12 and U13</td><td>Any board with the banked RAM (U15, U21, U22)</td></tr>
-<tr><td class="c">8</td><td>Optional: put the SID on J1's clock, with one cut and one wire</td><td>Only a board run at 2 MHz, at the builder's risk</td></tr>
+<tr><td class="c">8</td><td>Optional: put the SID on J1's clock, with one cut and one wire</td><td>Only a board run at 2 MHz</td></tr>
 <tr><td class="c">9</td><td>Optional: turn the RCA jacks' wiring the right way round</td><td>A board whose J11 and J14 feed an amplifier</td></tr>
 </table>
 </div>
@@ -68,7 +68,7 @@ def pages(G):
 <div class="side" style="grid-template-columns:1fr 2.4in">
 <div>
 {h2(3,"J1: keep the shunt on pins 1 and 2")}
-<p>J1, PHI2 SELECT, offers 1 MHz or 2 MHz. Use 1 MHz, the AC6502's standard clock. On Rev 1.0 the SID's clock is always U5's 1 MHz output, whatever J1 says, so at 2 MHz the SID answers only every other CPU cycle. Rev 1.1 keeps J1 and puts the SID on J1's clock, so 2 MHz is an option there, at the builder's risk. Change 8 makes a Rev 1.0 the same.</p>
+<p>J1, PHI2 SELECT, offers 1 MHz or 2 MHz. Use 1 MHz, the AC6502's standard clock. On Rev 1.0 the SID's clock is always U5's 1 MHz output, whatever J1 says, so at 2 MHz the SID answers only every other CPU cycle. Rev 1.1 keeps J1 and puts the SID on J1's clock, so 2 MHz is an option there. Change 8 makes a Rev 1.0 the same.</p>
 {boxes("Shunt on J1 pins 1 and 2.")}
 </div>
 <div style="padding-top:10pt">{fig(fig_j1(),"<b>Figure 4.</b> J1: the shunt covers the highlighted pair.")}</div>
@@ -223,7 +223,7 @@ RUN</pre>
 ''')
     pages.append(f'''
 {h2(8,"Optional: the SID on J1's clock, for 2 MHz")}
-<p>Only for a board you mean to run at 2 MHz, which is at the builder's risk on any ACE. On Rev 1.0 the SID, U9, takes its clock from U5's 1 MHz output, whatever J1 says, so at 2 MHz it answers only every other CPU cycle. Rev 1.1 clocks the SID from J1's middle pin, PHI2, the clock the CPU runs on. One cut and one wire do the same on a Rev 1.0. After them the SID follows J1 at either setting, so the change does no harm at 1 MHz. Tested on the owner's Rev 1.0 at 2 MHz (2026-11-21): the BIOS finds the SID, an ARMSID, and it plays. Its notes sound an octave higher than at 1 MHz, since a SID's pitch follows its clock and BASIC's <code>SOUND</code> values assume 1 MHz.</p>
+<p>Only for a board you mean to run at 2 MHz. On Rev 1.0 the SID, U9, takes its clock from U5's 1 MHz output, whatever J1 says, so at 2 MHz it answers only every other CPU cycle. Rev 1.1 clocks the SID from J1's middle pin, PHI2, the clock the CPU runs on. One cut and one wire do the same on a Rev 1.0. After them the SID follows J1 at either setting, so the change does no harm at 1 MHz. Tested on the owner's Rev 1.0 at 2 MHz (2026-11-21): the BIOS finds the SID, an ARMSID, and it plays. Its notes sound an octave higher than at 1 MHz, since a SID's pitch follows its clock and BASIC's <code>SOUND</code> values assume 1 MHz.</p>
 <div class="info"><b>2 MHz needs more than this.</b> In the 2 MHz tests of 2026-11-11, a Rev 1.0 read its RAM clean with the Hitachi HM62256LP-70 at U7, the RAM the parts list orders. With an Alliance AS6C62256 there and one lot of 74HC00 at U14, it misread. See the AC6502-ACE hardware README's notes on 2 MHz.</div>
 <div class="side" style="grid-template-columns:2.7in 1fr">
 <div>{fig(fig_sid_cut(),"<b>Figure 14. Top of the ACE, beside U9.</b> The SID's clock runs on the top side, 2.4 mm left of U9's pins, between two vias. It is drawn in blue: the track itself is under the solder mask. Cut it level with pin 5, below C7.")}</div>
