@@ -3,8 +3,8 @@
 With an Alliance AS6C62256 in U7, the ACE's 32 KB RAM, and J1 at 2 MHz, the ACE now and then reads one bit of a byte
 from that RAM wrong. This file says what the bench sessions of 2026-11-21 to 2026-11-28 found about it, what they ruled
 out, what they didn't show, and where the work stopped. The fault was first seen at 2 MHz on 2026-11-10, before any of
-this: [2MHZ.md](2MHZ.md). It ends with the next test, NT-A, and the tests kept for
-later.
+this: [2MHZ.md](2MHZ.md). It ends with NT-A, the test of 2026-12-09, the paper review of 2026-12-12, which read every
+log again and gives one explanation with the tests that would confirm it, and the tests kept for later.
 
 Each bench fact links to its session's log folder in `logs/`. The sessions themselves are in [LOG.md](LOG.md), which
 also lists the chips by date code and lot. The ACE is the ACE Board Rev 1.0 with the ACE RAM Patch Rev 1.1. For
@@ -21,8 +21,14 @@ builders, the parts lists now order the Hitachi HM62256LP-70 for U7 ([BOM.md](..
   bus, the one-wire fix, or a supply anywhere from 4.85 to 5.15 V.
 - **The same Alliance chip alone on a breadboard didn't fail in two hours,** with the ACE's RAM bus replayed to it
   cycle for cycle.
-- **The cause isn't known.** The ACE now runs the Hitachi on a 74HC00 (owner, 2026-11-28). The next test puts the
-  Alliance's data pins behind a buffer in U7's socket, to see whether the load on them is needed.
+- **With its data pins behind a buffer, the Alliance read clean** (NT-A, 2026-12-09), between two failing legs
+  without it.
+- **The misses land on one byte value at a time, and the value moves** with the parts fitted, the supply and the edge
+  on `/OE` ([the paper review](#the-paper-review-2026-12-12)). So counts from a test that reads only two values, as
+  `step4d` does, can't rank anything. The CF card isn't needed, but with it the misses are 8 to 100 times as many.
+- **The cause isn't confirmed.** The review's explanation: the outputs' own switching makes the chip read its cells
+  a second time, and a miss is a second read that doesn't finish. Its tests, none on an AC6502, haven't been run.
+  The ACE runs the Hitachi on a 74HC00 (owner, 2026-11-28).
 
 ## What the scope showed
 
@@ -48,9 +54,10 @@ a port pin that the scope triggers on. The legs, L1 to L8, changed one part at a
   *Timing*).
 - **The stored byte stays right.** The reads of `$3C` 16 cycles before and after a miss read correctly, and nothing
   writes `$3C` in between ([L1](logs/2026-11-27-scoperom/L1/first-look.md)).
-- **The failing bit follows the chip.** The 2303 failed on D5 (L1), D4 (L6), and D4 and D5 (L8). The 2625 failed on D0
-  and D5 (L4, [L4b](logs/2026-11-27-scoperom/L4b/bench.md)). Most misreads are a 0 read as 1; the 2625's D0 reads a 1
-  as 0.
+- **The failing bit differed between the chips in these legs.** The 2303 failed on D5 (L1), D4 (L6), and D4 and D5
+  (L8). The 2625 failed on D0 and D5 (L4, [L4b](logs/2026-11-27-scoperom/L4b/bench.md)). Most misreads are a 0 read as
+  1; the 2625's D0 reads a 1 as 0. The 2303 had done the same on D0 in the build-up, so the bit follows the byte
+  value that is missing, not the chip ([the paper review](#the-paper-review-2026-12-12)).
 - **Good reads near a miss can pass through a wrong level and recover.** On some good reads of `$3C` in the windows
   before a miss, the line rises, falls back by more than 1 V and rises again by about 40 ns. No reference capture, of
   any leg, shows this. It appears only on the reads of `$3C` and of the loop's `$F6` byte, never on its `$BF` byte
@@ -280,11 +287,171 @@ The board on J21 changed during the session, and that turned out to matter:
   `$DF`.
 - **Also seen, not explained:** with the SD Adapter on J21, neither Alliance missed directly in U7, and the 2625's
   misses came and went with the CF Adapter (A3–A4, A5–A8, A9). The build-up of 2026-11-26 had found the CF card not
-  needed; the two haven't been reconciled.
+  needed. [The paper review](#the-paper-review-2026-12-12) reconciles the two: the card isn't needed, and it
+  multiplies the misses.
 - **The ruling (owner, 2026-12-09):** the patch stays for now, as a way to run an Alliance in the ACE: it runs the ACE at
   2 MHz and seems to do no harm, but the fault has no explanation yet. The investigation is on hold until the results
   so far are re-analyzed and a hypothesis explains them on paper, with tests that reproduce each suspect in isolation,
   away from the AC6502, and tests that show the test programs and tools themselves can't be the cause.
+
+## The paper review (2026-12-12)
+
+No bench work. Every log from 2026-11-09 to 2026-12-09 was read again and counted by one script,
+[`tools/review/pages.py`](tools/review/pages.py), which prints the two tables this section rests on. What it found
+changes how several earlier results read. It doesn't find the cause inside the chip.
+
+### What the logs show that wasn't written down
+
+- **The misses land on one byte value at a time.** A `romreads` run, and the build-up's ROMREADS section, read all 64
+  values `$C0`–`$FF` back from `$3C`, each 1,048,576 times a run. On 2026-11-10, 20 runs had 7,361 misses, every one
+  on `$DF`. On 2026-12-09, with another Alliance a month later, all 84 were on `$DF` again. In the build-up, a run's
+  misses are on one or two values: one run's 1,845 were on `$DB` and `$D7`, with none on `$DF` or `$CF`.
+- **The value belongs to the machine as it stands, and it moves.** As built with no cart, it was `$DF`. With the 1 MB
+  cart it was `$D7` and `$EB`, or `$CF` and `$D7`; with U15 out, `$DB`; on 0CFR from the brick, `$DB`. On 0CFR from the
+  bench supply, with nothing moved: `$DB` at 5.15 V, `$CF` then `$D7` at 5.05 V, `$EB` at 4.95 V, `$FD` at 4.85 V. On
+  2026-11-23, with U7's `/OE` on a jumper wire and the one-wire fix, the three `romreads` runs with no probe on that
+  pin had 70 of their 71 misses on `$EF`; the two runs with the scope's probe on it had one miss each, on `$EB` and
+  `$CF`.
+- **Twelve values have missed, of the 64:** `$CF`, `$D3`, `$D7`, `$D9`, `$DB`, `$DF`, `$E3`, `$E7`, `$EB`, `$ED`, `$EF`
+  and `$FD`. Each has five to seven bits set. Data read back from RAM missed on `$D7`, `$DB`, `$DF` and `$7F`.
+- **Every one of those 13 values has D0 set.** D0 is the RAM's pin 11, and pin 10 beside it is A0.
+- **Every pointer address that missed had A0 low on the missed read.** The sweep of 2026-11-09 put the pointer at
+  each of 196 zero-page addresses. All 21 that missed were odd, so the high byte was read from an even address, just
+  after A0 fell. The strongest nine also had A1 low: `$08`, `$0C`, `$18`, `$1C`, `$3C`, `$4C`, `$5C`, `$8C` and `$9C`
+  ([the sweep's log](logs/2026-11-09-cart-reads/)). Of the 12 misread read-backs of RAM data in the build-up, 10 were
+  at even addresses.
+- **The wrong bit takes the level of the bit beside it.** D5 reads 1 with D6 at 1 (`$DB` as `$FB`, `$DF` as `$FF`),
+  D4 reads 1 with D5 at 1 (`$EB` as `$FB`), D7 reads 1 with D6 at 1 (`$7F` as `$FF`), and D0 reads 0 with D1 at 0
+  (`$FD` as `$FC`).
+- **Both chips do the same thing.** The 2303 read `$FD` as `$FC` 298 times at 4.85 V. That is the wrong 0 on D0 that
+  the scope's legs showed only on the 2625. So the failing bit follows the value that is missing at the time, not the
+  chip.
+- **Each miss is a separate chance event.** Over the 37 build-up runs with 60 or more records, the misses in a pass
+  have a variance between 0.6 and 1.5 times their mean, as independent events do. Where in the page the read fell
+  made no difference in most runs. The rate itself drifts over minutes: in three runs that began soon after power-on
+  it rose tenfold or more in the first eight minutes, and in others it was level from the start (`pages.py --times`).
+- **On the missing value, the good reads are the late ones.** A normal read's 1s come up 25–30 ns after PHI2 rises.
+  On the good reads of the page byte just before a miss, they came up at 39–43 ns in 152 of 162 (legs L4, L4b and
+  L8), and some first rose at 28–29 ns, dropped back, and rose again. On the missed read itself, the bits that were
+  right came up at 27–29 ns and stayed, 25 of 25, and the wrong bit changed at 33–38 ns
+  ([L4b](logs/2026-11-27-scoperom/L4b/bench.md), *Timing*). So on that value the chip mostly puts its byte out twice,
+  the second time 13 ns late and right. A miss is a read where the second time didn't happen whole. In L6, with the
+  74HCT00, the 7 good reads before the one miss were all early.
+
+### What that does to the earlier results
+
+- **`step4d` can't count this fault.** It reads only two values back from RAM, `$CF` and `$D7`. When the missing
+  value is another one, `step4d` reads 0 while the fault goes on. Every result that rests on `step4d` alone shows
+  that the misses left those two values, not that they stopped: the one-wire fix "reading clean" (`romreads` found
+  it missing on `$EF` the same evening), the supply "threshold" of 2026-11-23 (0 at 5.00 V, about 5,000 at 5.12 V,
+  about 25 at 5.17 V), the 512 KB cart's eight clean runs of 2026-11-11, the CF card "needed" on 2026-11-21, and the
+  CF select switch of 2026-11-09, which moved the misses between `$CF` and `$D7`.
+- **The CF card isn't needed, and it is the largest multiplier measured.** The two results that disagreed are these
+  rows, all from tests that read every value, at 2 MHz:
+
+  | Machine | CF card in: misses a run | Card out, the adapter left in J21 |
+  |---|---|---|
+  | Full, 1 MB cart, the 2303 (2026-11-24) | 92, 58; 304, 532; and 105, 89 after | 0, 0 |
+  | Base, RTC, 1 MB cart, the 2303 (2026-11-26) | 102, 66 before; 153, 173 after | 0; then 1, and 1 wrong read-back |
+  | Base, RTC, no cart, the 2303 (2026-11-26) | 29, 4 | 3, 1 |
+  | As built, no cart, the 2625 (2026-12-09) | 32, 25; and 19, 8 after | 0, 0 before and 0 after, the SD Adapter in J21 |
+
+  With the card out the misses fall to an eighth on one machine and to a hundredth or less on the others, and don't
+  stop: five of the six on 2026-11-26 decode as the same misread (`$D7` as `$F7` twice, `$DB` as `$FB`, `$E3` as
+  `$F3`, `$EF` as `$FF`). So 2026-11-26 was right that the
+  card isn't needed, and 2026-12-09 was right that the misses came and went with it. At the card-out rate, about one
+  a run, three clean runs with the SD Adapter are no surprise. How an Alliance does with the SD Adapter in J21 over a
+  long run isn't known.
+- **More parts on the bus don't mean more misses.** Fitting the bank latches to L2 raised the misses from 0 or 1 a run
+  to about 1,800. Taking the same latches off 0CFLR raised them from 0 or 1 to about 150. The 1 MB cart, the RTC and
+  the CF card each raise them on some machines and not on others ([STEPS.md](logs/2026-11-24-buildup/STEPS.md)).
+- **The base machine's one failure isn't of this kind for certain.** 0X failed once in four runs, on a sum, with no
+  record of a wrong read. It still stands as "not shown clean".
+
+### The explanation, as a hypothesis
+
+One statement fits every result above, the scope's, the rig's and NT-A's:
+
+> When the Alliance's outputs switch on into the ACE's bus, the current they draw disturbs the chip itself. If the
+> disturbance is large enough, the chip takes it for a change at one of its inputs and reads its cells a second time.
+> A whole second read is harmless: the byte is right, 13 ns late. A disturbance far too small does nothing. A miss
+> is the case between, where the second read starts and doesn't finish, and one bit is left at its neighbor's level
+> until the address next changes.
+
+- **Why one value at a time:** only the byte whose outputs make a disturbance right at that edge can miss. A byte
+  that disturbs more reads twice, cleanly; one that disturbs less reads once. That is why `$DF`, with seven outputs
+  rising, never missed on the machines where `$DB`, with six, missed 1,800 times a run.
+- **What moves the edge** is everything that changes the disturbance or the chip's own threshold: the parts on
+  D0–D7, the supply, the temperature, the byte, and the level at the input that takes the disturbance. The input
+  isn't known. The two that the record points to are A0, which is low on every missed read and sits beside D0, and
+  `/OE`, which has only just fallen when the outputs switch and whose pin took a scope probe as a change. None of
+  these is a cause on its own, and no part is needed. Each can start the misses, stop them, or move them to another
+  value.
+- **Why the Hitachi never misses:** its outputs take three times as long to rise, so they disturb their own chip far
+  less. **Why the patch and the rig are clean:** the RAM's pins drive a few picofarads. **Why chip swaps, gates,
+  supplies and CPUs never settled anything:** each changed the margin a little, and the count answered by a factor
+  of ten or a thousand either way.
+- **What isn't shown:** that the chip reads a second time at all. The late reads and the fall-backs are what such a
+  read would look like at the pins, and no sheet describes it. Which input takes the disturbance, and which of the
+  bus's properties matters most (capacitance, the length of the stubs, the supply's return), aren't known either.
+
+### The CF card and the 1 MB cart as suspects
+
+- **Neither can be driving the bus.** The wrong level was a full 5.2 V at both pins in 17 of 17 misses caught on the
+  probed bit, and the Hitachi, whose weaker outputs would lose such a fight sooner, never misses.
+- **The CF card isn't selected on these reads.** By the netlist, its `/CS0` is IO4B, which U19 can pull low only
+  with A15 high, and `/CS1` is held high by R1. `RB` does reach its `/IORD` on every read of anything. A True IDE
+  card with both selects high must ignore it.
+- **What the CF card adds:** one more pin on D0–D7, on A0–A2 and on `RB` and `WB`, at the end of J21's header and the
+  CF socket; and a card that draws its current through J21 with no capacitor on the adapter. `RB` is the RAM's own
+  `/OE`, and the RTC, the other part that raised the misses on the small machines, is on `RB` too. The SD Adapter
+  puts one small buffer pin on the same lines and has four capacitors.
+- **What the 1 MB cart adds:** two flash chips on D0–D7 where the 512 KB cart has one, at the end of J17. It isn't on
+  `RB`.
+- **So on paper both are loads that move the margin,** the card the more so. The record can't tell a load from a part
+  that does something of its own, because every scope capture and the rig had the same parts fitted. The tests below
+  can.
+
+### The tests it calls for, none of them on an AC6502
+
+Each has its reading fixed here, before it is run. They use the RAM rig of 2026-11-28, whose replay already reads
+every value `$C0`–`$FE` back from `$3C`.
+
+1. **The RAM alone, with a load.** The 2625 on the rig, with the same capacitor from each of D0–D7 to ground: none,
+   then 22, 47, 100 and 150 pF, 30 minutes a step, and the count kept by value. *Predicted:* at one step or more the
+   2625 misses, on one or two values, and the value differs between steps; the Hitachi is clean at every step. *If
+   the 2625 is clean at every step,* capacitance alone doesn't set the margin, and steps 2 and 3 are run from the
+   unloaded rig.
+2. **The CF card as a load.** The ACE CF Adapter and its card on the rig: D0–D7, A0–A2, `RB`, `WB`, power and ground,
+   with `/CS0` tied high. Then one group of lines at a time. Then the card's place taken by capacitors of the value
+   measured at its pins. *Predicted:* the card changes the count or the value, through D0–D7 or `RB`, and the
+   capacitors do the same. *If only the real card does it,* the card is doing something of its own, and its supply
+   current is the next thing to look at.
+3. **The CF card as a driver.** No RAM: the adapter and card powered, both selects high, `RB` pulsed at 2 MHz, each
+   data line held at mid-rail through 10 kΩ, the scope on the lines. *Predicted:* no line is ever driven. *Any driven
+   level* is a cause found.
+4. **The 1 MB cart,** as in 2, with its select held off, against the 512 KB cart and against capacitors.
+5. **The input.** At a failing step of test 1: the read moved from `$3C` to `$3D`, so that A0 is high (*predicted:*
+   clean, as in the sweep); then 22 pF from the RAM's `/OE` pin to ground (*predicted:* the count or the value
+   changes, as with the scope's probe on 2026-11-23). If neither changes anything, the input isn't A0 or `/OE`.
+6. **The second read, on the scope.** At a failing step, D5 and D0 at the RAM's pins on reads of the missing value
+   and of its neighbors in value. *Predicted:* the missing value's reads are mostly late; a value that disturbs more
+   is late on every read and never misses; a value that disturbs less is never late.
+7. **A cure without a buffer.** At a failing step, a 33 Ω resistor in series with each data pin. *Predicted:* clean.
+   It would run an Alliance without the patch's 74HCT245.
+
+### The test programs and tools
+
+- **They can't invent a miss.** Three programs that share no code report the same misread: `romreads` under the BIOS,
+  the build-up's checker, and the scope ROM, which has no BIOS, no serial port and no host. The scope saw the wrong
+  level on the wire at both pins in 17 of 17 misses on the probed bit. Under the same programs, cables and host, the
+  Hitachi read clean in every A/B/A and so did the Alliance on the patch. Each counter was proved with a build that
+  plants a miss (`romreads`'s `FAKE`, the checker's inject builds, the rig's inject build), and the checker sums its
+  own code and every line it prints.
+- **What they do is repeat the one read that can miss:** a byte with five to seven bits set, read from zero page
+  straight after a `$00`, about a million times a run for each value. One such read missed between once in 570
+  (1,845 in 1,048,576) and less than once in a million. Ordinary programs make that read rarely and seldom on the
+  value that is missing, which fits the fault never having been seen in normal use.
 
 ## Kept for later
 
